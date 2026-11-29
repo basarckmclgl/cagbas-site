@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ÇAĞBAŞ | Aİ </title>
+<title>ÇAĞBAŞ | Tasarım Atölyesi</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
 body { background:#0f172a; color:#e2e8f0; height:100vh; overflow:hidden; display:flex; flex-direction:column; }
@@ -1322,7 +1322,8 @@ document.querySelectorAll('.pv-nav .links a').forEach(link => {
 }
 
 function openExport(){
-  openMembershipGate();
+  document.getElementById('codeOut').value=buildCode();
+  document.getElementById('exportModal').classList.remove('hidden');
 }
 
 function copyCode(){
