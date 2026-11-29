@@ -136,6 +136,66 @@
         #canvas-frame {
             transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+     
+        /* Responsive canvas: prevent card/text overflow on narrow viewports */
+        #canvas-frame, #canvas-root { box-sizing: border-box; min-width: 0; max-width: 100%; }
+        #canvas-root { width: 100%; overflow-wrap: anywhere; }
+        #canvas-root *, #canvas-frame * { box-sizing: border-box; min-width: 0; max-width: 100%; }
+        #canvas-root img, #canvas-root video, #canvas-root iframe, #canvas-root svg { max-width: 100%; }
+        #canvas-root p, #canvas-root h1, #canvas-root h2, #canvas-root h3, #canvas-root li,
+        #canvas-root span, #canvas-root a, #canvas-root button { overflow-wrap: anywhere; word-break: normal; }
+        #canvas-root [style*="grid-template-columns"] { min-width: 0; }
+        .canvas-node { min-width: 0; max-width: 100%; }
+        .canvas-node[draggable="true"] { cursor: grab; }
+        .canvas-node.is-being-dragged { opacity: .45; outline: 2px dashed #818cf8 !important; }
+        .canvas-node.drop-target-active { outline: 2px dashed #10b981 !important; background-color: rgba(16,185,129,.08) !important; }
+
+        /* Editor appearance themes: light / dark / midnight */
+        body[data-app-theme="light"] { background:#eef1f7; color:#202638; }
+        body[data-app-theme="light"] header { background:#fff !important; border-color:#dce1eb !important; }
+        body[data-app-theme="light"] #left-sidebar,
+        body[data-app-theme="light"] #right-sidebar { background:#fff !important; color:#202638 !important; border-color:#dce1eb !important; }
+        body[data-app-theme="light"] #workspace-canvas-wrapper { background-color:#e8edf5 !important; background-image:radial-gradient(#cbd3e1 1px,transparent 1px) !important; }
+        body[data-app-theme="light"] #workspace-code-wrapper { background:#f7f8fc !important; }
+        body[data-app-theme="light"] [class*="bg-[#0f1117]"],
+        body[data-app-theme="light"] [class*="bg-[#0d1017]"] { background:#f1f3f8 !important; }
+        body[data-app-theme="light"] [class*="bg-[#161922]"] { background:#fff !important; }
+        body[data-app-theme="light"] [class*="bg-[#1e222d]"] { background:#f7f8fc !important; }
+        body[data-app-theme="light"] [class*="border-[#2a2f3d]"] { border-color:#dce1eb !important; }
+        body[data-app-theme="light"] [class*="text-gray-200"],
+        body[data-app-theme="light"] [class*="text-gray-300"] { color:#354057 !important; }
+        body[data-app-theme="light"] [class*="text-gray-400"] { color:#657087 !important; }
+        body[data-app-theme="light"] input,
+        body[data-app-theme="light"] textarea,
+        body[data-app-theme="light"] select { background:#fff !important; color:#202638 !important; border-color:#dce1eb !important; }
+        body[data-app-theme="dark"] { background:#0f1117; color:#f3f4f6; }
+        body[data-app-theme="dark"] header,
+        body[data-app-theme="dark"] #left-sidebar,
+        body[data-app-theme="dark"] #right-sidebar { background:#161922 !important; }
+        body[data-app-theme="midnight"] { background:#050609; color:#f7f7fb; }
+        body[data-app-theme="midnight"] header,
+        body[data-app-theme="midnight"] #left-sidebar,
+        body[data-app-theme="midnight"] #right-sidebar { background:#090b12 !important; border-color:#202638 !important; }
+        body[data-app-theme="midnight"] #workspace-canvas-wrapper { background-color:#050609 !important; }
+        body[data-app-theme="midnight"] [class*="bg-[#161922]"] { background:#090b12 !important; }
+        body[data-app-theme="midnight"] [class*="bg-[#1e222d]"] { background:#111522 !important; }
+        body[data-app-theme="midnight"] [class*="border-[#2a2f3d]"] { border-color:#202638 !important; }
+
+        @media (max-width: 768px) {
+            #workspace-canvas-wrapper { padding: 10px !important; overflow-x: hidden !important; }
+            #canvas-frame { width: 100% !important; max-width: 100% !important; border-radius: 12px; }
+            #canvas-root { padding: 14px !important; }
+            #canvas-root [style*="grid-template-columns"] {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 12px !important;
+            }
+            #canvas-root > *, #canvas-root [data-container-id] > * { width: 100%; }
+            #canvas-root [style*="width:"] { max-width: 100% !important; }
+            #canvas-root p, #canvas-root li { line-height: 1.55 !important; }
+            #canvas-root h1 { font-size: clamp(1.5rem, 7vw, 2.25rem) !important; line-height:1.15 !important; }
+            #canvas-root h2 { font-size: clamp(1.25rem, 5.5vw, 1.8rem) !important; line-height:1.2 !important; }
+        }
+
     </style>
 </head>
 <body class="h-screen flex flex-col">
@@ -184,6 +244,15 @@
                     <i data-lucide="smartphone" class="w-4 h-4"></i>
                 </button>
             </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 mr-1">
+            <label for="app-theme-select" class="sr-only">Arayüz teması</label>
+            <select id="app-theme-select" onchange="setAppTheme(this.value)" title="Arayüz teması" class="px-2 py-1.5 rounded-lg bg-[#1e222d] border border-[#2a2f3d] text-xs text-gray-200">
+                <option value="light">☀ Açık</option>
+                <option value="dark" selected>◐ Koyu</option>
+                <option value="midnight">● Karanlık</option>
+            </select>
         </div>
 
         <!-- Sağ: Şablonlar, Geri Al, HTML İçe Aktar ve İndir -->
@@ -890,6 +959,31 @@
             showToast(`<${newEl.tag}> tuvale eklendi`, 'success');
         }
 
+        function moveCanvasElement(sourceId, targetId, targetContainerId) {
+            if (!sourceId || sourceId === targetId || sourceId === targetContainerId) return;
+            const sourceInfo = findParentArray(sourceId);
+            if (!sourceInfo) return;
+            const sourceElement = sourceInfo.array[sourceInfo.index];
+            const targetContainer = targetContainerId ? findElementById(targetContainerId) : null;
+            const targetInfo = targetId ? findParentArray(targetId) : null;
+            let destinationArray = targetContainer && targetContainer.children
+                ? targetContainer.children
+                : (targetInfo ? targetInfo.array : appState.elements);
+            // Do not allow dropping a container into itself or one of its descendants.
+            const containsId = (node, id) => node.id === id || (node.children || []).some(child => containsId(child, id));
+            if (containsId(sourceElement, targetContainerId) || containsId(sourceElement, targetId)) return;
+            saveHistory();
+            sourceInfo.array.splice(sourceInfo.index, 1);
+            let insertAt = destinationArray.length;
+            if (targetId) {
+                const targetIndex = destinationArray.findIndex(item => item.id === targetId);
+                if (targetIndex >= 0) insertAt = targetIndex + 1;
+            }
+            destinationArray.splice(insertAt, 0, sourceElement);
+            appState.selectedId = sourceId;
+            renderAll();
+        }
+
         function moveElement(id, direction, e) {
             if (e) e.stopPropagation();
             const info = findParentArray(id);
@@ -1008,10 +1102,18 @@
             };
             root.ondrop = (e) => {
                 e.preventDefault();
-                const type = e.dataTransfer.getData('text/plain') || draggedComponentType;
+                const payload = e.dataTransfer.getData('text/plain') || '';
+                if (payload.startsWith('move-element:')) {
+                    const sourceId = payload.slice('move-element:'.length);
+                    const targetNode = e.target.closest('.canvas-node');
+                    const targetContainer = e.target.closest('[data-container-id]');
+                    moveCanvasElement(sourceId, targetNode ? targetNode.id.replace('node_', '') : null,
+                        targetContainer ? targetContainer.getAttribute('data-container-id') : null);
+                    document.querySelectorAll('.is-being-dragged,.drop-target-active').forEach(el => el.classList.remove('is-being-dragged','drop-target-active'));
+                    return;
+                }
+                const type = payload || draggedComponentType;
                 if (!type) return;
-
-                // En yakın konteyner hedefini bul
                 const targetContainer = e.target.closest('[data-container-id]');
                 const containerId = targetContainer ? targetContainer.getAttribute('data-container-id') : null;
                 addComponent(type, containerId);
@@ -1100,6 +1202,20 @@
             }
 
             root.innerHTML = appState.elements.map(el => renderElementHTML(el)).join('');
+            // Existing elements can be dragged to reorder or moved into a container.
+            root.querySelectorAll('.canvas-node').forEach(node => {
+                node.setAttribute('draggable', 'true');
+                node.addEventListener('dragstart', (ev) => {
+                    if (ev.target.closest('.node-toolbar')) { ev.preventDefault(); return; }
+                    ev.stopPropagation();
+                    ev.dataTransfer.setData('text/plain', 'move-element:' + node.id.replace('node_', ''));
+                    ev.dataTransfer.effectAllowed = 'move';
+                    node.classList.add('is-being-dragged');
+                });
+                node.addEventListener('dragend', () => node.classList.remove('is-being-dragged'));
+                node.addEventListener('dragover', (ev) => { if (ev.dataTransfer.types.includes('text/plain')) { ev.preventDefault(); node.classList.add('drop-target-active'); } });
+                node.addEventListener('dragleave', () => node.classList.remove('drop-target-active'));
+            });
             lucide.createIcons();
             updateStatusCounts();
         }
@@ -2160,6 +2276,16 @@ ${bodyContent}
             }
         }
 
+        // ==================== GENEL ARAYÜZ TEMASI ====================
+        function setAppTheme(theme) {
+            const allowed = ['light', 'dark', 'midnight'];
+            const selected = allowed.includes(theme) ? theme : 'dark';
+            document.body.setAttribute('data-app-theme', selected);
+            try { localStorage.setItem('cagbas-studio-theme', selected); } catch (e) {}
+            const picker = document.getElementById('app-theme-select');
+            if (picker) picker.value = selected;
+        }
+
         // ==================== MOD DEĞİŞTİRME & CİHAZ GÖRÜNÜMÜ ====================
         function setAppMode(mode) {
             appState.mode = mode;
@@ -2591,6 +2717,9 @@ ${bodyContent}
 
         // Uygulama Başlatma
         window.onload = function () {
+            let savedTheme = 'dark';
+            try { savedTheme = localStorage.getItem('cagbas-studio-theme') || 'dark'; } catch (e) {}
+            setAppTheme(savedTheme);
             renderComponentLibrary();
             setupCanvasDropZones();
             // İlk açılışta hoş bir başlangıç şablonu yükle (kullanıcı hemen etkileşimi görsün)
