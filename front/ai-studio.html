@@ -1562,6 +1562,12 @@ window.addEventListener('pagehide',saveWorkspace);window.addEventListener('befor
 function addEditorToolbar(){const bar=document.querySelector('.preview-bar > div:last-child');if(!bar||document.getElementById('editorTools'))return;const tools=document.createElement('div');tools.id='editorTools';tools.className='editor-tools';tools.innerHTML='<button type="button" onclick="undo()" title="Geri al">↶</button><button type="button" onclick="redo()" title="Yinele">↷</button><button type="button" onclick="moveSelected(-1)" title="Yukarı taşı">↑</button><button type="button" onclick="moveSelected(1)" title="Aşağı taşı">↓</button><button type="button" onclick="duplicateSelected()" title="Seçili blokları çoğalt">⧉</button><button type="button" onclick="deleteSelected()" title="Seçili blokları sil">Sil</button><span id="selectionCount">0 seçili</span>';bar.appendChild(tools);}
 const oldSelectPlan=selectPlan;selectPlan=function(name){oldSelectPlan(name);saveWorkspace();};
 restoreWorkspace();addEditorToolbar();render();
+const originalRemoveBlock=removeBlock;
+removeBlock=function(i){if(!confirm('Bu bloğu silmek istediğinize emin misiniz?'))return;const pg=getCurrentPage();pg.blocks.splice(i,1);selected=-1;selectedBlocks=[];render();};
+const originalInlineEdit=onInlineEdit;
+onInlineEdit=function(i,field,el){originalInlineEdit(i,field,el);scheduleSave();};
+const originalSwitchPage=switchPage;
+switchPage=function(id){selectedBlocks=[];originalSwitchPage(id);};
 </script>
 </body>
 </html>
