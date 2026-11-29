@@ -1129,27 +1129,27 @@ function removeGalleryImage(i){const b=getCurrentPage().blocks[selected];if(!b||
 function renderCardsEditor(block){
   const host=document.getElementById('cardsEditorItems');if(!host)return;
   block.cards=block.cards||block.text.split('•').map((name,i)=>({icon:['🚀','🛡️','💎'][i]||'✨',title:name.trim(),description:'Hizmetiniz hakkında kısa açıklama.',image:''}));
-  host.innerHTML=block.cards.map((card,i)=>\`
+  host.innerHTML=block.cards.map((card,i)=>`
     <div class="card-edit-item">
-      <label>Kart \${i+1} — Simge</label><input id="cardIcon\${i}" value="\${escapeAttr(card.icon||'✨')}" oninput="liveSideEdit()">
-      <label>Kart başlığı</label><input id="cardTitle\${i}" value="\${escapeAttr(card.title||'')}" oninput="liveSideEdit()">
-      <label>Kart açıklaması</label><textarea id="cardDesc\${i}" oninput="liveSideEdit()">\${escapeHtml(card.description||'')}</textarea>
-      <label>Ek açıklama</label><textarea oninput="updateCardField(\${i},'extraDescription',this.value)">\${escapeHtml(card.extraDescription||'')}</textarea>
-      <label>Kart görseli</label><input type="file" accept="image/*" onchange="uploadCardImage(\${i},this)">
-      \${card.image?\`<img class="card-image-preview" src="\${card.image}" alt="Kart görseli">\`:'<small style="color:#94a3b8">Henüz görsel eklenmedi.</small>'}
-      \${card.image?\`<button type="button" class="mini-btn" onclick="removeCardImage(\${i})">Görseli kaldır</button>\`:''}
+      <label>Kart ${i+1} — Simge</label><input id="cardIcon${i}" value="${escapeAttr(card.icon||'✨')}" oninput="liveSideEdit()">
+      <label>Kart başlığı</label><input id="cardTitle${i}" value="${escapeAttr(card.title||'')}" oninput="liveSideEdit()">
+      <label>Kart açıklaması</label><textarea id="cardDesc${i}" oninput="liveSideEdit()">${escapeHtml(card.description||'')}</textarea>
+      <label>Ek açıklama</label><textarea oninput="updateCardField(${i},'extraDescription',this.value)">${escapeHtml(card.extraDescription||'')}</textarea>
+      <label>Kart görseli</label><input type="file" accept="image/*" onchange="uploadCardImage(${i},this)">
+      ${card.image?`<img class="card-image-preview" src="${card.image}" alt="Kart görseli">`:'<small style="color:#94a3b8">Henüz görsel eklenmedi.</small>'}
+      ${card.image?`<button type="button" class="mini-btn" onclick="removeCardImage(${i})">Görseli kaldır</button>`:''}
       <details class="item-design-controls"><summary>Kart boyutu ve görünümü</summary>
-        <div class="row2"><div><label>Genişlik</label><input placeholder="auto / 280px / 50%" value="\${escapeAttr(card.style&&card.style.width||'')}" onchange="updateCardStyle(\${i},'width',this.value)"></div>
-        <div><label>Yükseklik</label><input placeholder="auto / 220px" value="\${escapeAttr(card.style&&card.style.height||'')}" onchange="updateCardStyle(\${i},'height',this.value)"></div></div>
-        <div class="row2"><div><label>Yazı boyutu</label><input placeholder="16px" value="\${escapeAttr(card.style&&card.style.fontSize||'')}" onchange="updateCardStyle(\${i},'fontSize',this.value)"></div>
-        <div><label>İç boşluk</label><input placeholder="20px" value="\${escapeAttr(card.style&&card.style.padding||'')}" onchange="updateCardStyle(\${i},'padding',this.value)"></div></div>
+        <div class="row2"><div><label>Genişlik</label><input placeholder="auto / 280px / 50%" value="${escapeAttr(card.style&&card.style.width||'')}" onchange="updateCardStyle(${i},'width',this.value)"></div>
+        <div><label>Yükseklik</label><input placeholder="auto / 220px" value="${escapeAttr(card.style&&card.style.height||'')}" onchange="updateCardStyle(${i},'height',this.value)"></div></div>
+        <div class="row2"><div><label>Yazı boyutu</label><input placeholder="16px" value="${escapeAttr(card.style&&card.style.fontSize||'')}" onchange="updateCardStyle(${i},'fontSize',this.value)"></div>
+        <div><label>İç boşluk</label><input placeholder="20px" value="${escapeAttr(card.style&&card.style.padding||'')}" onchange="updateCardStyle(${i},'padding',this.value)"></div></div>
       </details>
       <div class="structured-item-actions">
-        <button type="button" class="mini-btn" onclick="moveServiceCard(\${i},-1)" \${i===0?'disabled':''}>↑ Yukarı</button>
-        <button type="button" class="mini-btn" onclick="moveServiceCard(\${i},1)" \${i===block.cards.length-1?'disabled':''}>↓ Aşağı</button>
-        <button type="button" class="mini-btn del-pg" onclick="removeServiceCard(\${i})">Kartı sil</button>
+        <button type="button" class="mini-btn" onclick="moveServiceCard(${i},-1)" ${i===0?'disabled':''}>↑ Yukarı</button>
+        <button type="button" class="mini-btn" onclick="moveServiceCard(${i},1)" ${i===block.cards.length-1?'disabled':''}>↓ Aşağı</button>
+        <button type="button" class="mini-btn del-pg" onclick="removeServiceCard(${i})">Kartı sil</button>
       </div>
-    </div>\`).join('')+'<button type="button" class="btn btn-teal" onclick="addServiceCard()">+ Yeni Hizmet Kartı Ekle</button>';
+    </div>`).join('')+'<button type="button" class="btn btn-teal" onclick="addServiceCard()">+ Yeni Hizmet Kartı Ekle</button>';
 }
 
 function updateCardField(i,key,value){var b=getCurrentPage().blocks[selected];if(!b||!b.cards||!b.cards[i])return;b.cards[i][key]=value;scheduleSave();renderPreviewOnly();}
