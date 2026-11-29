@@ -1523,6 +1523,9 @@ function buildMultiPageProfession(prof){
   document.getElementById('siteName').value=prof.siteName;
   document.getElementById('siteColor').value=color;
   pages=built;currentPageId=pages[0].id;selected=1;syncMenuToAllPages();render();
+  // İlk çizimde panel ölçülerinin oturmasını bekle; yenileme gerektirmeden tam tuvali çiz.
+  const settleProfessionCanvas=()=>{const pv=document.getElementById('preview');if(!pv)return;pv.querySelectorAll('img').forEach(img=>{img.loading='eager';});renderPreviewOnly();};
+  requestAnimationFrame(()=>requestAnimationFrame(settleProfessionCanvas));
   notify('✓ '+prof.siteName+' için '+({mini:'Mini',standard:'Standart',pro:'Pro',premium:'Premium'}[style]||'Premium')+' sektörel site kurgusu oluşturuldu.');
 }
 function fixAndProtectLayout(){
