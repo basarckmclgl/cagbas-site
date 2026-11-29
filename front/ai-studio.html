@@ -1686,7 +1686,7 @@ function buildCode(){
   const pagesHtml = pages.map((pg, idx) => {
     const slug = norm(pg.title).replace(/[^a-z0-9]/g,'') || ('sayfa' + idx);
     const blocksMarkup = pg.blocks.map((b, i) => blockHTML(b, i, true)).join('\n');
-    return `<div class="site-page" id="page-${slug}" style="display:${idx === 0 ? 'block' : 'none'}">\n${blocksMarkup}\n</div>`;
+    return `<div class="site-page ${siteFlowMode==='sectioned'?'sectioned-layout':'continuous-layout'}" id="page-${slug}" style="display:${idx === 0 ? 'block' : 'none'}">\n${blocksMarkup}\n</div>`;
   }).join('\n\n');
 
   return `<!DOCTYPE html>
@@ -1699,6 +1699,7 @@ function buildCode(){
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',sans-serif;color:#1f2937}
 a{text-decoration:none}
+.site-page.continuous-layout .canvas-block{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}.site-page.continuous-layout .canvas-block>.pv-hero,.site-page.continuous-layout .canvas-block>.pv-about,.site-page.continuous-layout .canvas-block>.pv-cards,.site-page.continuous-layout .canvas-block>.pv-gallery,.site-page.continuous-layout .canvas-block>.pv-contact,.site-page.continuous-layout .canvas-block>.pv-extra,.site-page.continuous-layout .canvas-block>.pv-footer{margin-top:0!important;margin-bottom:0!important;border-radius:0!important;box-shadow:none!important}.site-page.sectioned-layout .canvas-block{margin:12px 0!important;border-radius:10px!important;overflow:hidden}
 .pv-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid rgba(0,0,0,.08)}
 .pv-nav .links{display:flex;gap:16px;flex-wrap:wrap}
 .pv-nav .links a{font-size:14px;font-weight:600}
