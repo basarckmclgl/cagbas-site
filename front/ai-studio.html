@@ -1399,8 +1399,7 @@ function fixAndProtectLayout(){
 function selectProfessionTemplate(value){
   if(!value)return;
   const select=document.getElementById('professionSelect');
-  const label=select?.selectedOptions?.[0]?.textContent?.replace(/^\s*[^A-Za-zÇĞİÖŞÜçğıöşü0-9]+\s*/,'').trim()||value;
-  runCommand('Bana '+label+' için profesyonel web sitesi yap');
+  runCommand('Bana '+value+' için profesyonel web sitesi yap');
   if(select)select.value='';
 }
 
