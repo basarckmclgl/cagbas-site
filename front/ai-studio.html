@@ -1845,6 +1845,14 @@ a{text-decoration:none}
 .structured-item{border:1px solid #334155;border-radius:8px;padding:9px;margin:8px 0}.structured-item>b{display:block;color:#38bdf8;margin-bottom:5px}.structured-item label{margin-top:6px}.structured-item input:not([type=checkbox]){width:100%}.custom-library-row{display:flex;gap:5px;justify-content:space-between;align-items:center;margin:6px 0}
 @media(max-width:640px){.pv-extra{padding:38px 16px}.pv-extra>h2{font-size:24px}.pv-map{height:260px}.pv-price.featured{transform:none}.pv-video-frame{border-radius:8px}}
 
+
+/* Tek sayfa akışında editörün seçim çerçeveleri tasarımın parçası gibi görünmesin. */
+#preview:not(.sectioned-layout) .canvas-block,
+#preview:not(.sectioned-layout) .canvas-block:hover,
+#preview:not(.sectioned-layout) .canvas-block.selected-block,
+#preview:not(.sectioned-layout) .canvas-block.multi-selected{outline:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+#preview:not(.sectioned-layout) .canvas-block .del{display:none!important}
+#preview:not(.sectioned-layout) .canvas-block:hover .del{display:block!important}
 </style>
 </head>
 <body>
