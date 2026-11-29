@@ -351,57 +351,12 @@ header button.btn-rescue:hover { background:#34d399; }
     <img src="/_assets/images/cagbas-logo.svg" alt="ÇAĞBAŞ">
   </a>
   <div class="header-actions">
-    <span id="planBadge" style="font-size:12px; color:#94a3b8;"></span>
-    <button class="btn-rescue" onclick="fixAndProtectLayout()">✨ Eksikleri Tamamla & Düzeni Koru</button>
     <button onclick="openExport()">⬇ Kodu İndir</button>
   </div>
 </header>
 
-<!-- PAKET SEÇİM MODALI -->
-<div class="modal-bg" id="packageModal">
-  <div class="modal">
-    <h2>🚀 Paketini Seç, Çoklu Sayfa Web Siteni Tasarla</h2>
-    <p class="sub">Tüm paketlerde sınırsız sayfa ekleme, menü yönetimi ve doğrudan yazı düzenleme aktif!</p>
-    <div class="packages">
-      <div class="pkg">
-        <h3>Başlangıç</h3>
-        <div class="price">Ücretsiz demo</div>
-        <ul><li>1 deneme projesi</li><li>Temel bloklarla tasarım önizlemesi</li><li>Metin ve görünüm düzenleme</li><li>En fazla 3 sayfa</li><li>HTML indirme ve yayınlama yok</li></ul>
-        <button type="button" onclick="selectPlan('Başlangıç')">Ücretsiz Dene</button>
-      </div>
-      <div class="pkg featured">
-        <div class="badge">PROFESYONEL</div>
-        <h3>Pro</h3>
-        <ul>
-          <li><strong>Üret</strong></li>
-          <li>Daha fazla proje</li>
-          <li>Gelişmiş AI tasarım</li>
-          <li>Çok sayfalı site oluşturma</li>
-          <li>HTML/CSS/JS dışa aktarma</li>
-          <li>Kendi hostingine aktarma</li>
-          <li>Alan adı bağlama</li>
-        </ul>
-        <button type="button" onclick="selectPlan('Pro')">Pro'yu Seç</button>
-      </div>
-      <div class="pkg">
-        <h3>Premium</h3>
-        <ul>
-          <li><strong>Profesyonel yönet</strong></li>
-          <li>Pro özelliklerinin tamamı</li>
-          <li>Yüksek AI kullanım kotası</li>
-          <li>Müşteri projeleri yönetimi</li>
-          <li>Sürüm geçmişi ve yedekleme</li>
-          <li>Gelişmiş yayınlama seçenekleri</li>
-          <li>Öncelikli destek</li>
-        </ul>
-        <button type="button" onclick="selectPlan('Premium')">Premium'u Seç</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- ANA ÇALIŞMA ALANI -->
-<div class="panel" id="mainPanel">
+<div class="panel active" id="mainPanel">
   <!-- SOL: SAYFA YÖNETİMİ + MENÜ + BLOKLAR -->
   <div class="left-col">
     <!-- ÇOKLU SAYFA VE MENÜ ADAPTASYONU -->
@@ -424,73 +379,6 @@ header button.btn-rescue:hover { background:#34d399; }
     </div>
     <div class="pages-box" id="customBlockLibrary"><div class="panel-title"><span>🧰 Blok Kitaplığım</span><button class="mini-btn" type="button" onclick="saveSelectedAsCustomBlock()">Seçileni Kaydet</button></div><div id="savedBlockList"><small style="color:#94a3b8">Kaydettiğiniz özel bloklar burada görünür.</small></div></div>
 
-    <!-- OLUŞTURMA YÖNTEMİ -->
-    <div class="design-choice">
-      <div class="panel-title"><span>🧭 Nasıl Başlamak İstersiniz?</span></div>
-      <div class="creation-modes">
-        <button type="button" class="creation-mode active" data-mode="template" onclick="setCreationMode('template')">🧩 Hazır Tasarım</button>
-        <button type="button" class="creation-mode" data-mode="custom" onclick="setCreationMode('custom')">✨ İsteğime Göre</button>
-        <button type="button" class="creation-mode" data-mode="scratch" onclick="startFromScratch()">＋ Sıfırdan Başla</button>
-      </div>
-      <p id="creationModeHint">Mesleğinize uygun hazır siteyi seçin; tüm alanları sonradan düzenleyebilirsiniz.</p>
-    </div>
-
-    <!-- TASARIM SEVİYESİ -->
-    <div class="design-choice">
-      <div class="panel-title"><span>🎨 Tasarım Seviyesi</span></div>
-      <select id="designStyleSelect" onchange="changeDesignStyle(this.value)">
-        <option value="mini">Mini Tasarım</option>
-        <option value="standard">Standart Tasarım</option>
-        <option value="pro">Pro Tasarım</option>
-        <option value="premium" selected>Premium Tasarım</option>
-      </select>
-      <small>Meslek şablonunu seçtiğiniz seviyenin tasarım dili ve kapsamıyla oluşturur.</small>
-    </div>
-
-    <!-- PROFESYONEL MESLEK KATALOĞU -->
-    <div class="profession-picker">
-      <div class="panel-title"><span>✦ Meslek ve Sektör Seçimi</span></div>
-      <div class="profession-select-wrap">
-        <select id="professionSelect" onchange="selectProfessionTemplate(this.value)">
-          <option value="">Meslek seçin — hazır site tasarımını açın</option>
-          <optgroup label="Hukuk ve Kamu">
-            <option value="avukat">⚖️ Avukat / Hukuk Bürosu</option><option value="arabulucu">Arabulucu</option><option value="noter">Noter</option><option value="mali müşavir">Mali Müşavir</option><option value="danışmanlık">Kamu ve Yönetim Danışmanı</option>
-          </optgroup>
-          <optgroup label="Sağlık ve Yaşam">
-            <option value="doktor">Doktor / Muayenehane</option><option value="diş kliniği">Diş Hekimi / Diş Kliniği</option><option value="psikolog">Psikolog</option><option value="psikiyatri">Psikiyatri Kliniği</option><option value="fizyoterapist">Fizyoterapist</option><option value="diyetisyen">Diyetisyen</option><option value="veteriner">Veteriner</option><option value="göz kliniği">Göz Kliniği</option><option value="estetik">Estetik Merkezi</option><option value="eczane">Eczane</option><option value="sağlık merkezi">Sağlık Merkezi</option><option value="hemşire">Hemşirelik Hizmetleri</option><option value="kişisel antrenör">Kişisel Antrenör</option><option value="yoga">Yoga / Pilates Stüdyosu</option>
-          </optgroup>
-          <optgroup label="Mimarlık, Mühendislik ve İnşaat">
-            <option value="mimarlık">Mimar / Mimarlık Ofisi</option><option value="iç mimar">İç Mimar</option><option value="inşaat">İnşaat Firması</option><option value="mühendis">Mühendislik Ofisi</option><option value="harita mühendisi">Harita ve Kadastro</option><option value="peyzaj">Peyzaj Mimarı</option><option value="şehir plancısı">Şehir Plancısı</option><option value="dekorasyon">Dekorasyon</option><option value="emlak">Gayrimenkul / Emlak</option><option value="enerji">Enerji Sistemleri</option>
-          </optgroup>
-          <optgroup label="Eğitim ve Akademi">
-            <option value="eğitim">Okul / Eğitim Kurumu</option><option value="kurs">Kurs Merkezi</option><option value="özel öğretmen">Özel Öğretmen</option><option value="dil okulu">Dil Okulu</option><option value="üniversite">Akademi / Üniversite</option><option value="anaokulu">Anaokulu</option><option value="sürücü kursu">Sürücü Kursu</option><option value="eğitim danışmanı">Eğitim Danışmanı</option>
-          </optgroup>
-          <optgroup label="Yeme-İçme ve Konaklama">
-            <option value="restoran">Restoran</option><option value="kafe">Kafe / Kahve Dükkanı</option><option value="pastane">Pastane / Fırın</option><option value="catering">Catering</option><option value="otel">Otel / Konaklama</option><option value="pansiyon">Pansiyon</option><option value="turizm">Turizm / Seyahat Acentesi</option><option value="organizasyon">Düğün ve Etkinlik Organizasyonu</option>
-          </optgroup>
-          <optgroup label="Güzellik, Moda ve Kişisel Bakım">
-            <option value="kuaför">Kuaför</option><option value="güzellik">Güzellik Salonu</option><option value="berber">Berber</option><option value="makyaj">Makyaj Uzmanı</option><option value="moda tasarım">Moda Tasarımcısı</option><option value="terzi">Terzi / Moda Atölyesi</option><option value="takı">Takı ve Mücevher</option>
-          </optgroup>
-          <optgroup label="Otomotiv ve Teknik Hizmetler">
-            <option value="oto servis">Oto Servis</option><option value="oto galeri">Oto Galeri</option><option value="oto yıkama">Oto Yıkama / Detaylandırma</option><option value="lastik">Lastik Servisi</option><option value="kaporta">Kaporta ve Boya</option><option value="teknik servis">Teknik Servis</option><option value="bilgisayar servisi">Bilgisayar Servisi</option><option value="elektrikçi">Elektrikçi</option><option value="tesisatçı">Su ve Tesisat Ustası</option><option value="klima">Klima ve İklimlendirme</option>
-          </optgroup>
-          <optgroup label="Teknoloji, Yazılım ve Dijital">
-            <option value="yazılım">Yazılım Şirketi</option><option value="ajans">Dijital Ajans</option><option value="siber güvenlik">Siber Güvenlik</option><option value="yapay zeka">Yapay Zekâ Girişimi</option><option value="e-ticaret">E-Ticaret</option><option value="mobil uygulama">Mobil Uygulama Geliştirici</option><option value="oyun stüdyosu">Oyun Stüdyosu</option><option value="telekom">Telekomünikasyon</option>
-          </optgroup>
-          <optgroup label="Ticaret, Finans ve Kurumsal">
-            <option value="mağaza">Perakende Mağaza</option><option value="toptan">Toptan Ticaret</option><option value="finans">Finans Danışmanlığı</option><option value="sigorta">Sigorta Acentesi</option><option value="lojistik">Lojistik / Nakliye</option><option value="dış ticaret">Dış Ticaret</option><option value="insan kaynakları">İnsan Kaynakları</option><option value="danışmanlık">Kurumsal Danışmanlık</option><option value="üretim">Üretim / Fabrika</option>
-          </optgroup>
-          <optgroup label="Sanat, Medya ve Yaratıcı Meslekler">
-            <option value="fotoğrafçı">Fotoğrafçı</option><option value="videograf">Video Prodüksiyon</option><option value="grafik tasarım">Grafik Tasarımcı</option><option value="müzisyen">Müzisyen</option><option value="sanatçı">Sanatçı / Portfolyo</option><option value="yazar">Yazar / Yayıncı</option><option value="haber">Medya / Haber</option><option value="içerik üretici">İçerik Üreticisi</option>
-          </optgroup>
-          <optgroup label="Diğer Hizmetler">
-            <option value="temizlik">Temizlik Şirketi</option><option value="güvenlik">Güvenlik Şirketi</option><option value="nakliyat">Nakliyat</option><option value="çiçekçi">Çiçekçi</option><option value="pet shop">Pet Shop</option><option value="tarım">Tarım ve Hayvancılık</option><option value="dernek">Dernek / Vakıf</option><option value="otel">Etkinlik Mekânı</option>
-          </optgroup>
-        </select>
-        <span class="profession-select-arrow">⌄</span>
-      </div>
-      <small class="profession-hint">Sektörünüzü seçin. Seçiminize uygun çok sayfalı, profesyonel tasarım otomatik oluşturulur.</small>
-    </div>
   </div>
 
   <!-- ORTA: GENİŞ CANLI ÖNİZLEME -->
@@ -504,18 +392,12 @@ header button.btn-rescue:hover { background:#34d399; }
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="active-page-badge" id="activePageBadge">Sayfa: Ana Sayfa</span>
-        <span id="blockCountLabel">0 Bölüm</span><select id="siteFlowMode" title="Sayfa görünümü" onchange="setSiteFlowMode(this.value)" style="max-width:145px;background:#172033;color:#e2e8f0;border:1px solid #475569;border-radius:7px;padding:5px;font-size:11px"><option value="continuous">Tek sayfa akışı</option><option value="sectioned">Bölümlü görünüm</option></select>
+        <span id="blockCountLabel">0 Öğe</span><select id="siteFlowMode" title="Tuval düzeni" onchange="setSiteFlowMode(this.value)" style="max-width:145px;background:#172033;color:#e2e8f0;border:1px solid #475569;border-radius:7px;padding:5px;font-size:11px"><option value="continuous">Serbest tuval</option><option value="sectioned">Bölümlü düzen</option></select>
       </div>
     </div>
 
     <div id="preview"></div>
 
-    <!-- TEK SATIR SADE KOMUT ÇUBUĞU -->
-    <div class="compact-cmd-bar">
-      <input id="cmdInput" placeholder="'Hizmetler sayfası ekle', 'Menü ekle', 'Diş kliniği sitesi yap'..." onkeydown="if(event.key==='Enter')runCommand()">
-      <button onclick="runCommand()">Uygula ➤</button>
-      <span class="status-toast" id="statusToast">Hazır</span>
-    </div>
   </div>
 
   <!-- SAĞ: SAYFA & BLOK AYARLARI -->
@@ -632,47 +514,7 @@ let pages = [
 let currentPageId = 'home';
 let selected = -1;
 let undoStack = [];
-let currentPlan = null;
-let selectedDesignStyle = 'standard';
-let selectedCreationMode = 'template';
 let siteFlowMode = 'continuous';
-function setCreationMode(mode){
-  selectedCreationMode = mode;
-  document.querySelectorAll('.creation-mode').forEach(btn => btn.classList.toggle('active',btn.dataset.mode===mode));
-  const hint = document.getElementById('creationModeHint');
-  if(hint) hint.textContent = mode === 'custom'
-    ? 'İsteğinizi aşağıdaki komut alanına yazın. Mevcut düzeni koruyarak uygulanabilir değişiklikleri yapabilirsiniz.'
-    : 'Mesleğinize uygun hazır siteyi seçin; tüm alanları sonradan düzenleyebilirsiniz.';
-  if(mode==='custom') document.getElementById('cmdInput').focus();
-}
-function startFromScratch(){
-  pushUndo();
-  pages = [{id:'home',title:'Ana Sayfa',inMenu:true,blocks:[]}];
-  currentPageId = 'home';
-  selected = -1;
-  document.getElementById('siteName').value = 'Yeni Web Sitesi';
-  selectedCreationMode = 'scratch';
-  document.querySelectorAll('.creation-mode').forEach(btn => btn.classList.toggle('active',btn.dataset.mode==='scratch'));
-  const hint = document.getElementById('creationModeHint');
-  if(hint) hint.textContent = 'Boş bir çalışma alanı açıldı. Blok ekleyin veya komut alanından sayfa ve içerik oluşturmaya başlayın.';
-  render();
-  notify('Boş çalışma alanı hazır. Tasarımınızı oluşturmaya başlayabilirsiniz.');
-}
-function changeDesignStyle(style){
-  selectedDesignStyle = style || 'standard';
-  let changed = false;
-  pages.forEach(page => page.blocks.forEach(block => {
-    if(block.designStyle !== undefined){
-      block.designStyle = selectedDesignStyle;
-      changed = true;
-    }
-  }));
-  if(changed) renderPreviewOnly();
-  const select = document.getElementById('designStyleSelect');
-  if(select && select.value !== selectedDesignStyle) select.value = selectedDesignStyle;
-  notify('Tasarım görünümü: ' + ({mini:'Mini',standard:'Standart',pro:'Pro',premium:'Premium'}[selectedDesignStyle] || 'Standart'));
-}
-
 const COLORS = {
   kırmızı:'#ef4444', mavi:'#3b82f6', lacivert:'#1e3a8a', yeşil:'#22c55e',
   sarı:'#eab308', turuncu:'#f97316', mor:'#8b5cf6', pembe:'#ec4899',
@@ -690,23 +532,6 @@ function notify(msg){
 
 function norm(s){
   return String(s || '').toLocaleLowerCase('tr').replace(/[İI]/g,'i').replace(/ı/g,'i');
-}
-
-function selectPlan(name){
-  currentPlan = name;
-  document.getElementById('planBadge').textContent = name === 'Başlangıç' ? 'Demo Modu' : 'Paket: ' + name;
-  document.getElementById('packageModal').classList.add('hidden');
-  document.getElementById('mainPanel').classList.add('active');
-  const exportButtons = document.querySelectorAll('header button[onclick="openExport()"], .settings button[onclick="openExport()"]');
-  exportButtons.forEach(button => {
-    button.disabled = false;
-    button.title = 'Dışa aktarma ve kullanım için üyelik başvurusu gerekir.';
-    button.style.opacity = '';
-    button.style.cursor = '';
-  });
-  if(name === 'Başlangıç') notify('Demo modu: En fazla 3 sayfa. Dışa aktarma için üyelik başvurusu gerekir.');
-  else notify(name + ' seçildi. Tasarımınızı hazırlayın; dışa aktarma aşamasında başvuru istenir.');
-  render();
 }
 
 function requestDomainConnection(){
@@ -782,11 +607,7 @@ function syncMenuToAllPages(){
 }
 
 function createNewPage(customTitle){
-  if(currentPlan === 'Başlangıç' && pages.length >= 3){
-    notify('Demo kullanımında en fazla 3 sayfa oluşturabilirsiniz.');
-    return;
-  }
-  const input = document.getElementById('newPageInput');
+    const input = document.getElementById('newPageInput');
   const title = (customTitle || input.value).trim();
   if(!title){
     notify('Lütfen sayfa başlığı yazın');
@@ -1250,319 +1071,6 @@ function pushUndo(){
 }
 
 // ========== ÇOKLU SAYFA MESLEK SİTESİ ÜRETİCİ & EKSİK TAMAMLAYICI ==========
-const PROFESSIONS = [
-  {
-    keys: ['avukat', 'hukuk','arabulucu','noter'],
-    designFamily:'legal',
-    siteName: 'Kaya Hukuk Bürosu',
-    mainColor: '#1e3a8a',
-    font: 'Georgia,serif',
-    pages: [
-      { title: 'Ana Sayfa', blocks: [
-        { type:'hero', title:'Haklarınızı Güçlü Hukuki Stratejiyle Koruyoruz', text:'Ticaret, ceza ve aile hukukunda şeffaf ve sonuç odaklı danışmanlık.', bg:'#1e3a8a', color:'#ffffff', btn:'#f59e0b' },
-        { type:'cards', title:'Uzmanlık Alanlarımız', text:'Ticaret Hukuku • Aile & Miras Hukuku • İş Hukuku', bg:'#ffffff', color:'#1e293b', btn:'#1e3a8a' }
-      ]},
-      { title: 'Hakkımızda', blocks: [
-        { type:'about', title:'Kurumsal Hukuk Yaklaşımımız', text:'Müvekkillerimizin hukuki süreçlerini titizlikle analiz ediyor, önleyici hukuk ve dava takibi sunuyoruz.', bg:'#f8fafc', color:'#1e293b', btn:'#1e3a8a' }
-      ]},
-      { title: 'İletişim', blocks: [
-        { type:'contact', title:'Danışmanlık Randevusu', text:'Dosyanız için ön değerlendirme talebi oluşturun.', bg:'#ffffff', color:'#1e293b', btn:'#1e3a8a' }
-      ]}
-    ]
-  },
-  {
-    keys: ['diş', 'dis', 'doktor', 'klinik','psikolog','psikiyatri','fizyoterapist','diyetisyen','veteriner','göz kliniği','estetik','eczane','hemşire','kişisel antrenör','yoga','pilates'],
-    designFamily:'clinic',
-    siteName: 'NovaDent Diş Kliniği',
-    mainColor: '#0284c7',
-    font: "'Segoe UI',sans-serif",
-    pages: [
-      { title: 'Ana Sayfa', blocks: [
-        { type:'hero', title:'Sağlıklı ve Özgüvenli Gülüşler', text:'Dijital ölçüm teknolojileri ve uzman hekim kadromuzla ağrısız tedavi deneyimi.', bg:'#0284c7', color:'#ffffff', btn:'#f59e0b' },
-        { type:'cards', title:'Tedavilerimiz', text:'İmplant & Protez • Gülüş Tasarımı • Ortodonti', bg:'#ffffff', color:'#1e293b', btn:'#0284c7' }
-      ]},
-      { title: 'Tedaviler', blocks: [
-        { type:'about', title:'Modern Diş Hekimliği Uygulamaları', text:'Steril klinik ortamında çocuk ve yetişkin hastalarımıza özel tedavi planları hazırlıyoruz.', bg:'#f8fafc', color:'#1e293b', btn:'#0284c7' },
-        { type:'gallery', title:'Kliniğimizden Kareler', text:'Teknolojik Altyapı', bg:'#ffffff', color:'#1e293b', btn:'#0284c7' }
-      ]},
-      { title: 'Randevu', blocks: [
-        { type:'contact', title:'Online Muayene Randevusu', text:'Bilgilerinizi bırakın, sizi hemen arayalım.', bg:'#ffffff', color:'#1e293b', btn:'#0284c7' }
-      ]}
-    ]
-  },
-  {
-    keys: ['restoran', 'kafe', 'yemek','pastane','fırın','catering'],
-    designFamily:'restaurant',
-    siteName: 'Lezzet Durağı Restoran',
-    mainColor: '#b45309',
-    font: 'Georgia,serif',
-    pages: [
-      { title: 'Ana Sayfa', blocks: [
-        { type:'hero', title:'Taze Malzemeler, Unutulmaz Lezzetler', text:'Geleneksel tarifleri modern sunumlarla buluşturduğumuz sofralarımıza davetlisiniz.', bg:'#b45309', color:'#ffffff', btn:'#f59e0b' },
-        { type:'cards', title:'Öne Çıkanlar', text:'Odun Ateşi Izgaralar • Özel Tatlılar • Kahvaltı & Brunch', bg:'#ffffff', color:'#1e293b', btn:'#b45309' }
-      ]},
-      { title: 'Menü', blocks: [
-        { type:'gallery', title:'Menümüzden Seçmeler', text:'Şefin Özel Tabakları', bg:'#f8fafc', color:'#1e293b', btn:'#b45309' }
-      ]},
-      { title: 'Rezervasyon', blocks: [
-        { type:'contact', title:'Masa Rezervasyonu', text:'Özel gün ve akşam yemekleri için yerinizi ayırtın.', bg:'#ffffff', color:'#1e293b', btn:'#b45309' }
-      ]}
-    ]
-  },
-  {
-    keys: ['mimar', 'mimarlık', 'inşaat', 'insaat','iç mimar','peyzaj','şehir plancısı','dekorasyon','harita mühendisi','mühendis','enerji'],
-    designFamily:'architecture',
-    siteName: 'Aras Mimarlık & Yapı',
-    mainColor: '#334155',
-    font: "'Segoe UI',sans-serif",
-    pages: [
-      { title: 'Ana Sayfa', blocks: [
-        { type:'hero', title:'Estetik ve Güvenli Yaşam Alanları', text:'Konsept tasarımdan anahtar teslim uygulamaya kadar modern mimari çözümler.', bg:'#334155', color:'#ffffff', btn:'#f59e0b' },
-        { type:'cards', title:'Hizmetlerimiz', text:'Mimari Proje • 3D Görselleştirme • İç Mimari', bg:'#ffffff', color:'#1e293b', btn:'#334155' }
-      ]},
-      { title: 'Projeler', blocks: [
-        { type:'gallery', title:'Tamamlanan Projelerimiz', text:'Konut ve Ticari Yapılar', bg:'#f8fafc', color:'#1e293b', btn:'#334155' }
-      ]},
-      { title: 'İletişim', blocks: [
-        { type:'contact', title:'Proje Teklifi Alın', text:'Projeniz için keşif talebi oluşturun.', bg:'#ffffff', color:'#1e293b', btn:'#334155' }
-      ]}
-    ]
-  },
-  {
-    keys: ['yazılım', 'yazilim', 'ajans','siber güvenlik','yapay zeka','mobil uygulama','oyun stüdyosu','telekom','grafik tasarım','içerik üretici','videograf'],
-    designFamily:'agency',
-    siteName: 'ÇAĞBAŞ Creative Studio',
-    mainColor: '#4f46e5',
-    font: "'Segoe UI',sans-serif",
-    pages: [
-      { title: 'Ana Sayfa', blocks: [
-        { type:'hero', title:'Yeni Nesil Web ve Yapay Zekâ Çözümleri', text:'Modern arayüz tasarımı, yüksek hızlı yazılım ve dijital içerik üretimi.', bg:'#4f46e5', color:'#ffffff', btn:'#f59e0b' },
-        { type:'cards', title:'Disiplinlerimiz', text:'Web Tasarımı • Yapay Zekâ Üretimi • Marka Kimliği', bg:'#ffffff', color:'#1e293b', btn:'#4f46e5' }
-      ]},
-      { title: 'Portfolyo', blocks: [
-        { type:'gallery', title:'Seçilmiş Çalışmalar', text:'Dijital Projeler', bg:'#f8fafc', color:'#1e293b', btn:'#4f46e5' }
-      ]},
-      { title: 'Teklif Al', blocks: [
-        { type:'contact', title:'Projenizi Başlatalım', text:'İhtiyaçlarınızı yazın, size özel plan hazırlayalım.', bg:'#ffffff', color:'#1e293b', btn:'#4f46e5' }
-      ]}
-    ]
-  },
-  {
-    keys: ['emlak', 'gayrimenkul','oto galeri'],
-    designFamily:'realestate',
-    siteName: 'Elit Gayrimenkul',
-    mainColor: '#0f766e',
-    font: "'Segoe UI',sans-serif",
-    pages: [
-      { title: 'Ana Sayfa', blocks: [
-        { type:'hero', title:'Hayalinizdeki Eve Güvenle Ulaşın', text:'Konut ve ticari gayrimenkul yatırımlarında güncel piyasa analizi.', bg:'#0f766e', color:'#ffffff', btn:'#f59e0b' },
-        { type:'cards', title:'Hizmetlerimiz', text:'Konut Alım Satım • Ticari Portföy • Ücretsiz Ekspertiz', bg:'#ffffff', color:'#1e293b', btn:'#0f766e' }
-      ]},
-      { title: 'Portföy', blocks: [
-        { type:'gallery', title:'Öne Çıkan İlanlar', text:'Güncel Portföyler', bg:'#f8fafc', color:'#1e293b', btn:'#0f766e' }
-      ]},
-      { title: 'İletişim', blocks: [
-        { type:'contact', title:'Değerleme & Bilgi Talebi', text:'Aradığınız kriterleri bize iletin.', bg:'#ffffff', color:'#1e293b', btn:'#0f766e' }
-      ]}
-    ]
-  },
-  {
-    keys:['kuaför','kuafor','güzellik','guzellik','estetik salonu','berber','makyaj','moda tasarım','terzi','takı'],
-    designFamily:'beauty',
-    siteName:'Luna Güzellik & Kuaför', mainColor:'#be185d', font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Kendinize Zaman Ayırın',text:'Saç, bakım ve güzellik uygulamalarında profesyonel dokunuş.',bg:'#be185d',color:'#ffffff',btn:'#f9a8d4'},{type:'cards',title:'Hizmetlerimiz',text:'Saç Tasarımı • Cilt Bakımı • Profesyonel Makyaj',bg:'#ffffff',color:'#1e293b',btn:'#be185d'}]},
-      {title:'Hizmetlerimiz',blocks:[{type:'cards',title:'Bakım ve Güzellik Uygulamaları',text:'Saç Kesim & Renklendirme • Cilt Bakımı • Özel Gün Hazırlığı',bg:'#fff1f2',color:'#1e293b',btn:'#be185d'}]},
-      {title:'Randevu',blocks:[{type:'contact',title:'Randevunuzu Oluşturun',text:'Size uygun gün ve saat için bize ulaşın.',bg:'#ffffff',color:'#1e293b',btn:'#be185d'}]}
-    ]
-  },
-  {
-    keys:['otel','turizm','konaklama','pansiyon','etkinlik mekânı'],
-    designFamily:'hotel',
-    siteName:'Mavi Kıyı Hotel',mainColor:'#0e7490',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Konforun ve Huzurun Adresi',text:'Unutulmaz bir konaklama deneyimi için sizi bekliyoruz.',bg:'#0e7490',color:'#ffffff',btn:'#fbbf24'},{type:'cards',title:'Konaklama Seçenekleri',text:'Standart Odalar • Aile Süitleri • Deniz Manzaralı Odalar',bg:'#ffffff',color:'#1e293b',btn:'#0e7490'}]},
-      {title:'Odalar',blocks:[{type:'gallery',title:'Odalarımızı Keşfedin',text:'Konforlu yaşam alanları',bg:'#f0fdfa',color:'#1e293b',btn:'#0e7490'}]},
-      {title:'İletişim & Rezervasyon',blocks:[{type:'contact',title:'Rezervasyon Talebi',text:'Konaklama tarihinizi bize iletin.',bg:'#ffffff',color:'#1e293b',btn:'#0e7490'}]}
-    ]
-  },
-  {
-    keys:['sağlık merkezi','saglik merkezi','sağlık','saglik','poliklinik','sağlık hizmeti'],
-    designFamily:'health',
-    siteName:'Yaşam Sağlık Merkezi',mainColor:'#0f766e',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Sağlığınız İçin Yanınızdayız',text:'Bilgilendirme ve randevu süreçlerinde güvenilir sağlık hizmeti.',bg:'#0f766e',color:'#ffffff',btn:'#14b8a6'},{type:'cards',title:'Birimlerimiz',text:'Genel Sağlık • Danışmanlık • Kontrol ve Takip',bg:'#ffffff',color:'#1e293b',btn:'#0f766e'}]},
-      {title:'Birimlerimiz',blocks:[{type:'about',title:'Sağlık Birimlerimiz',text:'Hizmet kapsamı ve başvuru süreçleri hakkında bilgi alın.',bg:'#f0fdfa',color:'#1e293b',btn:'#0f766e'}]},
-      {title:'Randevu',blocks:[{type:'contact',title:'Randevu Talebi',text:'İletişim bilgilerinizi bırakın.',bg:'#ffffff',color:'#1e293b',btn:'#0f766e'}]}
-    ]
-  },
-  {
-    keys:['eğitim','egitim','kurs','akademi','özel öğretmen','dil okulu','üniversite','anaokulu','sürücü kursu','eğitim danışmanı'],
-    designFamily:'education',
-    siteName:'Pusula Eğitim Akademisi',mainColor:'#4338ca',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Hedeflerinize Birlikte Ulaşalım',text:'Eğitim programları ve uzman eğitmen kadrosuyla öğrenme yolculuğunuz.',bg:'#4338ca',color:'#ffffff',btn:'#fbbf24'},{type:'cards',title:'Programlarımız',text:'Yabancı Dil • Sınav Hazırlık • Mesleki Eğitim',bg:'#ffffff',color:'#1e293b',btn:'#4338ca'}]},
-      {title:'Eğitimler',blocks:[{type:'cards',title:'Eğitim Programları',text:'Grup Dersleri • Birebir Eğitim • Online Eğitim',bg:'#eef2ff',color:'#1e293b',btn:'#4338ca'}]},
-      {title:'Kayıt & İletişim',blocks:[{type:'contact',title:'Bilgi ve Kayıt Talebi',text:'Programlar hakkında bilgi alın.',bg:'#ffffff',color:'#1e293b',btn:'#4338ca'}]}
-    ]
-  },
-  {
-    keys:['oto servis','oto','otomotiv','tamirhane','oto yıkama','lastik','kaporta'],
-    designFamily:'auto',
-    siteName:'Usta Garaj Oto Servis',mainColor:'#334155',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Aracınız Emin Ellerde',text:'Bakım, onarım ve arıza tespitinde deneyimli servis ekibi.',bg:'#334155',color:'#ffffff',btn:'#f97316'},{type:'cards',title:'Servis Hizmetlerimiz',text:'Periyodik Bakım • Mekanik Onarım • Arıza Tespiti',bg:'#ffffff',color:'#1e293b',btn:'#334155'}]},
-      {title:'Hizmetler',blocks:[{type:'cards',title:'Bakım ve Onarım',text:'Motor Bakımı • Fren Sistemi • Elektrik & Elektronik',bg:'#f8fafc',color:'#1e293b',btn:'#334155'}]},
-      {title:'Randevu',blocks:[{type:'contact',title:'Servis Randevusu',text:'Aracınız ve ihtiyacınız hakkında bilgi verin.',bg:'#ffffff',color:'#1e293b',btn:'#334155'}]}
-    ]
-  },
-  {
-    keys:['e-ticaret','eticaret','online mağaza','online magaza','mağaza','toptan','çiçekçi','pet shop'],
-    designFamily:'commerce',
-    siteName:'NovaShop',mainColor:'#7c3aed',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Yeni Sezonu Keşfedin',text:'Özenle seçilmiş ürünlerle alışveriş deneyiminizi yenileyin.',bg:'#7c3aed',color:'#ffffff',btn:'#fbbf24'},{type:'cards',title:'Kategoriler',text:'Yeni Gelenler • Çok Satanlar • Kampanyalar',bg:'#ffffff',color:'#1e293b',btn:'#7c3aed'}]},
-      {title:'Kategoriler',blocks:[{type:'gallery',title:'Ürün Koleksiyonu',text:'Öne çıkan ürünler',bg:'#f5f3ff',color:'#1e293b',btn:'#7c3aed'}]},
-      {title:'İletişim',blocks:[{type:'contact',title:'Sipariş ve Destek',text:'Ürün ve siparişleriniz için bize ulaşın.',bg:'#ffffff',color:'#1e293b',btn:'#7c3aed'}]}
-    ]
-  },
-  {
-    keys:['fotoğrafçı','fotografci','fotoğraf','fotograf','müzisyen','sanatçı','yazar','haber'],
-    designFamily:'photo',
-    siteName:'Kare Fotoğraf Stüdyosu',mainColor:'#475569',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Anlarınızı Ölümsüzleştiriyoruz',text:'Düğün, portre ve kurumsal çekimlerde yaratıcı fotoğrafçılık.',bg:'#475569',color:'#ffffff',btn:'#c084fc'},{type:'cards',title:'Çekim Paketlerimiz',text:'Düğün & Nişan • Portre • Kurumsal Çekim',bg:'#ffffff',color:'#1e293b',btn:'#475569'}]},
-      {title:'Portfolyo',blocks:[{type:'gallery',title:'Fotoğraf Galerisi',text:'Seçilmiş çalışmalar',bg:'#f8fafc',color:'#1e293b',btn:'#475569'}]},
-      {title:'İletişim',blocks:[{type:'contact',title:'Çekim Talebi',text:'Etkinlik ve çekim detaylarını paylaşın.',bg:'#ffffff',color:'#1e293b',btn:'#475569'}]}
-    ]
-  },
-  {
-    keys:['teknik servis','teknik','bilgisayar servisi','elektrikçi','tesisatçı','klima'],
-    designFamily:'tech',
-    siteName:'TeknoFix Teknik Servis',mainColor:'#0369a1',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Teknolojiniz İçin Hızlı Destek',text:'Bilgisayar, telefon ve elektronik cihazlar için bakım ve onarım.',bg:'#0369a1',color:'#ffffff',btn:'#38bdf8'},{type:'cards',title:'Teknik Hizmetler',text:'Arıza Tespiti • Bakım & Onarım • Veri Kurtarma',bg:'#ffffff',color:'#1e293b',btn:'#0369a1'}]},
-      {title:'Hizmetler',blocks:[{type:'cards',title:'Onarım Çözümleri',text:'Bilgisayar • Telefon • Ağ Sistemleri',bg:'#f0f9ff',color:'#1e293b',btn:'#0369a1'}]},
-      {title:'Destek',blocks:[{type:'contact',title:'Servis Talebi Oluşturun',text:'Cihazınız ve arızası hakkında bilgi verin.',bg:'#ffffff',color:'#1e293b',btn:'#0369a1'}]}
-    ]
-  },
-  {
-    keys:['danışmanlık','danismanlik','danışman','danisman','mali müşavir','finans','sigorta','lojistik','dış ticaret','insan kaynakları','üretim','temizlik','güvenlik','nakliyat','tarım','dernek'],
-    designFamily:'consulting',
-    siteName:'Pusula Danışmanlık',mainColor:'#1d4ed8',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Doğru Kararlar, Güçlü Adımlar',text:'İşletmelere strateji, süreç ve gelişim danışmanlığı.',bg:'#1d4ed8',color:'#ffffff',btn:'#fbbf24'},{type:'cards',title:'Danışmanlık Alanlarımız',text:'İş Geliştirme • Proje Yönetimi • Kurumsal Eğitim',bg:'#ffffff',color:'#1e293b',btn:'#1d4ed8'}]},
-      {title:'Hizmetlerimiz',blocks:[{type:'about',title:'Çözüm Odaklı Danışmanlık',text:'İhtiyaç analiziyle başlayan, ölçülebilir hedeflere odaklanan çalışma modeli.',bg:'#eff6ff',color:'#1e293b',btn:'#1d4ed8'}]},
-      {title:'İletişim',blocks:[{type:'contact',title:'Ön Görüşme Talebi',text:'İhtiyacınızı paylaşın, birlikte değerlendirelim.',bg:'#ffffff',color:'#1e293b',btn:'#1d4ed8'}]}
-    ]
-  },
-  {
-    keys:['organizasyon','etkinlik','düğün','dugun'],
-    designFamily:'events',
-    siteName:'Anı Organizasyon',mainColor:'#a21caf',font:"'Segoe UI',sans-serif",
-    pages:[
-      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Hayallerinizdeki Etkinliği Tasarlıyoruz',text:'Düğün, davet ve kurumsal organizasyonlarda yaratıcı çözümler.',bg:'#a21caf',color:'#ffffff',btn:'#f0abfc'},{type:'cards',title:'Organizasyonlarımız',text:'Düğün & Nişan • Kurumsal Etkinlik • Özel Davet',bg:'#ffffff',color:'#1e293b',btn:'#a21caf'}]},
-      {title:'Hizmetler',blocks:[{type:'gallery',title:'Etkinliklerimizden Kareler',text:'Özel anlardan seçkiler',bg:'#fdf4ff',color:'#1e293b',btn:'#a21caf'}]},
-      {title:'Teklif Al',blocks:[{type:'contact',title:'Etkinliğinizi Planlayalım',text:'Tarih ve etkinlik detaylarını paylaşın.',bg:'#ffffff',color:'#1e293b',btn:'#a21caf'}]}
-    ]
-  }
-];
-
-function buildMultiPageProfession(prof){
-  pushUndo();
-  const style=selectedDesignStyle||'premium', family=prof.designFamily||'general', color=prof.mainColor||'#334155', ink='#172033';
-  const catalog={
-    legal:{heading:'Hukuki çalışma alanları',services:['Ticaret ve şirketler hukuku','Ceza hukuku','Aile ve miras hukuku','İş hukuku'],descs:['Şirketlerin sözleşme ve uyuşmazlık süreçlerine hukuki destek.','Soruşturma ve kovuşturma süreçlerinde hukuki temsil.','Aile ve miras hukukuna ilişkin süreçlerin takibi.','İşçi ve işveren ilişkilerinde hukuki danışmanlık.'],hero:'Hukuki süreçlerinizde güvenilir ve stratejik yaklaşım',sub:'Haklarınızı korumak için kapsamlı değerlendirme, şeffaf iletişim ve planlı hukuki destek.',pages:['Ana Sayfa','Uzmanlık Alanları','Çalışma Yaklaşımımız','Bilgi Merkezi','İletişim'],cta:'Ön Görüşme Talep Edin',accent:'#c7a66a',layout:'editorial'},
-    clinic:{heading:'Tedavi ve uygulama alanları',services:['Koruyucu diş hekimliği','Estetik diş hekimliği','İmplant ve protez','Ortodonti'],descs:['Ağız ve diş sağlığını korumaya yönelik muayene.','Kişiye özel estetik değerlendirme ve planlama.','Hekim değerlendirmesiyle implant ve protez seçenekleri.','Diş ve çene yapısına yönelik ortodontik takip.'],hero:'Sağlıklı gülüşler, özenle planlanan tedavi',sub:'Modern klinik deneyimi, anlaşılır bilgilendirme ve kişiye özel tedavi planlaması.',pages:['Ana Sayfa','Tedaviler','Kliniğimiz','Hasta Rehberi','Randevu'],cta:'Randevu Talep Edin',accent:'#67c7d7',layout:'clinical'},
-    health:{heading:'Sağlık hizmetleri',services:['Muayene ve değerlendirme','Kontrol ve takip','Uzman görüşü','Randevu planlama'],descs:['Başvuru nedeninin uzman tarafından değerlendirilmesi.','İhtiyaca göre planlanan takip süreci.','Sağlık konularında bilgilendirme ve yönlendirme.','Uygun zaman için randevu talebi.'],hero:'Sağlığınıza odaklanan, insanı merkeze alan hizmet',sub:'Bilgilendirme, değerlendirme ve takip süreçlerinde özenli sağlık deneyimi.',pages:['Ana Sayfa','Birimlerimiz','Uzman Kadromuz','Bilgilendirme','Randevu'],cta:'Randevu Oluşturun',accent:'#65bfae',layout:'clinical'},
-    restaurant:{heading:'Menüden seçkiler',services:['Şefin imza tabakları','Mevsimsel lezzetler','Özel içecekler','Tatlılar ve atıştırmalıklar'],descs:['Özenle hazırlanan mutfak seçkileri.','Mevsiminde ürünlerle hazırlanan tabaklar.','Yemek deneyimine eşlik eden içecekler.','Günün tatlı ve hafif lezzetleri.'],hero:'Lezzetin, atmosferin ve iyi anların buluşma noktası',sub:'Özenle hazırlanan menümüzü keşfedin; soframızda size de yer var.',pages:['Ana Sayfa','Menü','Mekânımız','Etkinlikler','Rezervasyon'],cta:'Masa Ayırtın',accent:'#d9a15f',layout:'hospitality'},
-    architecture:{heading:'Tasarım ve uygulama',services:['Mimari tasarım','İç mimari','3D görselleştirme','Proje ve saha koordinasyonu'],descs:['İhtiyaçtan konsept projeye bütüncül tasarım.','Mekânın işlevini ve karakterini geliştiren iç mimari.','Tasarım kararlarını görünür kılan gerçekçi sunumlar.','Proje takvimi ve uygulama aşamalarının koordinasyonu.'],hero:'Mekânlara karakter, fikirlere mimari form',sub:'Konseptten uygulamaya, estetik ve işlevi aynı çizgide buluşturan tasarım.',pages:['Ana Sayfa','Projeler','Hizmetler','Stüdyo','İletişim'],cta:'Projenizi Konuşalım',accent:'#a89b89',layout:'portfolio'},
-    agency:{heading:'Dijital üretim alanları',services:['Web tasarım ve yazılım','Marka kimliği ve grafik','Yapay zekâ çözümleri','Dijital büyüme ve içerik'],descs:['Markaya özel arayüzler ve işlevsel dijital ürünler.','Tutarlı ve ayırt edilebilir görsel kimlik sistemleri.','Üretim süreçlerine entegre edilen yapay zekâ araçları.','İçerik, kampanya ve dijital iletişim yönetimi.'],hero:'Markanız için dijitalde yeni bir standart',sub:'Strateji, tasarım ve teknolojiyi güçlü dijital deneyimlere dönüştürüyoruz.',pages:['Ana Sayfa','Hizmetler','Projeler','Stüdyo','Proje Başlat'],cta:'Projenizi Başlatın',accent:'#9b8cff',layout:'digital'},
-    realestate:{heading:'Gayrimenkul çözümleri',services:['Konut portföyü','Ticari gayrimenkul','Yatırım danışmanlığı','Değerleme ve portföy yönetimi'],descs:['Satılık ve kiralık konut seçenekleri.','Ofis, mağaza ve ticari mülk portföyü.','Bölge ve yatırım hedeflerine göre bilgilendirme.','Gayrimenkul sürecinin planlı yönetimi.'],hero:'Doğru mülk, doğru lokasyon, güvenli karar',sub:'Gayrimenkul arayışınızı piyasa bilgisi ve profesyonel danışmanlıkla kolaylaştırın.',pages:['Ana Sayfa','Portföy','Hizmetler','Bölgeler','İletişim'],cta:'Portföyü Görüşelim',accent:'#b9a06b',layout:'property'},
-    beauty:{heading:'Bakım ve güzellik',services:['Saç tasarımı','Cilt bakımı','El ve ayak bakımı','Özel gün hazırlığı'],descs:['Tarzınıza uygun kesim, renklendirme ve şekillendirme.','Bakım rutininize uygun profesyonel uygulamalar.','Bakımlı ve zarif görünüm için salon hizmetleri.','Özel anlar için kişisel hazırlık.'],hero:'Kendinizin en iyi hâline alan açın',sub:'Kişisel tarzınızı öne çıkaran bakım ve güzellik deneyimleri.',pages:['Ana Sayfa','Uygulamalar','Salon','Öncesi & Sonrası','Randevu'],cta:'Randevunuzu Alın',accent:'#d78ca9',layout:'beauty'},
-    hotel:{heading:'Konaklama deneyimi',services:['Konforlu odalar','Gastronomi','Spa ve dinlenme','Etkinlik ve toplantı'],descs:['Farklı konaklama ihtiyaçlarına uygun oda seçenekleri.','Yerel tatlar ve özenli sunumlar.','Dinlenme ve yenilenme alanları.','Özel buluşmalar için planlanabilir alanlar.'],hero:'Şehrin ritminden uzak, konforun merkezinde',sub:'Konaklamanızı özel kılan detayları keşfedin ve yolculuğunuzu planlayın.',pages:['Ana Sayfa','Odalar','Deneyimler','Galeri','Rezervasyon'],cta:'Konaklamanızı Planlayın',accent:'#c6ad7b',layout:'hospitality'},
-    education:{heading:'Eğitim programları',services:['Eğitim programları','Uzman eğitmenler','Atölye ve etkinlikler','Öğrenci gelişim takibi'],descs:['Hedeflere göre yapılandırılmış öğrenme programları.','Alanında uzman eğitim kadrosu.','Uygulamalı öğrenme ve grup çalışmaları.','Gelişimi izleyen ölçme ve değerlendirme.'],hero:'Merakla başlayan öğrenme, güçlü bir geleceğe dönüşür',sub:'Her yaş ve hedef için ilham veren, planlı ve erişilebilir eğitim deneyimi.',pages:['Ana Sayfa','Programlar','Eğitmenler','Kampüs','Başvuru'],cta:'Programları Keşfedin',accent:'#e2b85e',layout:'academic'},
-    auto:{heading:'Servis ve bakım çözümleri',services:['Periyodik bakım','Mekanik onarım','Elektronik arıza tespiti','Ekspertiz ve kontrol'],descs:['Üretici önerilerine uygun bakım planlaması.','Araç sistemlerine yönelik onarım hizmetleri.','Arıza kodu ve sistem kontrolleri.','Araç durumunun teknik olarak incelenmesi.'],hero:'Aracınız için doğru teşhis, güvenilir servis',sub:'Bakım ve onarım sürecini şeffaf bilgilendirme ve teknik özenle yönetin.',pages:['Ana Sayfa','Servis Hizmetleri','Teknoloji','Bakım Rehberi','Servis Randevusu'],cta:'Servis Randevusu Alın',accent:'#f28b45',layout:'industrial'},
-    commerce:{heading:'Öne çıkan koleksiyonlar',services:['Yeni sezon','Çok tercih edilenler','Koleksiyonlar','Kampanyalar'],descs:['Yeni ürün ve koleksiyonları keşfedin.','Öne çıkan ürünleri inceleyin.','İlgi alanınıza göre alışveriş yapın.','Güncel fırsat ve kampanyalar.'],hero:'Seçkin ürünler, zahmetsiz alışveriş deneyimi',sub:'Koleksiyonları keşfedin, aradığınız ürüne kolayca ulaşın.',pages:['Ana Sayfa','Mağaza','Koleksiyonlar','Marka Hikâyesi','Destek'],cta:'Koleksiyonu Keşfedin',accent:'#b69ae8',layout:'commerce'},
-    photo:{heading:'Görsel hikâye anlatımı',services:['Portre ve kişisel çekim','Düğün ve etkinlik','Ürün ve marka çekimi','Video prodüksiyon'],descs:['Kişiliği ve duyguyu yansıtan portreler.','Özel anların doğal ve estetik kaydı.','Markalar için güçlü görsel içerik.','Hareketli görüntü ve kurgu üretimi.'],hero:'Her karede bir hikâye, her hikâyede bir iz',sub:'Fotoğraf ve film aracılığıyla anları, markaları ve fikirleri anlatıyoruz.',pages:['Ana Sayfa','Portfolyo','Hizmetler','Hakkımda','Çekim Talebi'],cta:'Çekim Planlayın',accent:'#c5a5e8',layout:'portfolio'},
-    tech:{heading:'Teknoloji çözümleri',services:['Yazılım geliştirme','Bulut ve altyapı','Siber güvenlik','Otomasyon ve veri'],descs:['İş ihtiyaçlarına göre ölçeklenebilir yazılım.','Güvenilir bulut mimarisi ve sistem yönetimi.','Dijital varlıklar için güvenlik yaklaşımı.','Tekrarlanan süreçleri otomatikleştiren çözümler.'],hero:'Karmaşık teknolojiyi işiniz için çalışan çözüme dönüştürün',sub:'Yazılım, altyapı ve otomasyonla daha verimli dijital operasyonlar.',pages:['Ana Sayfa','Çözümler','Teknolojiler','Vaka Analizleri','İletişim'],cta:'Teknik Görüşme Planlayın',accent:'#53c5e8',layout:'digital'},
-    consulting:{heading:'Danışmanlık hizmetleri',services:['Strateji ve yol haritası','Süreç analizi','Kurumsal gelişim','Proje yönetimi'],descs:['Hedefleri netleştiren stratejik planlama.','İşleyişi inceleyen ve fırsatları belirleyen analiz.','Yetkinlik ve performans geliştirme.','Planlama, koordinasyon ve takip.'],hero:'Daha net kararlar, daha güçlü sonuçlar',sub:'İş hedeflerinizi analiz, strateji ve uygulanabilir yol haritasıyla destekleyin.',pages:['Ana Sayfa','Uzmanlık','Yaklaşımımız','İçgörüler','Görüşme'],cta:'Görüşme Talep Edin',accent:'#8da9c9',layout:'editorial'},
-    events:{heading:'Etkinlik ve organizasyon',services:['Kurumsal etkinlik','Düğün ve özel davet','Konsept ve dekor','Planlama ve koordinasyon'],descs:['Lansman, toplantı ve marka etkinlikleri.','Kişisel hikâyelere özel davet tasarımları.','Mekân ve deneyim için yaratıcı konsept.','Bütçe, takvim ve tedarikçi koordinasyonu.'],hero:'Unutulmayacak anlar, kusursuz planlama ile başlar',sub:'Fikrinizi konseptten son detaya kadar etkileyici bir deneyime dönüştürüyoruz.',pages:['Ana Sayfa','Hizmetler','Konseptler','Galeri','Teklif Al'],cta:'Etkinliğinizi Planlayın',accent:'#d6a1cf',layout:'editorial'}
-  };
-  const d=catalog[family]||catalog.consulting;
-  const items=d.services.map((title,i)=>({icon:['✦','◈','◎','↗'][i],title,description:d.descs[i],image:''}));
-  const hero={type:'hero',title:d.hero,text:d.sub,bg:color,color:'#ffffff',btn:d.accent,buttonText:d.cta,buttonHref:'#iletisim',style:{titleSize:style==='premium'?'62px':'48px',textSize:'18px',padding:style==='premium'?'140px 9%':'105px 8%'}};
-  const cards=(title,list=items,bg='#fff')=>({type:'cards',title,text:list.map(x=>x.title).join(' • '),cards:list,bg,color:ink,btn:color});
-  const about=(title,text,bg='#f7f8fa')=>({type:'about',title,text,bg,color:ink,btn:color});
-  const gallery=(title,text)=>({type:'gallery',title,text,bg:'#f5f6f8',color:ink,btn:color});
-  const contact=(title,text)=>({type:'contact',title,text,bg:'#fff',color:ink,btn:color});
-  const nav=()=>({type:'nav',title:d.pages.join('|'),text:'Logo',bg:'#fff',color:ink,btn:color,font:prof.font});
-  const footer=()=>({type:'footer',title:'© 2026 '+prof.siteName+' — Tüm hakları saklıdır.',text:'Bilgi, randevu ve iş birliği talepleri için bizimle iletişime geçin.',bg:'#111827',color:'#e5e7eb',btn:color});
-  const page=(title,blocks)=>({id:'pg_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),title,inMenu:true,blocks:[nav(),...blocks,footer()].map(b=>({...b,font:prof.font,designStyle:style,designFamily:family}))});
-  const trust={type:'stats',title:'Özenli süreç, net iletişim',text:'Çalışma yaklaşımımızın temel ilkeleri',items:[{value:'01',label:'İhtiyaç analizi'},{value:'02',label:'Şeffaf planlama'},{value:'03',label:'Süreç takibi'}],bg:'#f3f4f6',color:ink,btn:color};
-  const feedback={type:'testimonials',title:'Deneyim ve güven',text:'Bu alan gerçek müşteri yorumları ve onaylı referanslarla güncellenebilir.',items:[{name:'Müşteri yorumu',role:'Gerçek yorum eklenecek',text:'Bu örnek alanı kendi doğrulanmış müşteri geri bildiriminizle değiştirin.',rating:5}],bg:'#fff',color:ink,btn:color};
-  const faq={type:'faq',title:'Merak edilenler',text:'Sık sorulan konular hakkında bilgi alın.',items:[{question:'Nasıl başlayabiliriz?',answer:'İletişim formu üzerinden ihtiyacınızı iletebilirsiniz.'},{question:'Süreç nasıl ilerler?',answer:'İhtiyaçlar netleştirilir ve size uygun çalışma planı paylaşılır.'}],bg:'#f8fafc',color:ink,btn:color};
-  let built;
-  if(family==='legal' && style!=='mini'){
-    const black='#0d0d0d',cream='#e6d4b3',gold='#c7ad83',panel='#242222';
-    const hero={type:'hero',title:'We make law, because we love it.',text:'Hukuki uzmanlığı, deneyimi ve güçlü temsil anlayışını aynı çatı altında buluşturuyoruz.',bg:black,color:cream,btn:gold,style:{titleSize:'58px',textSize:'17px',padding:'105px 9%'}};
-    const photos={type:'gallery',items:[
-      {image:'https://images.unsplash.com/photo-1589829545856-d10d557cf95f',title:'Law & counsel'},
-      {image:'https://images.unsplash.com/photo-1521791136064-7986c2920216',title:'Working together'},
-      {image:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85',title:'Trust & advocacy'}
-    ],bg:black,color:cream,btn:gold};
-    const stats={type:'stats',title:'',text:'',items:[{value:'10+',label:'years of experience'},{value:'200+',label:'successful cases'},{value:'30+',label:'business clients'},{value:'1',label:'clear mission'}],bg:black,color:cream,btn:gold};
-    const services={type:'cards',title:'Services for businesses and individuals',cards:[
-      {icon:'▣',title:'Real estate',description:'Gayrimenkul işlemleri, kira ilişkileri ve taşınmaz uyuşmazlıklarında hukuki danışmanlık.'},
-      {icon:'◎',title:'GDPR',description:'Kişisel verilerin korunması, uyum süreçleri ve veri güvenliği danışmanlığı.'},
-      {icon:'♧',title:'Corporate',description:'Şirket kuruluşu, ticari sözleşmeler ve kurumsal hukuki süreçler.'},
-      {icon:'▤',title:'Venture capital',description:'Yatırım süreçleri, ortaklık sözleşmeleri ve girişim hukuku.'}
-    ],bg:black,color:cream,btn:gold};
-    const team={type:'team',title:'Meet our dedicated team',text:'Deneyimli hukuk ekibimizle tanışın.',members:[
-      {name:'Jess Specter',role:'Founder',bio:'Kurucu ortak · Şirketler hukuku',image:'https://images.unsplash.com/photo-1580489944761-15a19d654956'},
-      {name:'William Ross',role:'Senior Attorney',bio:'Kıdemli avukat · Ticaret hukuku',image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e'},
-      {name:'Emily Johnson',role:'Senior Attorney',bio:'Kıdemli avukat · İş hukuku',image:'https://images.unsplash.com/photo-1551836022-d5d88e9218df'},
-      {name:'Samantha Lee',role:'Corporate Counsel',bio:'Kurumsal hukuk danışmanı',image:'https://images.unsplash.com/photo-1587614382346-4ec70e388b28'}
-    ],bg:black,color:cream,btn:gold};
-    const quote={type:'testimonials',title:'',text:'',items:[{name:'Our philosophy',role:'',text:'We believe that great work comes with great relationships that are nourished over time.',rating:5}],bg:black,color:cream,btn:gold};
-    const form={type:'form',title:'Let’s work on your case together',text:'Hukuki konunuzu kısaca paylaşın; sizinle iletişime geçelim.',fields:[{name:'name',label:'Ad Soyad',type:'text',required:true},{name:'email',label:'E-posta',type:'email',required:true},{name:'phone',label:'Telefon',type:'tel',required:true},{name:'message',label:'Mesajınız',type:'textarea',required:true}],submitText:'Gönder',successMessage:'Talebiniz alındı.',bg:black,color:cream,btn:gold};
-    const faq={type:'faq',title:'Frequently asked questions',text:'Hukuki danışmanlık sürecine dair bilgiler.',items:[{question:'İlk görüşme nasıl ilerler?',answer:'Talebiniz ve mevcut belgeleriniz değerlendirilir.'},{question:'Online görüşme yapılabilir mi?',answer:'Dosyanın niteliğine ve uygunluğa göre çevrim içi görüşme planlanabilir.'}],bg:panel,color:cream,btn:gold};
-    const nav=()=>({type:'nav',title:'Home|About|Services|Other|Contact',text:'Specter Ross',bg:black,color:cream,btn:gold});
-    const foot=()=>({type:'footer',title:'© 2026 '+prof.siteName+' — All rights reserved.',text:'Professional legal counsel and representation.',bg:black,color:cream,btn:gold});
-    const pg=(title,blocks)=>({id:'pg_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),title,inMenu:true,blocks:[nav(),...blocks,foot()].map(b=>({...b,font:'Georgia,serif',designStyle:style,designFamily:'legal'}))});
-    built=[
-      pg('Home',[hero,photos,stats,services,quote]),
-      pg('About',[about('We make law, because we love it.','Specter Ross was founded by partners driven by a shared passion for law, integrity and equality.',black),team]),
-      pg('Services',[services,faq]),
-      pg('Our Team',[team,quote]),
-      pg('Insights',[about('Legal insights','Mevzuat ve uygulamadaki gelişmelere ilişkin bilgilendirici içerikler.',black),faq]),
-      pg('Contact',[form,{type:'map',title:'Visit our office',text:'Ofis adresinizi ve konumunuzu buraya ekleyin.',address:'Ofis adresi eklenecek',height:'320px',bg:panel,color:cream,btn:gold}])
-    ];
-  }else if(style==='mini'){
-    built=[page('Ana Sayfa',[hero,cards(d.heading,items.slice(0,3)),contact(d.cta,'İhtiyacınızı paylaşın; sizinle iletişime geçelim.')])];
-  }else if(style==='standard'){
-    built=[
-      page('Ana Sayfa',[hero,cards(d.heading,items.slice(0,3)),trust]),
-      page(d.pages[1],[about(d.heading,d.sub),cards(d.pages[1],items)]),
-      page(d.pages[4],[contact(d.cta,'Talebinizi iletin; ilgili ekip sizinle iletişime geçsin.'),faq])
-    ];
-  }else{
-    built=[
-      page('Ana Sayfa',[hero,trust,cards(d.heading,items.slice(0,3),'#f4f5f7'),about('Yaklaşımımız',d.sub)]),
-      page(d.pages[1],[about(d.pages[1],d.sub),cards(d.heading,items)]),
-      page(d.pages[2],[gallery(d.pages[2],'Seçilmiş çalışmalar, uygulamalar ve hizmet alanlarından görsel seçki.'),feedback]),
-      page(d.pages[3],[about('Bilgi ve ilham', 'Sektörünüze dair güncel bilgiler, çalışma notları ve sık sorulan konular.'),faq]),
-      page(d.pages[4],[contact(d.cta,'İhtiyacınızı ve beklentinizi paylaşın. Size uygun sonraki adımı birlikte belirleyelim.'),{type:'map',title:'Konum ve ulaşım',text:'İşletme adresinizi ve harita konumunuzu buradan ekleyebilirsiniz.',address:'Adres bilgisi eklenecek',height:'320px',bg:'#fff',color:ink,btn:color}])
-    ];
-  }
-  document.getElementById('siteName').value=prof.siteName;
-  document.getElementById('siteColor').value=color;
-  pages=built;currentPageId=pages[0].id;selected=1;syncMenuToAllPages();render();
-  // İlk çizimde panel ölçülerinin oturmasını bekle; yenileme gerektirmeden tam tuvali çiz.
-  const settleProfessionCanvas=()=>{const pv=document.getElementById('preview');if(!pv)return;pv.querySelectorAll('img').forEach(img=>{img.loading='eager';});renderPreviewOnly();};
-  requestAnimationFrame(()=>requestAnimationFrame(settleProfessionCanvas));
-  notify('✓ '+prof.siteName+' için '+({mini:'Mini',standard:'Standart',pro:'Pro',premium:'Premium'}[style]||'Premium')+' sektörel site kurgusu oluşturuldu.');
-}
 function fixAndProtectLayout(){
   pushUndo();
   const siteName = document.getElementById('siteName').value.trim() || 'Profesyonel Sitem';
@@ -1593,92 +1101,6 @@ function fixAndProtectLayout(){
   notify('🛡️ Tüm sayfalardaki eksikler tamamlandı ve menüler eşitlendi');
 }
 
-
-function selectProfessionTemplate(value){
-  if(!value)return;
-  const select=document.getElementById('professionSelect');
-  runCommand('Bana '+value+' için profesyonel web sitesi yap');
-  if(select)select.value='';
-}
-
-function runCommand(override){
-  const input = document.getElementById('cmdInput');
-  const raw = (override !== undefined ? override : input.value).trim();
-  if(!raw) return;
-  if(override === undefined) input.value = '';
-  const cmd = norm(raw);
-
-  // Sayfa ekleme komutu ("Hakkımızda sayfası ekle")
-  const pageMatch = raw.match(/(.+?)\s+sayfas[ıi]\s+(?:ekle|oluştur|aç)/i);
-  if(pageMatch){
-    createNewPage(pageMatch[1].trim());
-    return;
-  }
-
-  // Menü ekleme komutu
-  if(/menü ekle|menu ekle/.test(cmd)){
-    addMenuToCurrentPage();
-    return;
-  }
-
-  // Eksik tamamla / düzen koru
-  if(/(eksik|tamamla|düzeni koru|toparla|düzelt)/.test(cmd)){
-    fixAndProtectLayout();
-    return;
-  }
-
-  // Geri al
-  if(/geri al|undo/.test(cmd)){
-    if(undoStack.length){
-      const prev = JSON.parse(undoStack.pop());
-      pages = prev.pages;
-      currentPageId = prev.currentPageId;
-      selected = -1;
-      render();
-      notify('↩️ Son işlem geri alındı');
-    }
-    return;
-  }
-
-  // Meslek sitesi oluşturma
-  const matchedProf = PROFESSIONS.find(p => p.keys.some(k => cmd.includes(norm(k))));
-  if(matchedProf){
-    buildMultiPageProfession(matchedProf);
-    notify('🏗️ ' + matchedProf.siteName + ' — ' + ({mini:'Mini',standard:'Standart',pro:'Pro',premium:'Premium'}[selectedDesignStyle]||'Standart') + ' tasarım oluşturuldu');
-    return;
-  }
-
-  // Tekil blok ekleme
-  if(/ekle|oluştur/.test(cmd)){
-    for(const b of BLOCKS){
-      if(b.keys.some(k => cmd.includes(norm(k)))){
-        if(b.type === 'nav'){ addMenuToCurrentPage(); return; }
-        pushUndo();
-        addBlock(b.type);
-        notify(b.icon + ' ' + b.name + ' eklendi');
-        return;
-      }
-    }
-  }
-
-  // Renk değiştirme
-  const colorKey = Object.keys(COLORS).find(c => cmd.includes(norm(c)));
-  if(colorKey){
-    const hex = COLORS[colorKey];
-    const pg = getCurrentPage();
-    pushUndo();
-    if(selected >= 0 && pg.blocks[selected]){
-      pg.blocks[selected].bg = hex;
-    } else {
-      document.getElementById('siteColor').value = hex;
-    }
-    render();
-    notify('🎨 Renk güncellendi: ' + colorKey);
-    return;
-  }
-
-  notify('İpucu: "Hizmetler sayfası ekle", "Menü ekle", "Diş kliniği sitesi yap"');
-}
 
 // ========== ÇOKLU SAYFA HTML DIŞA AKTARIM ==========
 function buildCode(){
@@ -1904,20 +1326,12 @@ function openExport(){
 }
 
 function copyCode(){
-  if(currentPlan === 'Başlangıç'){
-    openMembershipGate();
-    return;
-  }
   codeOut.select();
   navigator.clipboard.writeText(codeOut.value);
   notify('📋 Çoklu sayfa HTML kodu kopyalandı');
 }
 
 function downloadCode(){
-  if(currentPlan === 'Başlangıç'){
-    openMembershipGate();
-    return;
-  }
   const blob = new Blob([buildCode()], {type:'text/html'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -1927,13 +1341,13 @@ function downloadCode(){
 // ===== WORKSPACE PERSISTENCE + EDITOR OPERATIONS =====
 const AUTOSAVE_KEY='cagbas-ai-studio-workspace-v2';
 let redoStack=[], selectedBlocks=[], draggedBlockIndex=null, saveTimer=null;
-function workspaceSnapshot(){return {pages:JSON.parse(JSON.stringify(pages)),currentPageId:currentPageId,siteName:document.getElementById('siteName').value,siteColor:document.getElementById('siteColor').value,customDomain:document.getElementById('customDomainInput').value,selectedDesignStyle:selectedDesignStyle,currentPlan:currentPlan};}
+function workspaceSnapshot(){return {pages:JSON.parse(JSON.stringify(pages)),currentPageId:currentPageId,siteName:document.getElementById('siteName').value,siteColor:document.getElementById('siteColor').value,customDomain:document.getElementById('customDomainInput').value};}
 function saveWorkspace(){try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(workspaceSnapshot()));}catch(e){notify('Kayıt alanı doldu. Büyük görselleri küçültün veya kaldırın.');}}
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveWorkspace,160);}
-function restoreWorkspace(){try{const raw=localStorage.getItem(AUTOSAVE_KEY);if(!raw)return;const d=JSON.parse(raw);if(!d||!Array.isArray(d.pages)||!d.pages.length)return;pages=d.pages;currentPageId=pages.some(p=>p.id===d.currentPageId)?d.currentPageId:pages[0].id;document.getElementById('siteName').value=d.siteName||'Benim Sitem';document.getElementById('siteColor').value=d.siteColor||'#3b82f6';document.getElementById('customDomainInput').value=d.customDomain||'';selectedDesignStyle=d.selectedDesignStyle||'standard';currentPlan=d.currentPlan||null;if(currentPlan){document.getElementById('planBadge').textContent=currentPlan==='Başlangıç'?'Demo Modu':'Paket: '+currentPlan;document.getElementById('packageModal').classList.add('hidden');document.getElementById('mainPanel').classList.add('active');}notify('Önceki tasarım otomatik kayıttan geri yüklendi.');}catch(e){localStorage.removeItem(AUTOSAVE_KEY);}}
+function restoreWorkspace(){try{const raw=localStorage.getItem(AUTOSAVE_KEY);if(!raw)return;const d=JSON.parse(raw);if(!d||!Array.isArray(d.pages)||!d.pages.length)return;pages=d.pages;currentPageId=pages.some(p=>p.id===d.currentPageId)?d.currentPageId:pages[0].id;document.getElementById('siteName').value=d.siteName||'Benim Sitem';document.getElementById('siteColor').value=d.siteColor||'#3b82f6';document.getElementById('customDomainInput').value=d.customDomain||'';notify('Önceki tasarım otomatik kayıttan geri yüklendi.');}catch(e){localStorage.removeItem(AUTOSAVE_KEY);}}
 const originalPushUndo=pushUndo;
 pushUndo=function(){undoStack.push(workspaceSnapshot());if(undoStack.length>50)undoStack.shift();redoStack.length=0;};
-function applyHistory(d){pages=d.pages;currentPageId=pages.some(p=>p.id===d.currentPageId)?d.currentPageId:pages[0].id;if(d.siteName!==undefined)document.getElementById('siteName').value=d.siteName;if(d.siteColor)document.getElementById('siteColor').value=d.siteColor;if(d.customDomain!==undefined)document.getElementById('customDomainInput').value=d.customDomain;selectedDesignStyle=d.selectedDesignStyle||'standard';selected=-1;selectedBlocks=[];render();}
+function applyHistory(d){pages=d.pages;currentPageId=pages.some(p=>p.id===d.currentPageId)?d.currentPageId:pages[0].id;if(d.siteName!==undefined)document.getElementById('siteName').value=d.siteName;if(d.siteColor)document.getElementById('siteColor').value=d.siteColor;if(d.customDomain!==undefined)document.getElementById('customDomainInput').value=d.customDomain;selected=-1;selectedBlocks=[];render();}
 function undo(){if(!undoStack.length){notify('Geri alınacak işlem yok.');return;}redoStack.push(workspaceSnapshot());applyHistory(undoStack.pop());notify('İşlem geri alındı.');}
 function redo(){if(!redoStack.length){notify('Yinelenecek işlem yok.');return;}undoStack.push(workspaceSnapshot());applyHistory(redoStack.pop());notify('İşlem yinelendi.');}
 function updateSelectionUI(){const e=document.getElementById('selectionCount');if(e)e.textContent=selectedBlocks.length+' seçili';document.querySelectorAll('#preview .canvas-block').forEach((el,i)=>el.classList.toggle('multi-selected',selectedBlocks.includes(i)));}
@@ -1942,7 +1356,7 @@ function duplicateSelected(){const pg=getCurrentPage(),ids=(selectedBlocks.lengt
 function deleteSelected(){const pg=getCurrentPage(),ids=(selectedBlocks.length?selectedBlocks:[selected]).filter(i=>i>=0).sort((a,b)=>b-a);if(!ids.length){notify('Silinecek blok seçin.');return;}if(!confirm(ids.length+' seçili bloğu silmek istiyor musunuz?'))return;pushUndo();ids.forEach(i=>pg.blocks.splice(i,1));selected=-1;selectedBlocks=[];render();notify(ids.length+' blok silindi.');}
 function deleteBlockAt(i){if(!confirm('Bu bloğu silmek istiyor musunuz?'))return;pushUndo();getCurrentPage().blocks.splice(i,1);selected=-1;selectedBlocks=[];render();}
 function moveSelected(dir){const pg=getCurrentPage(),ids=(selectedBlocks.length?selectedBlocks:[selected]).filter(i=>i>=0).sort((a,b)=>a-b);if(!ids.length)return;pushUndo();if(dir<0){ids.forEach(i=>{if(i>0&&!ids.includes(i-1))[pg.blocks[i-1],pg.blocks[i]]=[pg.blocks[i],pg.blocks[i-1]];});}else{ids.slice().reverse().forEach(i=>{if(i<pg.blocks.length-1&&!ids.includes(i+1))[pg.blocks[i+1],pg.blocks[i]]=[pg.blocks[i],pg.blocks[i+1]];});}selectedBlocks=ids.map(i=>Math.max(0,Math.min(pg.blocks.length-1,i+dir)));selected=selectedBlocks[selectedBlocks.length-1];render();notify('Blok sırası güncellendi.');}
-function duplicatePage(id,event){if(event)event.stopPropagation();const p=pages.find(x=>x.id===id);if(!p)return;if(currentPlan==='Başlangıç'&&pages.length>=3){notify('Demo kullanımında en fazla 3 sayfa oluşturabilirsiniz.');return;}pushUndo();const c=JSON.parse(JSON.stringify(p));c.id='page_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);c.title=p.title+' (Kopya)';pages.splice(pages.indexOf(p)+1,0,c);currentPageId=c.id;selected=-1;selectedBlocks=[];syncMenuToAllPages();render();notify('Sayfa çoğaltıldı.');}
+function duplicatePage(id,event){if(event)event.stopPropagation();const p=pages.find(x=>x.id===id);if(!p)return;pushUndo();const c=JSON.parse(JSON.stringify(p));c.id='page_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);c.title=p.title+' (Kopya)';pages.splice(pages.indexOf(p)+1,0,c);currentPageId=c.id;selected=-1;selectedBlocks=[];syncMenuToAllPages();render();notify('Sayfa çoğaltıldı.');}
 const originalDeletePage=deletePage;
 deletePage=function(id,event){if(event)event.stopPropagation();if(pages.length<=1){notify('En az 1 sayfa kalmalıdır.');return;}const p=pages.find(x=>x.id===id);if(!confirm('“'+(p?p.title:'Sayfa')+'” sayfasını silmek istediğinize emin misiniz?'))return;pushUndo();pages=pages.filter(x=>x.id!==id);if(currentPageId===id)currentPageId=pages[0].id;selected=-1;selectedBlocks=[];syncMenuToAllPages();render();notify('Sayfa silindi.');};
 const originalRender=render;
@@ -1968,8 +1382,6 @@ const originalInlineEdit=onInlineEdit;
 onInlineEdit=function(i,field,el){originalInlineEdit(i,field,el);scheduleSave();};
 const originalSwitchPage=switchPage;
 switchPage=function(id){selectedBlocks=[];originalSwitchPage(id);};
-const originalRunCommand=runCommand;
-runCommand=function(override){const value=String(override!==undefined?override:(document.getElementById('cmdInput').value||''));if(/geri al|undo/i.test(value)){undo();if(override===undefined)document.getElementById('cmdInput').value='';return;}if(/yinele|redo/i.test(value)){redo();if(override===undefined)document.getElementById('cmdInput').value='';return;}return originalRunCommand(override);};
 // Advanced visual editor rendering extensions
 const baseBlockHTML=blockHTML;
 blockHTML=function(b,i,forExport=false){let out=baseBlockHTML(b,i,forExport);const st=b.style||{};const safeBg=b.backgroundImage?"url('"+String(b.backgroundImage).replace(/[\\']/g,'')+"')":'none';const css='--mobile-title-size:'+(st.mobileTitleSize||'inherit')+';--mobile-text-size:'+(st.mobileTextSize||'inherit')+';--mobile-padding:'+(st.mobilePadding||'0')+';background-color:'+(b.transparentBackground?'transparent':(b.bg||'transparent'))+';background-image:'+safeBg+';background-size:'+(st.backgroundSize||'cover')+';background-position:'+(st.backgroundPosition||'center center')+';width:'+(st.width||'100%')+';min-height:'+(st.height||'auto')+';margin:'+(st.margin||'0')+';padding:'+(st.padding||'0')+';border:'+(st.border||'none')+';border-radius:'+(st.radius||'0')+';box-shadow:'+(st.shadow||'none')+';text-align:'+(st.align||'left');const innerBase='background:'+(b.transparentBackground?'transparent':b.bg)+';color:'+b.color+';font-family:'+b.font;out=out.replace('style="'+innerBase+'"','style="'+innerBase+(b.transparentBackground?';background:transparent!important':'')+';background-image:'+safeBg+';background-size:'+(st.backgroundSize||'cover')+';background-position:'+(st.backgroundPosition||'center center')+'"');out=out.replace('data-design=','style="'+css+'" data-mobile-title="'+escapeAttr(st.mobileTitleSize||'')+'" data-mobile-text="'+escapeAttr(st.mobileTextSize||'')+'" data-mobile-padding="'+escapeAttr(st.mobilePadding||'')+'" data-design=');out=out.replace('<h1 ','<h1 style="font-size:'+(st.desktopTitleSize||st.titleSize||'inherit')+';font-weight:'+(st.weight||'inherit')+';line-height:'+(st.lineHeight||'inherit')+'" ');out=out.replace('<h2 ','<h2 style="font-size:'+(st.desktopTitleSize||st.titleSize||'inherit')+';font-weight:'+(st.weight||'inherit')+';line-height:'+(st.lineHeight||'inherit')+'" ');out=out.replace('<p ','<p style="font-size:'+(st.desktopTextSize||st.textSize||'inherit')+';font-weight:'+(st.textWeight||'inherit')+';line-height:'+(st.lineHeight||'inherit')+'" ');function setInner(tag,html){const a=out.indexOf('<'+tag),start=out.indexOf('>',a)+1,end=out.indexOf('</'+tag+'>',start);if(a>=0&&start>0&&end>=0)out=out.slice(0,start)+html+out.slice(end);}if(b.richTitle)setInner(b.type==='hero'?'h1':'h2',sanitizeRichHTML(b.richTitle));if(b.richText)setInner('p',sanitizeRichHTML(b.richText));if(b.type==='hero'){out=out.replace('>Hemen Başla</a>','>'+(escapeHtml(b.buttonText||'Hemen Başla'))+'</a>');out=out.replace('href="#iletisim"','href="'+escapeAttr(safeButtonHref(b.buttonHref||'#iletisim'))+'"');out=out.replace('class="pv-btn" href=','class="pv-btn" target="'+(b.buttonTarget==='_blank'?'_blank':'_self')+'" rel="noopener noreferrer" href=');}if(b.type==='gallery'&&b.galleryImages&&b.galleryImages.length){const start=out.indexOf('<div class="pv-gallery"'),outerEnd=out.lastIndexOf('</div>'),end=out.lastIndexOf('</div>',outerEnd-1)+6;const headStart=out.indexOf('<h2',start),headEnd=headStart>=0?out.indexOf('</h2>',headStart)+5:0;const heading=headStart>=0?out.slice(headStart,headEnd):'';const images=b.galleryImages.map(x=>x.src?'<img src="'+x.src+'" alt="'+escapeAttr(x.alt||'')+'" style="width:100%;height:180px;object-fit:cover;border-radius:8px">':'').join('');if(start>=0&&end>start)out=out.slice(0,start)+'<div class="pv-gallery" style="'+css+'">'+heading+images+'</div>'+out.slice(end);}return out;};
