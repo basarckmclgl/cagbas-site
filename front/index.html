@@ -2065,5 +2065,22 @@ html body html body .menu-container .mobile-menu-container > .langSelector {
 }
 </style>
 
+
+<script id="cagbas-remove-language-selector-elements">
+(function () {
+  function removeLanguageSelectors() {
+    document.querySelectorAll('.langSelector, [class*="langSelector"]').forEach(function (element) {
+      element.remove();
+    });
+  }
+  removeLanguageSelectors();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', removeLanguageSelectors, { once: true });
+  }
+  var observer = new MutationObserver(removeLanguageSelectors);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
 </body>
 </html>
