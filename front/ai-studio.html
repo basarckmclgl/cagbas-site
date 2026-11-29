@@ -771,7 +771,7 @@ const defaults = {
   contact:{title:'Bize Ulaşın', text:'Mesajınızı gönderin, en kısa sürede dönüş yapalım.', bg:'#ffffff', color:'#1f2937', btn:'#3b82f6'},
   footer: {title:'© 2026 Tüm hakları saklıdır.', text:'📞 İletişim • 📍 Merkez Ofis', bg:'#1e293b', color:'#e2e8f0', btn:'#3b82f6'},
 
-  video:{title:'Tanıtım Videomuz',text:'Hikâyemizi ve çalışmalarımızı izleyin.',videoUrl:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',bg:'#0f172a',color:'#ffffff',btn:'#3b82f6'},
+  video:{title:'Tanıtım Videomuz',text:'Hikâyemizi ve çalışmalarımızı izleyin.',videoUrl:'',bg:'#0f172a',color:'#ffffff',btn:'#3b82f6'},
   testimonials:{title:'Müşterilerimiz Ne Diyor?',text:'Birlikte çalıştığımız kişilerin deneyimleri.',items:[{name:'Ayşe Yılmaz',role:'Müşteri',text:'Profesyonel, hızlı ve güvenilir bir süreçti.',rating:5},{name:'Mehmet Demir',role:'İşletme sahibi',text:'Beklentimizin üzerinde bir çalışma ortaya çıktı.',rating:5}],bg:'#f8fafc',color:'#1f2937',btn:'#3b82f6'},
   faq:{title:'Sıkça Sorulan Sorular',text:'Merak ettiklerinizin yanıtlarını burada bulabilirsiniz.',items:[{question:'Nasıl hizmet alabilirim?',answer:'İletişim formundan bize ulaşabilirsiniz.'},{question:'Süreç ne kadar sürer?',answer:'Projenin kapsamına göre birlikte planlanır.'}],bg:'#ffffff',color:'#1f2937',btn:'#3b82f6'},
   stats:{title:'Rakamlarla Biz',text:'Başarılarımızı ölçülebilir sonuçlarla paylaşıyoruz.',items:[{value:'150+',label:'Tamamlanan Proje'},{value:'98%',label:'Memnuniyet'},{value:'10+',label:'Yıllık Deneyim'}],bg:'#eff6ff',color:'#1e3a8a',btn:'#3b82f6'},
@@ -1574,7 +1574,18 @@ a{text-decoration:none}
 <body>
 ${pagesHtml}
 <script>
-handleExportedForms();
+document.addEventListener('submit',async function(e){
+  const form=e.target.closest('form[data-cagbas-form]');if(!form)return;e.preventDefault();
+  const endpoint=form.dataset.endpoint||'',status=form.querySelector('.pv-form-status'),button=form.querySelector('button[type=submit]');
+  if(!endpoint){if(status)status.textContent='Form gönderimi için editörde bir Formspree veya kendi API endpoint adresinizi tanımlayın.';return;}
+  if(!/^https:\/\//i.test(endpoint)){if(status)status.textContent='Güvenli HTTPS gönderim adresi kullanın.';return;}
+  if(button)button.disabled=true;if(status)status.textContent='Gönderiliyor…';
+  try{const response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(!response.ok)throw new Error('HTTP '+response.status);form.reset();if(status)status.textContent=form.dataset.success||'Mesajınız iletildi.';
+  }catch(err){if(status)status.textContent='Gönderim tamamlanamadı. Form endpoint ayarlarını kontrol edin.';}
+  finally{if(button)button.disabled=false;}
+});
+
 document.querySelectorAll('.pv-nav .links a').forEach(link => {
   link.addEventListener('click', function(e){
     const target = document.querySelector(this.getAttribute('href'));
@@ -1704,6 +1715,7 @@ function deleteCustomBlock(id){if(!confirm('Bu özel blok kitaplıktan silinsin 
 function renderCustomBlockLibrary(){var host=document.getElementById('savedBlockList');if(!host)return;var a=readCustomBlocks();host.innerHTML=a.length?a.map(function(x){return '<div class="custom-library-row"><button type="button" class="mini-btn" onclick="insertCustomBlock(\''+x.id+'\')">＋ '+escapeHtml(x.name)+'</button><button type="button" class="mini-btn del-pg" onclick="deleteCustomBlock(\''+x.id+'\')">×</button></div>';}).join(''):'<small style="color:#94a3b8">Henüz özel blok kaydedilmedi.</small>';}
 function handleExportedForms(){document.addEventListener('submit',async function(e){var form=e.target.closest('form[data-cagbas-form]');if(!form)return;e.preventDefault();var endpoint=form.dataset.endpoint||'',status=form.querySelector('.pv-form-status'),button=form.querySelector('button[type=submit]');if(!endpoint){if(status)status.textContent='Formu etkinleştirmek için editörde Formspree veya kendi API endpoint adresinizi girin.';return;}if(!/^https:\/\//i.test(endpoint)){if(status)status.textContent='Güvenli (HTTPS) bir gönderim adresi kullanın.';return;}if(button)button.disabled=true;if(status)status.textContent='Gönderiliyor…';try{var response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);form.reset();if(status)status.textContent=form.dataset.success||'Mesajınız iletildi.';}catch(err){if(status)status.textContent='Gönderim tamamlanamadı. Endpoint adresini ve form hizmeti ayarlarını kontrol edin.';}finally{if(button)button.disabled=false;}});}
 
+handleExportedForms();
 // superseded by responsive render wrapper above
 </script>
 </body>
