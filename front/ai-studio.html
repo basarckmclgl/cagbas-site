@@ -1568,6 +1568,8 @@ const originalInlineEdit=onInlineEdit;
 onInlineEdit=function(i,field,el){originalInlineEdit(i,field,el);scheduleSave();};
 const originalSwitchPage=switchPage;
 switchPage=function(id){selectedBlocks=[];originalSwitchPage(id);};
+const originalRunCommand=runCommand;
+runCommand=function(override){const value=String(override!==undefined?override:(document.getElementById('cmdInput').value||''));if(/geri al|undo/i.test(value)){undo();if(override===undefined)document.getElementById('cmdInput').value='';return;}if(/yinele|redo/i.test(value)){redo();if(override===undefined)document.getElementById('cmdInput').value='';return;}return originalRunCommand(override);};
 </script>
 </body>
 </html>
