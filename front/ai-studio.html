@@ -1,23 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÇAĞBAŞ | Aİ </title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+body { background:#0f172a; color:#e2e8f0; height:100vh; overflow:hidden; display:flex; flex-direction:column; }
 
-.canvas-block[data-design="mini"] .pv-hero{padding:38px 18px}
-.canvas-block[data-design="mini"] .pv-hero h1{font-size:28px}
-.canvas-block[data-design="mini"] .pv-cards{padding:25px 18px;gap:10px}
-.canvas-block[data-design="mini"] .pv-card{padding:15px;border-radius:9px}
-.canvas-block[data-design="standard"] .pv-hero{padding:65px 24px}
-.canvas-block[data-design="standard"] .pv-card{box-shadow:0 5px 18px rgba(15,23,42,.06)}
-.canvas-block[data-design="pro"] .pv-hero{padding:100px 32px;text-align:left}
-.canvas-block[data-design="pro"] .pv-hero h1{max-width:760px;font-size:46px;letter-spacing:-1.4px}
-.canvas-block[data-design="pro"] .pv-hero p{margin-left:0;max-width:620px}
-.canvas-block[data-design="pro"] .pv-cards{max-width:1120px;gap:22px}
-.canvas-block[data-design="pro"] .pv-card{text-align:left;padding:30px;border-radius:18px;box-shadow:0 12px 32px rgba(15,23,42,.10)}
-.canvas-block[data-design="premium"] .pv-hero{padding:130px 40px;text-align:left;min-height:430px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.canvas-block[data-design="premium"] .pv-hero h1{max-width:820px;font-size:clamp(42px,5vw,64px);line-height:1.04;letter-spacing:-2px}
-.canvas-block[data-design="premium"] .pv-hero p{margin-left:0;max-width:650px;font-size:19px}
-.canvas-block[data-design="premium"] .pv-cards{max-width:1180px;padding:76px 36px;gap:24px}
-.canvas-block[data-design="premium"] .pv-card{text-align:left;padding:34px;border-radius:22px;box-shadow:0 18px 45px rgba(15,23,42,.13)}
-.canvas-block[data-design="premium"] .pv-card img{height:190px!important}
-.canvas-block[data-design="premium"] .pv-nav{padding:26px 42px}
-.canvas-block[data-design="premium"] .pv-about{max-width:980px;padding:90px 32px;font-size:18px}
+/* ===== ÜST BAR ===== */
+header { background:#1e293b; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #38bdf8; flex-shrink:0; gap:10px; }
+.brand-logo { display:flex; align-items:center; justify-content:center; flex:0 0 auto; width:132px; height:38px; padding:3px 8px; background:#fff; border-radius:7px; }
+.brand-logo img { display:block; width:100%; height:100%; object-fit:contain; }
+.header-actions { display:flex; align-items:center; gap:8px; }
+header button { background:#38bdf8; border:none; color:#0f172a; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; transition:.15s; font-size:12.5px; }
+header button:hover { background:#0ea5e9; }
+header button.btn-rescue { background:#10b981; color:#042f2e; }
+header button.btn-rescue:hover { background:#34d399; }
+
+/* ===== PAKET MODALI ===== */
+.modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.8); display:flex; align-items:center; justify-content:center; z-index:200; }
+.modal-bg.hidden { display:none; }
+.modal { background:#1e293b; border-radius:16px; padding:28px; max-width:960px; width:92%; max-height:90vh; overflow-y:auto; }
+.modal h2 { text-align:center; margin-bottom:6px; color:#38bdf8; }
+.modal p.sub { text-align:center; color:#94a3b8; margin-bottom:22px; font-size:14px; }
+.packages { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+.pkg { background:#0f172a; border:2px solid #334155; border-radius:14px; padding:22px; text-align:center; cursor:pointer; transition:.2s; }
+.pkg:hover { transform:translateY(-4px); border-color:#38bdf8; }
+.pkg.featured { border-color:#f472b6; position:relative; }
+.pkg .badge { position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:#f472b6; color:#fff; font-size:11px; padding:3px 12px; border-radius:20px; font-weight:700; }
+.pkg h3 { color:#38bdf8; margin-bottom:6px; }
+.pkg .price { font-size:28px; font-weight:800; margin:8px 0; }
+.pkg .price small { font-size:13px; color:#94a3b8; font-weight:400; }
+.pkg ul { list-style:none; text-align:left; margin:14px 0; font-size:13px; color:#cbd5e1; }
+.pkg ul li { padding:5px 0; border-bottom:1px dashed #334155; }
+.pkg ul li::before { content:"✔ "; color:#4ade80; }
+.pkg button { width:100%; padding:10px; border:none; border-radius:8px; background:#38bdf8; color:#0f172a; font-weight:700; cursor:pointer; }
+.pkg.featured button { background:#f472b6; color:#fff; }
+
+/* ===== ANA PANEL (GENİŞ ORTA ALAN) ===== */
+.panel { display:none; grid-template-columns:255px 1fr 275px; gap:10px; padding:10px; flex:1; min-height:0; }
+.panel.active { display:grid; }
+
+/* Sol Panel: Sayfa Yönetimi + Menü + Bloklar */
+.left-col { background:#1e293b; border-radius:12px; padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; }
+.panel-title { color:#38bdf8; font-size:12px; text-transform:uppercase; letter-spacing:.8px; font-weight:700; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+
+/* Çoklu Sayfa Kutusu */
+.pages-box { background:#0f172a; border:1px solid #334155; border-radius:10px; padding:10px; }
+.add-page-row { display:flex; gap:5px; margin-bottom:8px; }
+.add-page-row input { flex:1; background:#1e293b; border:1px solid #334155; color:#fff; border-radius:6px; padding:6px 8px; font-size:12px; outline:none; }
+.add-page-row input:focus { border-color:#38bdf8; }
+.add-page-row button { background:#38bdf8; color:#0f172a; border:none; border-radius:6px; padding:6px 10px; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap; }
+
+.page-list { display:flex; flex-direction:column; gap:5px; }
+.page-item { display:flex; align-items:center; justify-content:space-between; background:#1e293b; border:1px solid #334155; border-radius:7px; padding:6px 8px; cursor:pointer; transition:.15s; gap:6px; }
+.page-item.active { border-color:#f472b6; background:rgba(244,114,182,.14); }
+.page-item-name { font-size:12.5px; font-weight:600; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.page-item-actions { display:flex; gap:4px; align-items:center; }
+.mini-btn { background:transparent; border:1px solid #475569; color:#cbd5e1; border-radius:5px; padding:2px 6px; font-size:10.5px; cursor:pointer; }
+.mini-btn:hover { border-color:#38bdf8; color:#fff; }
+.mini-btn.in-menu { background:rgba(16,185,129,.18); border-color:#10b981; color:#34d399; }
+.mini-btn.del-pg:hover { border-color:#ef4444; color:#fca5a5; }
+
+/* Bloklar */
+.block-item { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:9px 10px; margin-bottom:7px; cursor:pointer; transition:.15s; display:flex; align-items:center; gap:9px; }
+.block-item:hover { border-color:#38bdf8; transform:translateX(2px); }
+.block-item .icon { font-size:17px; }
+.block-item span { font-size:12.5px; font-weight:600; }
+.block-item small { display:block; color:#94a3b8; font-size:10.5px; }
+
+.prof-chip { display:inline-block; background:#0f172a; border:1px solid #475569; color:#cbd5e1; font-size:11px; padding:4px 8px; border-radius:14px; margin:2px; cursor:pointer; }
+.prof-chip:hover { border-color:#f472b6; color:#fff; }
 /* Sector-specific ready-made visual layouts */
 .canvas-block[data-family="legal"] .pv-hero{background:linear-gradient(120deg,#14213d,#1e3a8a)!important;text-align:left;padding:105px 9%;border-bottom:5px solid #c7a66a}.canvas-block[data-family="legal"] .pv-hero h1{font:48px Georgia,serif;max-width:760px}.canvas-block[data-family="legal"] .pv-cards{background:#f5f2eb!important;grid-template-columns:repeat(3,minmax(0,1fr))}.canvas-block[data-family="legal"] .pv-card{border-radius:2px!important;border-top:3px solid #c7a66a;text-align:left!important}
 .canvas-block[data-family="clinic"] .pv-hero{background:linear-gradient(135deg,#e0f2fe,#fff)!important;color:#075985!important;text-align:left;padding:85px 8%}.canvas-block[data-family="clinic"] .pv-hero h1{font-size:44px;max-width:680px}.canvas-block[data-family="clinic"] .pv-cards{grid-template-columns:repeat(3,minmax(0,1fr));background:#f0f9ff!important}.canvas-block[data-family="clinic"] .pv-card{border-radius:24px!important;text-align:center!important;box-shadow:0 12px 30px #0c4a6e12}
@@ -36,47 +90,102 @@
 .canvas-block[data-family="consulting"] .pv-hero{background:#eff6ff!important;color:#1e3a8a!important;text-align:left;padding:110px 10%;border-left:8px solid #1d4ed8}.canvas-block[data-family="consulting"] .pv-hero h1{font:50px Georgia,serif;max-width:760px}.canvas-block[data-family="consulting"] .pv-card{border-radius:0!important;text-align:left!important;border-bottom:2px solid #1d4ed8}
 .canvas-block[data-family="events"] .pv-hero{background:linear-gradient(135deg,#701a75,#c026d3)!important;text-align:center;padding:130px 8%;color:#fff!important}.canvas-block[data-family="events"] .pv-hero h1{font:56px Georgia,serif}.canvas-block[data-family="events"] .pv-cards{background:#fdf4ff!important}.canvas-block[data-family="events"] .pv-card{border-radius:22px!important;text-align:center!important}
 @media(max-width:640px){.canvas-block[data-family] .pv-hero{padding:58px 20px!important}.canvas-block[data-family] .pv-hero h1{font-size:32px!important}.canvas-block[data-family] .pv-cards{grid-template-columns:1fr!important}}
+.design-choice { background:#0f172a;border:1px solid #334155;border-radius:9px;padding:9px; }
+.design-choice select { width:100%;background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:7px;padding:8px;font-size:12px; }
+.design-choice small { display:block;color:#94a3b8;font-size:10.5px;line-height:1.45;margin-top:6px; }
+.creation-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}.creation-mode{border:1px solid #475569;background:#1e293b;color:#cbd5e1;border-radius:7px;padding:9px 6px;font-size:11px;cursor:pointer}.creation-mode.active{border-color:#a78bfa;background:#312e81;color:#fff}.creation-mode:last-child{grid-column:1/-1}.design-choice #creationModeHint{font-size:10.5px;color:#94a3b8;line-height:1.45;margin-top:7px}
+.canvas-block[data-design="mini"] .pv-hero { padding:38px 18px; }
+.canvas-block[data-design="mini"] .pv-hero h1 { font-size:28px; }
+.canvas-block[data-design="mini"] .pv-cards { padding:25px 18px;gap:10px; }
+.canvas-block[data-design="mini"] .pv-card { padding:15px;border-radius:9px; }
+.canvas-block[data-design="standard"] .pv-hero { padding:65px 24px; }
+.canvas-block[data-design="standard"] .pv-card { box-shadow:0 5px 18px rgba(15,23,42,.06); }
+.canvas-block[data-design="pro"] .pv-hero { padding:100px 32px;text-align:left; }
+.canvas-block[data-design="pro"] .pv-hero h1 { max-width:760px;font-size:46px;letter-spacing:-1.4px; }
+.canvas-block[data-design="pro"] .pv-hero p { margin-left:0;max-width:620px; }
+.canvas-block[data-design="pro"] .pv-cards { max-width:1120px;gap:22px; }
+.canvas-block[data-design="pro"] .pv-card { text-align:left;padding:30px;border-radius:18px;box-shadow:0 12px 32px rgba(15,23,42,.10); }
+.canvas-block[data-design="pro"] .pv-nav { padding:22px 36px; }
+.canvas-block[data-design="premium"] .pv-hero { padding:130px 40px;text-align:left;min-height:430px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center; }
+.canvas-block[data-design="premium"] .pv-hero h1 { max-width:820px;font-size:clamp(42px,5vw,64px);line-height:1.04;letter-spacing:-2px; }
+.canvas-block[data-design="premium"] .pv-hero p { margin-left:0;max-width:650px;font-size:19px; }
+.canvas-block[data-design="premium"] .pv-cards { max-width:1180px;padding:76px 36px;gap:24px; }
+.canvas-block[data-design="premium"] .pv-card { text-align:left;padding:34px;border-radius:22px;box-shadow:0 18px 45px rgba(15,23,42,.13); }
+.canvas-block[data-design="premium"] .pv-card img { height:190px!important; }
+.canvas-block[data-design="premium"] .pv-nav { padding:26px 42px; }
+.canvas-block[data-design="premium"] .pv-about { max-width:980px;padding:90px 32px;font-size:18px; }
+.card-edit-item { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:9px; margin:8px 0; }
+.card-edit-item input, .card-edit-item textarea { width:100%; background:#1e293b; border:1px solid #475569; color:#e2e8f0; border-radius:6px; padding:7px; font-size:12px; margin:4px 0; }
+.card-edit-item textarea { min-height:48px; resize:vertical; }
+.card-edit-item input[type=file] { font-size:11px; }
+.card-image-preview { width:100%; max-height:110px; object-fit:cover; border-radius:6px; margin-top:5px; }
 
-/* Distinct visual identity for each package level */
-.canvas-block[data-design="mini"] .pv-nav{padding:10px 16px;border-bottom:1px solid #e2e8f0}
-.canvas-block[data-design="mini"] .pv-hero{padding:42px 22px!important;text-align:center!important;background:#f8fafc!important;color:#1e293b!important;border-bottom:0!important;min-height:0!important}
-.canvas-block[data-design="mini"] .pv-hero h1{font:700 30px/1.2 'Segoe UI',sans-serif!important;letter-spacing:-.8px!important}
-.canvas-block[data-design="mini"] .pv-hero p{font-size:14px!important}
-.canvas-block[data-design="mini"] .pv-btn{border-radius:7px!important}
-.canvas-block[data-design="mini"] .pv-cards{padding:28px 18px!important;gap:12px!important;background:#fff!important}
-.canvas-block[data-design="mini"] .pv-card{padding:17px!important;border:1px solid #e5e7eb!important;border-radius:8px!important;box-shadow:none!important;text-align:center!important}
-.canvas-block[data-design="mini"] .pv-about{padding:30px 18px!important}
-.canvas-block[data-design="mini"] .pv-footer{padding:18px!important}
-.canvas-block[data-design="standard"] .pv-nav{padding:17px 26px}
-.canvas-block[data-design="standard"] .pv-hero{padding:72px 30px!important;text-align:center!important;min-height:290px}
-.canvas-block[data-design="standard"] .pv-hero h1{font-size:40px!important;max-width:800px;margin:0 auto 14px!important}
-.canvas-block[data-design="standard"] .pv-cards{padding:48px 30px!important;gap:18px!important}
-.canvas-block[data-design="standard"] .pv-card{border-radius:14px!important;padding:25px!important;box-shadow:0 8px 24px rgba(15,23,42,.07)!important}
-.canvas-block[data-design="pro"] .pv-nav{padding:22px 34px;border-bottom:0}
-.canvas-block[data-design="pro"] .pv-hero{padding:105px 8%!important;text-align:left!important;min-height:370px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(120deg,#111827,#334155)!important;color:#fff!important}
-.canvas-block[data-design="pro"] .pv-hero h1{font-size:clamp(42px,5vw,58px)!important;line-height:1.04!important;letter-spacing:-1.8px!important;max-width:820px}
-.canvas-block[data-design="pro"] .pv-hero p{font-size:18px!important;max-width:650px!important;margin-left:0!important}
-.canvas-block[data-design="pro"] .pv-btn{border-radius:5px!important;padding:14px 30px!important}
-.canvas-block[data-design="pro"] .pv-cards{max-width:1160px!important;padding:65px 34px!important;gap:22px!important}
-.canvas-block[data-design="pro"] .pv-card{border-radius:5px!important;padding:30px!important;text-align:left!important;box-shadow:0 14px 34px rgba(15,23,42,.12)!important;border-top:3px solid currentColor!important}
-.canvas-block[data-design="pro"] .pv-about{text-align:left!important;max-width:1000px!important;padding:75px 8%!important}
-.canvas-block[data-design="premium"] .pv-nav{padding:28px 5%;border-bottom:1px solid #d6c5a0}
-.canvas-block[data-design="premium"] .pv-hero{padding:145px 9%!important;text-align:left!important;min-height:490px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(115deg,#171717,#3f3a32)!important;color:#f8f5ed!important}
-.canvas-block[data-design="premium"] .pv-hero h1{font:500 clamp(48px,6vw,72px)/1.02 Georgia,serif!important;letter-spacing:-1.5px!important;max-width:900px}
-.canvas-block[data-design="premium"] .pv-hero p{font:18px/1.7 Georgia,serif!important;max-width:680px!important;margin-left:0!important;color:#e7dfd0!important}
-.canvas-block[data-design="premium"] .pv-btn{border-radius:0!important;padding:16px 34px!important;letter-spacing:1px!important;text-transform:uppercase!important}
-.canvas-block[data-design="premium"] .pv-cards{max-width:1240px!important;padding:90px 5%!important;gap:26px!important;background:#f5f1e8!important}
-.canvas-block[data-design="premium"] .pv-card{border-radius:0!important;padding:38px 30px!important;text-align:left!important;background:#fffdf8!important;border:1px solid #d8cbb4!important;box-shadow:0 18px 45px rgba(40,32,20,.08)!important}
-.canvas-block[data-design="premium"] .pv-card h3{font:26px Georgia,serif!important}
-.canvas-block[data-design="premium"] .pv-about{max-width:1050px!important;padding:100px 8%!important;font:19px/1.9 Georgia,serif!important}
-.canvas-block[data-design="premium"] .pv-footer{padding:38px!important;letter-spacing:.5px}
-@media(max-width:640px){
- .canvas-block[data-design="pro"] .pv-hero,.canvas-block[data-design="premium"] .pv-hero{padding:58px 22px!important;min-height:0!important}
- .canvas-block[data-design="pro"] .pv-hero h1,.canvas-block[data-design="premium"] .pv-hero h1{font-size:34px!important}
- .canvas-block[data-design="pro"] .pv-cards,.canvas-block[data-design="premium"] .pv-cards{padding:34px 18px!important}
-}
+/* Orta Panel: Maksimum Genişlikte Önizleme */
+.preview-wrap { background:#1e293b; border-radius:12px; display:flex; flex-direction:column; overflow:hidden; min-height:0; }
+.preview-bar { padding:7px 14px; background:#0f172a; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#94a3b8; flex-shrink:0; }
+.preview-dots { display:flex; gap:6px; align-items:center; }
+.dot { width:9px; height:9px; border-radius:50%; }
+.active-page-badge { background:rgba(244,114,182,.18); color:#f472b6; border:1px solid rgba(244,114,182,.4); padding:2px 9px; border-radius:12px; font-size:11px; font-weight:700; }
 
-@media(max-width:700px){.canvas-block[data-mobile-title]:not([data-mobile-title=""]) h1,.canvas-block[data-mobile-title]:not([data-mobile-title=""]) h2{font-size:var(--mobile-title-size)!important}.canvas-block[data-mobile-text]:not([data-mobile-text=""]) p{font-size:var(--mobile-text-size)!important}.canvas-block[data-mobile-padding]:not([data-mobile-padding=""]){padding:var(--mobile-padding)!important}}
+#preview { flex:1; overflow-y:auto; background:#fff; min-height:0; }
+#preview .empty-hint { color:#64748b; text-align:center; padding:110px 24px; font-size:15px; line-height:1.7; }
+
+.canvas-block { position:relative; }
+.canvas-block:hover { outline:2px dashed #38bdf8; outline-offset:-2px; }
+.canvas-block.selected-block { outline:2px solid #f472b6; outline-offset:-2px; }
+.canvas-block .del { position:absolute; top:8px; right:8px; background:#ef4444; color:#fff; border:none; border-radius:6px; width:24px; height:24px; cursor:pointer; display:none; z-index:5; font-weight:700; }
+.canvas-block:hover .del { display:block; }
+
+/* Doğrudan düzenlenebilir metin vurgusu */
+[contenteditable="true"] { outline:none; border-radius:4px; transition:box-shadow .15s; cursor:text; }
+[contenteditable="true"]:hover { box-shadow:0 0 0 2px rgba(56,189,248,.45); }
+[contenteditable="true"]:focus { box-shadow:0 0 0 2px #f472b6; background:rgba(255,255,255,.08); }
+
+/* Tek Satır Kompakt Komut Çubuğu (Açıklama kalabalığı yok) */
+.compact-cmd-bar { padding:8px 12px; background:#0f172a; border-top:1px solid #334155; display:flex; gap:8px; align-items:center; flex-shrink:0; }
+.compact-cmd-bar input { flex:1; background:#1e293b; border:1px solid #475569; color:#e2e8f0; border-radius:20px; padding:8px 15px; font-size:13px; outline:none; }
+.compact-cmd-bar input:focus { border-color:#f472b6; }
+.compact-cmd-bar button { background:#f472b6; border:none; color:#fff; padding:8px 16px; border-radius:20px; font-weight:700; cursor:pointer; font-size:12.5px; white-space:nowrap; }
+.status-toast { font-size:11.5px; color:#34d399; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* Sağ Panel: Ayarlar */
+.settings { background:#1e293b; border-radius:12px; padding:12px; overflow-y:auto; }
+.settings label { font-size:11.5px; color:#94a3b8; display:block; margin:9px 0 3px; }
+.settings input, .settings select, .settings textarea { width:100%; background:#0f172a; border:1px solid #334155; color:#e2e8f0; border-radius:7px; padding:7px 9px; font-size:12.5px; }
+.settings input[type=color] { padding:2px; height:34px; cursor:pointer; }
+.settings textarea { resize:vertical; min-height:58px; }
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.btn { width:100%; padding:9px; border:none; border-radius:8px; font-weight:700; cursor:pointer; margin-top:8px; transition:.15s; font-size:12.5px; }
+.btn-pink { background:#f472b6; color:#fff; }
+.btn-green { background:#4ade80; color:#0f172a; }
+.btn-teal { background:#14b8a6; color:#042f2e; }
+.btn-gray { background:#475569; color:#fff; }
+
+/* Önizleme Blok Stilleri */
+.pv-nav { display:flex; justify-content:space-between; align-items:center; padding:16px 28px; border-bottom:1px solid rgba(0,0,0,.06); }
+.pv-nav .links { display:flex; gap:16px; flex-wrap:wrap; }
+.pv-nav .links a { text-decoration:none; font-size:14px; font-weight:600; padding:4px 8px; border-radius:6px; }
+.pv-nav .links a.active-nav { background:rgba(59,130,246,.14); }
+.pv-hero { text-align:center; padding:76px 24px; }
+.pv-hero h1 { font-size:36px; margin-bottom:14px; }
+.pv-hero p { font-size:17px; opacity:.88; margin-bottom:22px; max-width:680px; margin-left:auto; margin-right:auto; }
+.pv-btn { display:inline-block; padding:12px 28px; border-radius:30px; text-decoration:none; font-weight:700; }
+.pv-about { padding:56px 24px; max-width:820px; margin:auto; text-align:center; }
+.pv-about h2 { margin-bottom:14px; font-size:28px; }
+.pv-about p { line-height:1.7; opacity:.85; }
+.pv-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; padding:48px 28px; max-width:1000px; margin:auto; }
+.pv-card { border-radius:14px; padding:24px; text-align:center; }
+.pv-card .ic { font-size:34px; margin-bottom:10px; }
+.pv-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:40px 28px; max-width:900px; margin:auto; }
+.pv-gallery div { height:110px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; }
+.pv-contact { padding:48px 28px; max-width:500px; margin:auto; }
+.pv-contact input, .pv-contact textarea { width:100%; margin-bottom:10px; padding:11px; border-radius:8px; border:1px solid #cbd5e1; font-size:14px; }
+.pv-footer { text-align:center; padding:26px; font-size:14px; }
+
+@media(max-width:950px){ body{height:auto;overflow:auto;} .panel{ grid-template-columns:1fr; height:auto; } }
+
+.canvas-block.multi-selected{outline:3px solid #22c55e!important;outline-offset:-3px}.canvas-block[draggable=true]{cursor:grab}.canvas-block.dragging{opacity:.4}.editor-tools{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.editor-tools button{background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:5px 8px;font-size:11px;cursor:pointer}.editor-tools button:disabled{opacity:.4}#selectionCount{font-size:11px;color:#94a3b8}
+.advanced-editor{margin-top:12px;padding:10px;background:#0f172a;border:1px solid #334155;border-radius:9px}.advanced-editor h5{color:#38bdf8;font-size:11px;text-transform:uppercase;margin:14px 0 7px}.format-toolbar{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 10px}.format-toolbar button{background:#334155;color:#fff;border:1px solid #475569;border-radius:5px;padding:6px 9px;cursor:pointer}.gallery-edit-row{display:flex;align-items:center;gap:6px;margin:6px 0}.gallery-edit-row img{width:44px;height:38px;object-fit:cover;border-radius:4px}.gallery-edit-row input{flex:1;min-width:0}
 
 /* Blok sistemi 21–32 */
 .pv-extra{padding:54px 28px;text-align:center}.pv-extra>h2{font-size:30px;margin-bottom:10px}.pv-extra>p{max-width:760px;margin:0 auto 24px;opacity:.8;line-height:1.65}
@@ -91,195 +200,1423 @@
 .structured-item{border:1px solid #334155;border-radius:8px;padding:9px;margin:8px 0}.structured-item>b{display:block;color:#38bdf8;margin-bottom:5px}.structured-item label{margin-top:6px}.structured-item input:not([type=checkbox]){width:100%}.custom-library-row{display:flex;gap:5px;justify-content:space-between;align-items:center;margin:6px 0}
 @media(max-width:640px){.pv-extra{padding:38px 16px}.pv-extra>h2{font-size:24px}.pv-map{height:260px}.pv-price.featured{transform:none}.pv-video-frame{border-radius:8px}}
 
+
+/* ===== PREMIUM MESLEK SEÇİCİ ===== */
+.profession-picker{background:linear-gradient(145deg,#111d32,#172943);border:1px solid #344b68;border-radius:12px;padding:12px;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.profession-select-wrap{position:relative}
+.profession-select-wrap select{appearance:none;-webkit-appearance:none;width:100%;min-height:43px;padding:11px 42px 11px 12px;border:1px solid #647b9a;border-radius:9px;background:linear-gradient(110deg,#f8fafc,#e8eef7);color:#15243a;font-size:12px;font-weight:750;letter-spacing:.1px;cursor:pointer;outline:none;box-shadow:inset 0 1px 0 #fff,0 5px 15px #02061755}
+.profession-select-wrap select:focus{border-color:#d6b46a;box-shadow:0 0 0 3px #d6b46a33,0 8px 20px #02061766}
+.profession-select-wrap select option,.profession-select-wrap select optgroup{background:#f8fafc;color:#17243a}
+.profession-select-arrow{position:absolute;right:13px;top:50%;transform:translateY(-55%);font-size:22px;color:#17243a;pointer-events:none;font-weight:800}
+.profession-hint{display:block;margin-top:8px;color:#b8c8dc;font-size:10.5px;line-height:1.5}
+
+
+
+/* ===== MESLEĞE ÖZEL GERÇEK FOTOĞRAF KATMANLARI ===== */
+.canvas-block[data-family="legal"] .pv-hero{background-image:linear-gradient(90deg,rgba(9,18,34,.94) 0%,rgba(16,31,54,.82) 48%,rgba(16,31,54,.18) 100%),url('https://images.unsplash.com/photo-1589822296152-6a4c5f3a3d5f?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center 48%!important;color:#fff!important}
+.canvas-block[data-family="clinic"] .pv-hero{background-image:linear-gradient(90deg,rgba(239,250,250,.97),rgba(239,250,250,.82) 55%,rgba(239,250,250,.08)),url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important}
+.canvas-block[data-family="health"] .pv-hero{background-image:linear-gradient(90deg,rgba(232,248,245,.97),rgba(232,248,245,.8) 55%,rgba(232,248,245,.12)),url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important}
+.canvas-block[data-family="restaurant"] .pv-hero{background-image:linear-gradient(90deg,rgba(25,17,12,.86),rgba(25,17,12,.5) 55%,rgba(25,17,12,.08)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center 55%!important;color:#fff!important}
+.canvas-block[data-family="hotel"] .pv-hero{background-image:linear-gradient(90deg,rgba(8,24,36,.82),rgba(8,24,36,.38) 58%,rgba(8,24,36,.05)),url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center 52%!important;color:#fff!important}
+.canvas-block[data-family="architecture"] .pv-hero{background-image:linear-gradient(90deg,rgba(20,22,24,.83),rgba(20,22,24,.35) 60%,rgba(20,22,24,.04)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="agency"] .pv-hero{background-image:linear-gradient(90deg,rgba(13,17,39,.94),rgba(35,29,78,.72) 58%,rgba(35,29,78,.18)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="tech"] .pv-hero{background-image:linear-gradient(90deg,rgba(5,23,38,.94),rgba(5,48,76,.7) 58%,rgba(5,48,76,.18)),url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="realestate"] .pv-hero{background-image:linear-gradient(90deg,rgba(7,35,32,.9),rgba(7,55,49,.58) 58%,rgba(7,55,49,.08)),url('https://images.unsplash.com/photo-1600599341022-3d7b5f4a5b8b?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="beauty"] .pv-hero{background-image:linear-gradient(90deg,rgba(62,24,45,.84),rgba(100,39,68,.45) 58%,rgba(100,39,68,.08)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center 42%!important;color:#fff!important}
+.canvas-block[data-family="education"] .pv-hero{background-image:linear-gradient(90deg,rgba(24,31,72,.92),rgba(45,57,125,.65) 58%,rgba(45,57,125,.12)),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="auto"] .pv-hero{background-image:linear-gradient(90deg,rgba(12,20,31,.94),rgba(20,35,52,.64) 58%,rgba(20,35,52,.12)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center 55%!important;color:#fff!important}
+.canvas-block[data-family="commerce"] .pv-hero{background-image:linear-gradient(90deg,rgba(39,25,63,.9),rgba(67,45,101,.56) 58%,rgba(67,45,101,.1)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="photo"] .pv-hero{background-image:linear-gradient(90deg,rgba(12,13,17,.88),rgba(12,13,17,.42) 58%,rgba(12,13,17,.08)),url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="consulting"] .pv-hero{background-image:linear-gradient(90deg,rgba(19,39,60,.92),rgba(35,64,91,.62) 58%,rgba(35,64,91,.12)),url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="events"] .pv-hero{background-image:linear-gradient(90deg,rgba(53,22,56,.86),rgba(93,37,91,.48) 58%,rgba(93,37,91,.08)),url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=2000&q=85')!important;background-size:cover!important;background-position:center!important;color:#fff!important}
+.canvas-block[data-family="legal"] .pv-hero h1,.canvas-block[data-family="consulting"] .pv-hero h1{color:#fff!important}
+.canvas-block[data-family="legal"] .pv-hero p,.canvas-block[data-family="consulting"] .pv-hero p{color:#e8edf5!important}
+.canvas-block[data-family="clinic"] .pv-hero h1,.canvas-block[data-family="health"] .pv-hero h1{color:#123c43!important}
+.canvas-block[data-family="clinic"] .pv-hero p,.canvas-block[data-family="health"] .pv-hero p{color:#365c61!important}
+.canvas-block[data-family="legal"] .pv-cards,.canvas-block[data-family="clinic"] .pv-cards,.canvas-block[data-family="health"] .pv-cards,.canvas-block[data-family="restaurant"] .pv-cards,.canvas-block[data-family="hotel"] .pv-cards,.canvas-block[data-family="architecture"] .pv-cards,.canvas-block[data-family="agency"] .pv-cards,.canvas-block[data-family="tech"] .pv-cards,.canvas-block[data-family="realestate"] .pv-cards,.canvas-block[data-family="beauty"] .pv-cards,.canvas-block[data-family="education"] .pv-cards,.canvas-block[data-family="auto"] .pv-cards,.canvas-block[data-family="commerce"] .pv-cards,.canvas-block[data-family="photo"] .pv-cards,.canvas-block[data-family="consulting"] .pv-cards,.canvas-block[data-family="events"] .pv-cards{background:#f7f7f5!important}
+
+/* ===== NEXT-GEN SEKTÖR TASARIM DİLLERİ ===== */
+.canvas-block[data-family="legal"] .pv-hero{background:linear-gradient(115deg,#101b2e 0%,#1d3557 62%,#314c6d 100%)!important;border-bottom:5px solid #c7a66a;text-align:left;min-height:460px;justify-content:center}
+.canvas-block[data-family="legal"] .pv-hero h1{font:clamp(38px,5vw,66px) Georgia,serif;max-width:820px;letter-spacing:-1.5px}
+.canvas-block[data-family="clinic"] .pv-hero,.canvas-block[data-family="health"] .pv-hero{background:radial-gradient(circle at 85% 18%,#c7f0ef 0,transparent 34%),linear-gradient(120deg,#e7f5f4,#f9fcfb)!important;color:#123c43!important;min-height:410px}
+.canvas-block[data-family="clinic"] .pv-hero h1,.canvas-block[data-family="health"] .pv-hero h1{font-size:clamp(36px,4.6vw,58px);max-width:720px}
+.canvas-block[data-family="restaurant"] .pv-hero,.canvas-block[data-family="hotel"] .pv-hero{background:linear-gradient(90deg,rgba(20,15,11,.78),rgba(20,15,11,.1)),linear-gradient(135deg,#36251c,#9a5c32)!important;min-height:500px;justify-content:center;text-align:left}
+.canvas-block[data-family="restaurant"] .pv-hero h1,.canvas-block[data-family="hotel"] .pv-hero h1{font:clamp(42px,5vw,68px) Georgia,serif;max-width:780px}
+.canvas-block[data-family="architecture"] .pv-hero,.canvas-block[data-family="photo"] .pv-hero{background:linear-gradient(120deg,#17191c,#45413c)!important;min-height:490px;justify-content:center;text-align:left}
+.canvas-block[data-family="architecture"] .pv-hero h1,.canvas-block[data-family="photo"] .pv-hero h1{font:clamp(40px,5.5vw,72px) Georgia,serif;max-width:850px;letter-spacing:-2px}
+.canvas-block[data-family="agency"] .pv-hero,.canvas-block[data-family="tech"] .pv-hero{background:radial-gradient(ellipse at 82% 20%,#5144a8 0,transparent 36%),linear-gradient(120deg,#111827,#24204a)!important;min-height:470px;justify-content:center;text-align:left}
+.canvas-block[data-family="agency"] .pv-hero h1,.canvas-block[data-family="tech"] .pv-hero h1{font-size:clamp(40px,5vw,68px);max-width:880px;letter-spacing:-2px}
+.canvas-block[data-family="realestate"] .pv-hero{background:linear-gradient(110deg,#0d2928,#1c6259)!important;min-height:460px;justify-content:center;text-align:left}
+.canvas-block[data-family="realestate"] .pv-hero h1{font:clamp(40px,5vw,66px) Georgia,serif;max-width:800px}
+.canvas-block[data-family="beauty"] .pv-hero,.canvas-block[data-family="events"] .pv-hero{background:linear-gradient(135deg,#54283f,#b56b8b)!important;min-height:470px;justify-content:center;text-align:center}
+.canvas-block[data-family="beauty"] .pv-hero h1,.canvas-block[data-family="events"] .pv-hero h1{font:clamp(40px,5vw,66px) Georgia,serif;max-width:850px}
+.canvas-block[data-family="education"] .pv-hero{background:radial-gradient(circle at 90% 10%,#7c83df 0,transparent 35%),linear-gradient(120deg,#1d2450,#424b9b)!important;min-height:450px;justify-content:center;text-align:left}
+.canvas-block[data-family="education"] .pv-hero h1{font-size:clamp(40px,5vw,64px);max-width:800px}
+.canvas-block[data-family="auto"] .pv-hero{background:linear-gradient(120deg,#111827,#344254)!important;border-bottom:7px solid #ed7a37;min-height:440px;justify-content:center;text-align:left}
+.canvas-block[data-family="auto"] .pv-hero h1{font-size:clamp(38px,5vw,64px);font-weight:900;text-transform:uppercase;max-width:800px}
+.canvas-block[data-family="commerce"] .pv-hero{background:radial-gradient(circle at 80% 25%,#b7a1eb 0,transparent 32%),linear-gradient(120deg,#2d2047,#7156a6)!important;min-height:450px;justify-content:center;text-align:left}
+.canvas-block[data-family="commerce"] .pv-hero h1{font-size:clamp(40px,5vw,64px);max-width:800px}
+.canvas-block[data-family="consulting"] .pv-hero{background:linear-gradient(120deg,#e8eef5,#f8fafc)!important;color:#18324c!important;border-left:9px solid #7192b5;min-height:420px;justify-content:center;text-align:left}
+.canvas-block[data-family="consulting"] .pv-hero h1{font:clamp(38px,4.8vw,62px) Georgia,serif;max-width:800px}
+.canvas-block[data-family] .pv-cards{padding:68px max(24px,6%);gap:22px}
+.canvas-block[data-family] .pv-card{min-height:170px;padding:28px;transition:transform .2s,box-shadow .2s}
+.canvas-block[data-family] .pv-about{max-width:1040px;margin:auto;padding:72px 7%;font-size:17px;line-height:1.8}
+.canvas-block[data-family] .pv-gallery{padding:58px 6%;gap:12px}
+.canvas-block[data-family] .pv-contact{max-width:820px;margin:38px auto;border-radius:18px;padding:36px;box-shadow:0 18px 55px rgba(15,23,42,.08)}
+@media(max-width:640px){.canvas-block[data-family] .pv-hero{min-height:340px!important;padding:65px 22px!important}.canvas-block[data-family] .pv-hero h1{font-size:34px!important}.canvas-block[data-family] .pv-cards{padding:36px 18px!important;grid-template-columns:1fr!important}.canvas-block[data-family] .pv-about{padding:42px 22px!important}.canvas-block[data-family] .pv-contact{margin:18px 10px;padding:22px}}
+
+
+/* ===== MESLEK TASARIMI: PREMIUM HUKUK BÜROSU ===== */
+.canvas-block[data-family="legal"] .pv-nav{background:#101010!important;color:#e8d7b5!important;border-bottom:1px solid #6f5b3b;padding:22px 4%}
+.canvas-block[data-family="legal"] .pv-nav b,.canvas-block[data-family="legal"] .pv-nav a{color:#e8d7b5!important}
+.canvas-block[data-family="legal"] .pv-nav .links{gap:22px}
+.canvas-block[data-family="legal"] .pv-hero{background:linear-gradient(105deg,rgba(12,12,12,.98) 0%,rgba(12,12,12,.91) 62%,rgba(12,12,12,.72) 100%)!important;color:#e8d7b5!important;text-align:left;padding:145px 9%;min-height:470px;border-bottom:1px solid #8d744b}
+.canvas-block[data-family="legal"] .pv-hero h1{font:clamp(38px,5vw,64px) Georgia,serif!important;max-width:850px;line-height:1.08;letter-spacing:-1.5px}
+.canvas-block[data-family="legal"] .pv-hero p{color:#d1c3a8!important;max-width:650px;font-size:17px;line-height:1.8;margin:24px 0}
+.canvas-block[data-family="legal"] .pv-btn{background:#cbb58e!important;color:#17130d!important;border-radius:2px;padding:14px 24px;font-weight:700;letter-spacing:.3px}
+.canvas-block[data-family="legal"] .pv-cards{background:#111!important;color:#e8d7b5!important;padding:80px 7%;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.canvas-block[data-family="legal"] .pv-cards>h2{font:38px Georgia,serif!important;text-align:left!important;color:#e8d7b5!important;margin-bottom:22px}
+.canvas-block[data-family="legal"] .pv-card{background:#242424!important;border:1px solid #484039!important;border-top:2px solid #a98e60!important;border-radius:2px!important;padding:28px!important;text-align:left!important;color:#e8d7b5!important;min-height:175px}
+.canvas-block[data-family="legal"] .pv-card h3{font:25px Georgia,serif;color:#e8d7b5}
+.canvas-block[data-family="legal"] .pv-card p{color:#c5bba9!important;line-height:1.7}
+.canvas-block[data-family="legal"] .pv-about{background:#111!important;color:#e8d7b5!important;max-width:none;padding:90px 9%;font-family:Georgia,serif}
+.canvas-block[data-family="legal"] .pv-about h2{font:40px Georgia,serif;color:#e8d7b5;margin-bottom:20px}
+.canvas-block[data-family="legal"] .pv-about p{max-width:850px;color:#c9bda8;line-height:1.9;font:17px Georgia,serif}
+.canvas-block[data-family="legal"] .pv-extra{background:#111!important;color:#e8d7b5!important;padding:76px 7%;border-top:1px solid #4c4030}
+.canvas-block[data-family="legal"] .pv-extra>h2{font:38px Georgia,serif;color:#e8d7b5!important;text-align:left;margin-bottom:12px}
+.canvas-block[data-family="legal"] .pv-extra>p{color:#c9bda8!important;line-height:1.8;text-align:left;margin:0 0 28px}
+.canvas-block[data-family="legal"] .pv-extra-card{background:#242424!important;border:1px solid #484039!important;border-radius:2px!important;color:#e8d7b5!important;padding:24px}
+.canvas-block[data-family="legal"] .pv-extra-card p,.canvas-block[data-family="legal"] .pv-extra-card small{color:#c9bda8!important}
+.canvas-block[data-family="legal"] .pv-stat strong{color:#e8d7b5!important;font:42px Georgia,serif}
+.canvas-block[data-family="legal"] .pv-person img{border-radius:2px!important;filter:saturate(.75)}
+.canvas-block[data-family="legal"] .pv-faq-item{background:#242424!important;border:1px solid #484039!important;color:#e8d7b5!important}
+.canvas-block[data-family="legal"] .pv-form input,.canvas-block[data-family="legal"] .pv-form textarea{background:#242424!important;border:1px solid #62533e!important;color:#f4ead7!important}
+.canvas-block[data-family="legal"] .pv-footer{background:#090909!important;color:#cbb58e!important;border-top:1px solid #6f5b3b;padding:35px 7%}
+@media(max-width:640px){.canvas-block[data-family="legal"] .pv-cards{grid-template-columns:1fr!important;padding:48px 18px!important}.canvas-block[data-family="legal"] .pv-extra{padding:48px 18px!important}.canvas-block[data-family="legal"] .pv-hero{padding:80px 22px!important;min-height:380px}}
+
 </style>
 </head>
 <body>
-${pagesHtml}
+
+<header>
+  <a class="brand-logo" href="/" aria-label="ÇAĞBAŞ ana sayfa">
+    <img src="/_assets/images/cagbas-logo.svg" alt="ÇAĞBAŞ">
+  </a>
+  <div class="header-actions">
+    <span id="planBadge" style="font-size:12px; color:#94a3b8;"></span>
+    <button class="btn-rescue" onclick="fixAndProtectLayout()">✨ Eksikleri Tamamla & Düzeni Koru</button>
+    <button onclick="openExport()">⬇ Kodu İndir</button>
+  </div>
+</header>
+
+<!-- PAKET SEÇİM MODALI -->
+<div class="modal-bg" id="packageModal">
+  <div class="modal">
+    <h2>🚀 Paketini Seç, Çoklu Sayfa Web Siteni Tasarla</h2>
+    <p class="sub">Tüm paketlerde sınırsız sayfa ekleme, menü yönetimi ve doğrudan yazı düzenleme aktif!</p>
+    <div class="packages">
+      <div class="pkg">
+        <h3>Başlangıç</h3>
+        <div class="price">Ücretsiz demo</div>
+        <ul><li>1 deneme projesi</li><li>Temel bloklarla tasarım önizlemesi</li><li>Metin ve görünüm düzenleme</li><li>En fazla 3 sayfa</li><li>HTML indirme ve yayınlama yok</li></ul>
+        <button type="button" onclick="selectPlan('Başlangıç')">Ücretsiz Dene</button>
+      </div>
+      <div class="pkg featured">
+        <div class="badge">PROFESYONEL</div>
+        <h3>Pro</h3>
+        <ul>
+          <li><strong>Üret</strong></li>
+          <li>Daha fazla proje</li>
+          <li>Gelişmiş AI tasarım</li>
+          <li>Çok sayfalı site oluşturma</li>
+          <li>HTML/CSS/JS dışa aktarma</li>
+          <li>Kendi hostingine aktarma</li>
+          <li>Alan adı bağlama</li>
+        </ul>
+        <button type="button" onclick="selectPlan('Pro')">Pro'yu Seç</button>
+      </div>
+      <div class="pkg">
+        <h3>Premium</h3>
+        <ul>
+          <li><strong>Profesyonel yönet</strong></li>
+          <li>Pro özelliklerinin tamamı</li>
+          <li>Yüksek AI kullanım kotası</li>
+          <li>Müşteri projeleri yönetimi</li>
+          <li>Sürüm geçmişi ve yedekleme</li>
+          <li>Gelişmiş yayınlama seçenekleri</li>
+          <li>Öncelikli destek</li>
+        </ul>
+        <button type="button" onclick="selectPlan('Premium')">Premium'u Seç</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANA ÇALIŞMA ALANI -->
+<div class="panel" id="mainPanel">
+  <!-- SOL: SAYFA YÖNETİMİ + MENÜ + BLOKLAR -->
+  <div class="left-col">
+    <!-- ÇOKLU SAYFA VE MENÜ ADAPTASYONU -->
+    <div class="pages-box">
+      <div class="panel-title">
+        <span>📑 Sayfalar & Menü</span>
+        <button class="mini-btn in-menu" onclick="syncMenuToAllPages()" title="Tüm sayfalardaki menüyü güncelle">Menüyü Eşitle</button>
+      </div>
+      <div class="add-page-row">
+        <input id="newPageInput" placeholder="Yeni sayfa başlığı..." onkeydown="if(event.key==='Enter')createNewPage()">
+        <button onclick="createNewPage()">+ Ekle</button>
+      </div>
+      <div class="page-list" id="pageList"></div>
+    </div>
+
+    <!-- BLOK EKLEME -->
+    <div>
+      <div class="panel-title"><span>📦 Sayfaya Blok Ekle</span></div>
+      <div id="blockList"></div>
+    </div>
+    <div class="pages-box" id="customBlockLibrary"><div class="panel-title"><span>🧰 Blok Kitaplığım</span><button class="mini-btn" type="button" onclick="saveSelectedAsCustomBlock()">Seçileni Kaydet</button></div><div id="savedBlockList"><small style="color:#94a3b8">Kaydettiğiniz özel bloklar burada görünür.</small></div></div>
+
+    <!-- OLUŞTURMA YÖNTEMİ -->
+    <div class="design-choice">
+      <div class="panel-title"><span>🧭 Nasıl Başlamak İstersiniz?</span></div>
+      <div class="creation-modes">
+        <button type="button" class="creation-mode active" data-mode="template" onclick="setCreationMode('template')">🧩 Hazır Tasarım</button>
+        <button type="button" class="creation-mode" data-mode="custom" onclick="setCreationMode('custom')">✨ İsteğime Göre</button>
+        <button type="button" class="creation-mode" data-mode="scratch" onclick="startFromScratch()">＋ Sıfırdan Başla</button>
+      </div>
+      <p id="creationModeHint">Mesleğinize uygun hazır siteyi seçin; tüm alanları sonradan düzenleyebilirsiniz.</p>
+    </div>
+
+    <!-- TASARIM SEVİYESİ -->
+    <div class="design-choice">
+      <div class="panel-title"><span>🎨 Tasarım Seviyesi</span></div>
+      <select id="designStyleSelect" onchange="changeDesignStyle(this.value)">
+        <option value="mini">Mini Tasarım</option>
+        <option value="standard">Standart Tasarım</option>
+        <option value="pro">Pro Tasarım</option>
+        <option value="premium" selected>Premium Tasarım</option>
+      </select>
+      <small>Meslek şablonunu seçtiğiniz seviyenin tasarım dili ve kapsamıyla oluşturur.</small>
+    </div>
+
+    <!-- PROFESYONEL MESLEK KATALOĞU -->
+    <div class="profession-picker">
+      <div class="panel-title"><span>✦ Meslek ve Sektör Seçimi</span></div>
+      <div class="profession-select-wrap">
+        <select id="professionSelect" onchange="selectProfessionTemplate(this.value)">
+          <option value="">Meslek seçin — hazır site tasarımını açın</option>
+          <optgroup label="Hukuk ve Kamu">
+            <option value="avukat">⚖️ Avukat / Hukuk Bürosu</option><option value="arabulucu">Arabulucu</option><option value="noter">Noter</option><option value="mali müşavir">Mali Müşavir</option><option value="danışmanlık">Kamu ve Yönetim Danışmanı</option>
+          </optgroup>
+          <optgroup label="Sağlık ve Yaşam">
+            <option value="doktor">Doktor / Muayenehane</option><option value="diş kliniği">Diş Hekimi / Diş Kliniği</option><option value="psikolog">Psikolog</option><option value="psikiyatri">Psikiyatri Kliniği</option><option value="fizyoterapist">Fizyoterapist</option><option value="diyetisyen">Diyetisyen</option><option value="veteriner">Veteriner</option><option value="göz kliniği">Göz Kliniği</option><option value="estetik">Estetik Merkezi</option><option value="eczane">Eczane</option><option value="sağlık merkezi">Sağlık Merkezi</option><option value="hemşire">Hemşirelik Hizmetleri</option><option value="kişisel antrenör">Kişisel Antrenör</option><option value="yoga">Yoga / Pilates Stüdyosu</option>
+          </optgroup>
+          <optgroup label="Mimarlık, Mühendislik ve İnşaat">
+            <option value="mimarlık">Mimar / Mimarlık Ofisi</option><option value="iç mimar">İç Mimar</option><option value="inşaat">İnşaat Firması</option><option value="mühendis">Mühendislik Ofisi</option><option value="harita mühendisi">Harita ve Kadastro</option><option value="peyzaj">Peyzaj Mimarı</option><option value="şehir plancısı">Şehir Plancısı</option><option value="dekorasyon">Dekorasyon</option><option value="emlak">Gayrimenkul / Emlak</option><option value="enerji">Enerji Sistemleri</option>
+          </optgroup>
+          <optgroup label="Eğitim ve Akademi">
+            <option value="eğitim">Okul / Eğitim Kurumu</option><option value="kurs">Kurs Merkezi</option><option value="özel öğretmen">Özel Öğretmen</option><option value="dil okulu">Dil Okulu</option><option value="üniversite">Akademi / Üniversite</option><option value="anaokulu">Anaokulu</option><option value="sürücü kursu">Sürücü Kursu</option><option value="eğitim danışmanı">Eğitim Danışmanı</option>
+          </optgroup>
+          <optgroup label="Yeme-İçme ve Konaklama">
+            <option value="restoran">Restoran</option><option value="kafe">Kafe / Kahve Dükkanı</option><option value="pastane">Pastane / Fırın</option><option value="catering">Catering</option><option value="otel">Otel / Konaklama</option><option value="pansiyon">Pansiyon</option><option value="turizm">Turizm / Seyahat Acentesi</option><option value="organizasyon">Düğün ve Etkinlik Organizasyonu</option>
+          </optgroup>
+          <optgroup label="Güzellik, Moda ve Kişisel Bakım">
+            <option value="kuaför">Kuaför</option><option value="güzellik">Güzellik Salonu</option><option value="berber">Berber</option><option value="makyaj">Makyaj Uzmanı</option><option value="moda tasarım">Moda Tasarımcısı</option><option value="terzi">Terzi / Moda Atölyesi</option><option value="takı">Takı ve Mücevher</option>
+          </optgroup>
+          <optgroup label="Otomotiv ve Teknik Hizmetler">
+            <option value="oto servis">Oto Servis</option><option value="oto galeri">Oto Galeri</option><option value="oto yıkama">Oto Yıkama / Detaylandırma</option><option value="lastik">Lastik Servisi</option><option value="kaporta">Kaporta ve Boya</option><option value="teknik servis">Teknik Servis</option><option value="bilgisayar servisi">Bilgisayar Servisi</option><option value="elektrikçi">Elektrikçi</option><option value="tesisatçı">Su ve Tesisat Ustası</option><option value="klima">Klima ve İklimlendirme</option>
+          </optgroup>
+          <optgroup label="Teknoloji, Yazılım ve Dijital">
+            <option value="yazılım">Yazılım Şirketi</option><option value="ajans">Dijital Ajans</option><option value="siber güvenlik">Siber Güvenlik</option><option value="yapay zeka">Yapay Zekâ Girişimi</option><option value="e-ticaret">E-Ticaret</option><option value="mobil uygulama">Mobil Uygulama Geliştirici</option><option value="oyun stüdyosu">Oyun Stüdyosu</option><option value="telekom">Telekomünikasyon</option>
+          </optgroup>
+          <optgroup label="Ticaret, Finans ve Kurumsal">
+            <option value="mağaza">Perakende Mağaza</option><option value="toptan">Toptan Ticaret</option><option value="finans">Finans Danışmanlığı</option><option value="sigorta">Sigorta Acentesi</option><option value="lojistik">Lojistik / Nakliye</option><option value="dış ticaret">Dış Ticaret</option><option value="insan kaynakları">İnsan Kaynakları</option><option value="danışmanlık">Kurumsal Danışmanlık</option><option value="üretim">Üretim / Fabrika</option>
+          </optgroup>
+          <optgroup label="Sanat, Medya ve Yaratıcı Meslekler">
+            <option value="fotoğrafçı">Fotoğrafçı</option><option value="videograf">Video Prodüksiyon</option><option value="grafik tasarım">Grafik Tasarımcı</option><option value="müzisyen">Müzisyen</option><option value="sanatçı">Sanatçı / Portfolyo</option><option value="yazar">Yazar / Yayıncı</option><option value="haber">Medya / Haber</option><option value="içerik üretici">İçerik Üreticisi</option>
+          </optgroup>
+          <optgroup label="Diğer Hizmetler">
+            <option value="temizlik">Temizlik Şirketi</option><option value="güvenlik">Güvenlik Şirketi</option><option value="nakliyat">Nakliyat</option><option value="çiçekçi">Çiçekçi</option><option value="pet shop">Pet Shop</option><option value="tarım">Tarım ve Hayvancılık</option><option value="dernek">Dernek / Vakıf</option><option value="otel">Etkinlik Mekânı</option>
+          </optgroup>
+        </select>
+        <span class="profession-select-arrow">⌄</span>
+      </div>
+      <small class="profession-hint">Sektörünüzü seçin. Seçiminize uygun çok sayfalı, profesyonel tasarım otomatik oluşturulur.</small>
+    </div>
+  </div>
+
+  <!-- ORTA: GENİŞ CANLI ÖNİZLEME -->
+  <div class="preview-wrap">
+    <div class="preview-bar">
+      <div class="preview-dots">
+        <span class="dot" style="background:#ef4444"></span>
+        <span class="dot" style="background:#facc15"></span>
+        <span class="dot" style="background:#4ade80"></span>
+        <span style="margin-left:6px">🖥 <b id="urlPreview" style="color:#e2e8f0;">siten.com</b></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="active-page-badge" id="activePageBadge">Sayfa: Ana Sayfa</span>
+        <span id="blockCountLabel">0 Bölüm</span>
+      </div>
+    </div>
+
+    <div id="preview"></div>
+
+    <!-- TEK SATIR SADE KOMUT ÇUBUĞU -->
+    <div class="compact-cmd-bar">
+      <input id="cmdInput" placeholder="'Hizmetler sayfası ekle', 'Menü ekle', 'Diş kliniği sitesi yap'..." onkeydown="if(event.key==='Enter')runCommand()">
+      <button onclick="runCommand()">Uygula ➤</button>
+      <span class="status-toast" id="statusToast">Hazır</span>
+    </div>
+  </div>
+
+  <!-- SAĞ: SAYFA & BLOK AYARLARI -->
+  <div class="settings">
+    <h4>📄 Aktif Sayfa Ayarı</h4>
+    <label>Aktif Sayfa Başlığı (Menüde Görünür)</label>
+    <input id="activePageTitleInput" oninput="renameActivePage(this.value)">
+    <div class="row2">
+      <button class="btn btn-teal" onclick="addMenuToCurrentPage()">🧭 Menü Ekle</button>
+      <button class="btn btn-gray" onclick="createNewPagePrompt()">📑 + Yeni Sayfa</button>
+    </div>
+
+    <h4 style="margin-top:16px">⚙ Seçili Blok Ayarı</h4>
+    <div id="noSel" style="color:#64748b;font-size:12px;margin-top:4px">Önizlemede bir bloğa tıklayın veya metinlerin üzerine tıklayıp doğrudan yazın.</div>
+    <div id="editArea" style="display:none">
+      <label>Başlık</label>
+      <input id="bTitle" oninput="liveSideEdit()">
+      <label>Alt Metin / Açıklama</label>
+      <textarea id="bText" oninput="liveSideEdit()"></textarea>
+      <div class="row2">
+        <div><label>Arka Plan</label><input type="color" id="bBg" oninput="liveSideEdit()"></div>
+        <div><label>Metin Rengi</label><input type="color" id="bColor" oninput="liveSideEdit()"></div>
+      </div>
+      <div class="row2">
+        <div><label>Buton Rengi</label><input type="color" id="bBtn" oninput="liveSideEdit()"></div>
+        <div><label>Yazı Tipi</label>
+          <select id="bFont" onchange="liveSideEdit()">
+            <option value="'Segoe UI',sans-serif">Modern</option>
+            <option value="Georgia,serif">Klasik</option>
+            <option value="'Courier New',monospace">Teknik</option>
+            <option value="'Comic Sans MS',cursive">Eğlenceli</option>
+          </select>
+        </div>
+      </div>
+      <div id="advancedBlockEditor"></div><div id="cardsEditor" style="display:none;margin-top:12px">
+        <label>Hizmet Kartları</label>
+        <p style="font-size:11px;color:#94a3b8;line-height:1.5">Her kartın başlığını, açıklamasını, simgesini ve görselini ayrı ayrı düzenleyebilirsiniz.</p>
+        <div id="cardsEditorItems"></div>
+      </div>
+      <button class="btn btn-gray" onclick="deleteSelected()">🗑 Seçili Bloğu Sil</button>
+    </div>
+
+    <h4 style="margin-top:16px">🎨 Site Geneli</h4>
+    <label>Site / Marka Adı</label>
+    <input id="siteName" value="Benim Sitem" oninput="render()">
+    <label>Ana Marka Rengi</label>
+    <input type="color" id="siteColor" value="#3b82f6" oninput="render()">
+
+    <h4 style="margin-top:16px">🌐 Alan Adı</h4>
+    <label>Bağlamak istediğiniz alan adı</label>
+    <input id="customDomainInput" type="text" placeholder="ornek.com" autocomplete="url">
+    <p style="font-size:11px;color:#94a3b8;line-height:1.5;margin:6px 0">Demo sırasında alan adınızı belirleyebilirsiniz. Gerçek DNS bağlantısı ve yayınlama, resmî kullanıma geçişte yapılır.</p>
+    <button class="btn btn-blue" type="button" onclick="requestDomainConnection()">Alan Adı Bağlama Talebi</button>
+
+    <button class="btn btn-green" onclick="openExport()">⬇ HTML Kodunu Al</button>
+    <button class="btn btn-gray" onclick="clearAll()">🧹 Aktif Sayfayı Temizle</button>
+  </div>
+</div>
+
+<!-- TASARIMI KULLANIMA ALMA BİLGİLENDİRMESİ -->
+<div class="modal-bg hidden" id="membershipGateModal">
+  <div class="modal">
+    <h2>Tasarımınızı kullanıma almak mı istiyorsunuz?</h2>
+    <p class="sub">ÇAĞBAŞ AI Studio'da tasarımınızı demo olarak oluşturabilir ve önizleyebilirsiniz. Resmî kullanım, yayınlama veya teslim aşamasına geçtiğinizde bizimle iletişime geçebilirsiniz.</p>
+    <p style="font-size:13px;color:#cbd5e1;line-height:1.6">Talebinizi bize iletin. Projenizin kapsamını ve size uygun çalışma koşullarını birlikte değerlendirelim. Bu ekranda fiyat veya ödeme bilgisi alınmaz.</p>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-green" style="margin-top:0" onclick="sendMembershipRequest()">ÇAĞBAŞ ile iletişime geç</button>
+      <button class="btn btn-gray" style="margin-top:0" onclick="document.getElementById('membershipGateModal').classList.add('hidden')">Demoya devam et</button>
+    </div>
+  </div>
+</div>
+
+<!-- KOD İNDİRME MODALI -->
+<div class="modal-bg hidden" id="exportModal">
+  <div class="modal">
+    <h2>📄 Çoklu Sayfa Hazır HTML Kodu</h2>
+    <p class="sub">Tüm sayfalar ve sayfalar arası menü geçişleri tek dosyada çalışır durumda hazırlandı.</p>
+    <textarea id="codeOut" style="width:100%;height:310px;background:#0f172a;color:#4ade80;border:1px solid #334155;border-radius:10px;padding:12px;font-size:12px;font-family:monospace"></textarea>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn btn-green" style="margin-top:0" onclick="copyCode()">📋 Kopyala</button>
+      <button class="btn btn-gray" style="margin-top:0" onclick="downloadCode()">💾 Dosya İndir</button>
+      <button class="btn btn-gray" style="margin-top:0" onclick="document.getElementById('exportModal').classList.add('hidden')">Kapat</button>
+    </div>
+  </div>
+</div>
+
 <script>
-document.addEventListener('submit',async function(e){
-  const form=e.target.closest('form[data-cagbas-form]');if(!form)return;e.preventDefault();
-  const endpoint=form.dataset.endpoint||'',status=form.querySelector('.pv-form-status'),button=form.querySelector('button[type=submit]');
-  if(!endpoint){if(status)status.textContent='Form gönderimi için editörde bir Formspree veya kendi API endpoint adresinizi tanımlayın.';return;}
-  if(!/^https:\/\//i.test(endpoint)){if(status)status.textContent='Güvenli HTTPS gönderim adresi kullanın.';return;}
-  if(button)button.disabled=true;if(status)status.textContent='Gönderiliyor…';
-  try{const response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-    if(!response.ok)throw new Error('HTTP '+response.status);form.reset();if(status)status.textContent=form.dataset.success||'Mesajınız iletildi.';
-  }catch(err){if(status)status.textContent='Gönderim tamamlanamadı. Form endpoint ayarlarını kontrol edin.';}
-  finally{if(button)button.disabled=false;}
+// ========== ÇOKLU SAYFA VERİ YAPISI ==========
+const BLOCKS = [
+  {type:'nav',    icon:'🧭', name:'Menü Çubuğu',     desc:'Sayfaları otomatik listeler', keys:['menü','menu','nav']},
+  {type:'hero',   icon:'🦸', name:'Hero / Karşılama', desc:'Büyük başlık + buton',        keys:['hero','karşılama','banner']},
+  {type:'about',  icon:'ℹ️', name:'Hakkımızda',       desc:'Metin bölümü',                keys:['hakkımızda','hakkinda','about']},
+  {type:'cards',  icon:'🃏', name:'Hizmet Kartları',  desc:'3\'lü özellik kutusu',        keys:['kart','özellik','hizmet']},
+  {type:'gallery',icon:'🖼️', name:'Galeri',           desc:'Görsel vitrini',              keys:['galeri','resim','foto']},
+  {type:'contact',icon:'✉️', name:'İletişim Formu',   desc:'Ziyaretçi & randevu formu',   keys:['iletişim','iletisim','form']},
+  {type:'footer', icon:'🔻', name:'Alt Bilgi',        desc:'Telif & adres bilgisi',       keys:['alt','footer','telif']},
+
+  {type:'video',icon:'🎬',name:'Video',desc:'YouTube / Vimeo video alanı',keys:['video','youtube','vimeo']},
+  {type:'testimonials',icon:'💬',name:'Müşteri Yorumları',desc:'Referans ve değerlendirmeler',keys:['yorum','referans']},
+  {type:'faq',icon:'❓',name:'SSS / Akordiyon',desc:'Açılır kapanır soru-cevaplar',keys:['sss','akordiyon','faq']},
+  {type:'stats',icon:'📊',name:'İstatistik / Sayaç',desc:'Rakamlarla başarı göstergeleri',keys:['istatistik','sayaç']},
+  {type:'team',icon:'👥',name:'Ekip Tanıtımı',desc:'Ekip üyeleri ve görevleri',keys:['ekip','takım']},
+  {type:'pricing',icon:'💳',name:'Fiyat / Paketler',desc:'Fiyatlandırma kartları',keys:['fiyat','paket','pricing']},
+  {type:'map',icon:'📍',name:'Harita',desc:'Adres ve Google Haritalar',keys:['harita','konum','map']},
+  {type:'social',icon:'🌐',name:'Sosyal Medya',desc:'Sosyal platform bağlantıları',keys:['sosyal','instagram','linkedin']},
+  {type:'blog',icon:'📰',name:'Blog / Makaleler',desc:'Yazı ve makale kartları',keys:['blog','makale']},
+  {type:'form',icon:'📝',name:'Özelleştirilebilir Form',desc:'Alanları ve gönderim adresi ayarlanabilir',keys:['form','başvuru']},
+];
+
+// Her sayfa: { id, title, inMenu, blocks: [...] }
+let pages = [
+  { id: 'home', title: 'Ana Sayfa', inMenu: true, blocks: [] }
+];
+let currentPageId = 'home';
+let selected = -1;
+let undoStack = [];
+let currentPlan = null;
+let selectedDesignStyle = 'standard';
+let selectedCreationMode = 'template';
+function setCreationMode(mode){
+  selectedCreationMode = mode;
+  document.querySelectorAll('.creation-mode').forEach(btn => btn.classList.toggle('active',btn.dataset.mode===mode));
+  const hint = document.getElementById('creationModeHint');
+  if(hint) hint.textContent = mode === 'custom'
+    ? 'İsteğinizi aşağıdaki komut alanına yazın. Mevcut düzeni koruyarak uygulanabilir değişiklikleri yapabilirsiniz.'
+    : 'Mesleğinize uygun hazır siteyi seçin; tüm alanları sonradan düzenleyebilirsiniz.';
+  if(mode==='custom') document.getElementById('cmdInput').focus();
+}
+function startFromScratch(){
+  pushUndo();
+  pages = [{id:'home',title:'Ana Sayfa',inMenu:true,blocks:[]}];
+  currentPageId = 'home';
+  selected = -1;
+  document.getElementById('siteName').value = 'Yeni Web Sitesi';
+  selectedCreationMode = 'scratch';
+  document.querySelectorAll('.creation-mode').forEach(btn => btn.classList.toggle('active',btn.dataset.mode==='scratch'));
+  const hint = document.getElementById('creationModeHint');
+  if(hint) hint.textContent = 'Boş bir çalışma alanı açıldı. Blok ekleyin veya komut alanından sayfa ve içerik oluşturmaya başlayın.';
+  render();
+  notify('Boş çalışma alanı hazır. Tasarımınızı oluşturmaya başlayabilirsiniz.');
+}
+function changeDesignStyle(style){
+  selectedDesignStyle = style || 'standard';
+  let changed = false;
+  pages.forEach(page => page.blocks.forEach(block => {
+    if(block.designStyle !== undefined){
+      block.designStyle = selectedDesignStyle;
+      changed = true;
+    }
+  }));
+  if(changed) renderPreviewOnly();
+  const select = document.getElementById('designStyleSelect');
+  if(select && select.value !== selectedDesignStyle) select.value = selectedDesignStyle;
+  notify('Tasarım görünümü: ' + ({mini:'Mini',standard:'Standart',pro:'Pro',premium:'Premium'}[selectedDesignStyle] || 'Standart'));
+}
+
+const COLORS = {
+  kırmızı:'#ef4444', mavi:'#3b82f6', lacivert:'#1e3a8a', yeşil:'#22c55e',
+  sarı:'#eab308', turuncu:'#f97316', mor:'#8b5cf6', pembe:'#ec4899',
+  siyah:'#111827', beyaz:'#ffffff', gri:'#6b7280', koyu:'#1e293b', turkuaz:'#14b8a6'
+};
+
+function getCurrentPage(){
+  return pages.find(p => p.id === currentPageId) || pages[0];
+}
+
+function notify(msg){
+  const el = document.getElementById('statusToast');
+  el.textContent = msg;
+}
+
+function norm(s){
+  return String(s || '').toLocaleLowerCase('tr').replace(/[İI]/g,'i').replace(/ı/g,'i');
+}
+
+function selectPlan(name){
+  currentPlan = name;
+  document.getElementById('planBadge').textContent = name === 'Başlangıç' ? 'Demo Modu' : 'Paket: ' + name;
+  document.getElementById('packageModal').classList.add('hidden');
+  document.getElementById('mainPanel').classList.add('active');
+  const exportButtons = document.querySelectorAll('header button[onclick="openExport()"], .settings button[onclick="openExport()"]');
+  exportButtons.forEach(button => {
+    button.disabled = false;
+    button.title = 'Dışa aktarma ve kullanım için üyelik başvurusu gerekir.';
+    button.style.opacity = '';
+    button.style.cursor = '';
+  });
+  if(name === 'Başlangıç') notify('Demo modu: En fazla 3 sayfa. Dışa aktarma için üyelik başvurusu gerekir.');
+  else notify(name + ' seçildi. Tasarımınızı hazırlayın; dışa aktarma aşamasında başvuru istenir.');
+  render();
+}
+
+function requestDomainConnection(){
+  const domainInput = document.getElementById('customDomainInput');
+  const domain = (domainInput.value || '').trim();
+  if(domain && !/^(?!-)[a-z0-9-]+(\\.[a-z0-9-]+)+$/i.test(domain)){
+    notify('Lütfen geçerli bir alan adı girin. Örnek: ornek.com');
+    domainInput.focus();
+    return;
+  }
+  document.getElementById('membershipGateModal').classList.remove('hidden');
+  const heading = document.querySelector('#membershipGateModal h2');
+  const description = document.querySelector('#membershipGateModal .sub');
+  heading.textContent = 'Alan adınızı bağlamak mı istiyorsunuz?';
+  description.textContent = 'Alan adı ve DNS bağlantısını, projenizi resmî olarak kullanıma alırken birlikte tamamlayabiliriz.';
+  const action = document.querySelector('#membershipGateModal .btn.btn-green');
+  action.textContent = 'Alan adı talebi oluştur';
+  action.onclick = () => sendMembershipRequest('domain');
+}
+
+function openMembershipGate(){
+  const heading = document.querySelector('#membershipGateModal h2');
+  const description = document.querySelector('#membershipGateModal .sub');
+  const action = document.querySelector('#membershipGateModal .btn.btn-green');
+  heading.textContent = 'Tasarımınızı kullanıma almak mı istiyorsunuz?';
+  description.textContent = 'ÇAĞBAŞ AI Studio’da tasarımınızı demo olarak oluşturabilir ve önizleyebilirsiniz. Resmî kullanım, yayınlama veya teslim aşamasına geçtiğinizde bizimle iletişime geçebilirsiniz.';
+  action.textContent = 'ÇAĞBAŞ ile iletişime geç';
+  action.onclick = () => sendMembershipRequest('official-use');
+  document.getElementById('membershipGateModal').classList.remove('hidden');
+}
+
+function sendMembershipRequest(requestKind){
+  const recipient = 'cagbas.2026@gmail.com';
+  const domain = (document.getElementById('customDomainInput')?.value || '').trim();
+  const isDomainRequest = requestKind === 'domain';
+  const subject = isDomainRequest
+    ? 'ÇAĞBAŞ AI Studio - Alan Adı Bağlama Talebi'
+    : 'ÇAĞBAŞ AI Studio - Tasarımı Resmî Kullanıma Alma Talebi';
+  const body = [
+    'Merhaba,',
+    '',
+    isDomainRequest
+      ? 'ÇAĞBAŞ AI Studio projem için alan adı bağlama desteği almak istiyorum.'
+      : 'ÇAĞBAŞ AI Studio üzerinde bir tasarım oluşturdum. Tasarımı demo aşamasından çıkararak resmî olarak kullanmak, yayınlamak veya teslim almak istiyorum.',
+    isDomainRequest ? 'Bağlamak istediğim alan adı: ' + (domain || 'Henüz karar vermedim') : 'Projemin kapsamı ve sonraki adımlar hakkında benimle iletişime geçmenizi rica ederim.',
+    '',
+    'Ad Soyad:',
+    'Telefon:',
+    'E-posta:',
+    'Proje / işletme adı:',
+    'Talebimin detayları:',
+    '',
+    'İyi çalışmalar.'
+  ].join('\\n');
+  const gmailCompose = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(recipient) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  const mailWindow = window.open(gmailCompose, '_blank');
+  if(!mailWindow) window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+// ========== ÇOKLU SAYFA & SOL MENÜ ADAPTASYONU ==========
+function getMenuString(){
+  const menuPages = pages.filter(p => p.inMenu);
+  return menuPages.length ? menuPages.map(p => p.title).join(' | ') : 'Ana Sayfa';
+}
+
+function syncMenuToAllPages(){
+  const menuStr = getMenuString();
+  pages.forEach(pg => {
+    pg.blocks.forEach(b => {
+      if(b.type === 'nav') b.title = menuStr;
+    });
+  });
+}
+
+function createNewPage(customTitle){
+  if(currentPlan === 'Başlangıç' && pages.length >= 3){
+    notify('Demo kullanımında en fazla 3 sayfa oluşturabilirsiniz.');
+    return;
+  }
+  const input = document.getElementById('newPageInput');
+  const title = (customTitle || input.value).trim();
+  if(!title){
+    notify('Lütfen sayfa başlığı yazın');
+    return;
+  }
+  pushUndo();
+  const mainColor = document.getElementById('siteColor').value || '#3b82f6';
+  const siteName = document.getElementById('siteName').value || 'Benim Sitem';
+  const newId = 'page_' + Date.now() + '_' + Math.floor(Math.random()*1000);
+
+  const newPage = {
+    id: newId,
+    title: title,
+    inMenu: true,
+    blocks: [
+      { type:'nav', title: '', text:'Logo', bg:'#ffffff', color:'#1e293b', btn:mainColor, font:"'Segoe UI',sans-serif" },
+      { type:'about', title: title, text: siteName + ' — ' + title + ' sayfası içeriğini buraya tıklayarak doğrudan düzenleyebilirsiniz.', bg:'#f8fafc', color:'#1e293b', btn:mainColor, font:"'Segoe UI',sans-serif" },
+      { type:'footer', title: '© 2026 ' + siteName, text:'Tüm Hakları Saklıdır.', bg:'#1e293b', color:'#e2e8f0', btn:mainColor, font:"'Segoe UI',sans-serif" }
+    ]
+  };
+
+  pages.push(newPage);
+  currentPageId = newId;
+  selected = 1;
+  if(!customTitle) input.value = '';
+  syncMenuToAllPages();
+  render();
+  notify('📑 "' + title + '" sayfası eklendi ve menüye uyarlandı');
+}
+
+function createNewPagePrompt(){
+  const title = prompt('Yeni sayfanın başlığı ne olsun? (Örn: Hizmetlerimiz, Projeler, İletişim)');
+  if(title && title.trim()) createNewPage(title.trim());
+}
+
+function switchPage(pageId){
+  if(!pages.some(p => p.id === pageId)) return;
+  currentPageId = pageId;
+  selected = -1;
+  render();
+}
+
+function switchPageByTitle(title){
+  const found = pages.find(p => norm(p.title) === norm(title));
+  if(found) switchPage(found.id);
+}
+
+function renameActivePage(newTitle){
+  const pg = getCurrentPage();
+  if(!pg) return;
+  pg.title = newTitle || 'Adsız Sayfa';
+  syncMenuToAllPages();
+  renderLeftPages();
+  renderPreviewOnly();
+}
+
+function togglePageInMenu(pageId, e){
+  e.stopPropagation();
+  const pg = pages.find(p => p.id === pageId);
+  if(!pg) return;
+  pg.inMenu = !pg.inMenu;
+  syncMenuToAllPages();
+  render();
+  notify(pg.inMenu ? 'Menüye eklendi: ' + pg.title : 'Menüden çıkarıldı: ' + pg.title);
+}
+
+function deletePage(pageId, e){
+  e.stopPropagation();
+  if(pages.length <= 1){
+    notify('En az 1 sayfa kalmalıdır');
+    return;
+  }
+  pushUndo();
+  pages = pages.filter(p => p.id !== pageId);
+  if(currentPageId === pageId) currentPageId = pages[0].id;
+  selected = -1;
+  syncMenuToAllPages();
+  render();
+  notify('Sayfa silindi ve menü güncellendi');
+}
+
+function addMenuToCurrentPage(){
+  const pg = getCurrentPage();
+  pushUndo();
+  const mainColor = document.getElementById('siteColor').value || '#3b82f6';
+  const existingIdx = pg.blocks.findIndex(b => b.type === 'nav');
+  if(existingIdx >= 0){
+    pg.blocks[existingIdx].title = getMenuString();
+    selected = existingIdx;
+    notify('🧭 Menü mevcut sayfalarla güncellendi');
+  } else {
+    pg.blocks.unshift({
+      type:'nav',
+      title: getMenuString(),
+      text:'Logo',
+      bg:'#ffffff',
+      color:'#1e293b',
+      btn:mainColor,
+      font:"'Segoe UI',sans-serif"
+    });
+    selected = 0;
+    notify('🧭 Menü eklendi ve sol paneldeki sayfalara adapte edildi');
+  }
+  render();
+}
+
+function renderLeftPages(){
+  const container = document.getElementById('pageList');
+  container.innerHTML = '';
+  pages.forEach(pg => {
+    const div = document.createElement('div');
+    div.className = 'page-item' + (pg.id === currentPageId ? ' active' : '');
+    div.onclick = () => switchPage(pg.id);
+    div.innerHTML = `
+      <span class="page-item-name" title="${pg.title}">📄 ${pg.title}</span>
+      <div class="page-item-actions">
+        <button class="mini-btn ${pg.inMenu ? 'in-menu' : ''}" onclick="togglePageInMenu('${pg.id}', event)" title="Menüde Göster/Gizle">${pg.inMenu ? 'Menüde' : '+Menü'}</button>
+        ${pages.length > 1 ? `<button class="mini-btn del-pg" onclick="deletePage('${pg.id}', event)" title="Sayfayı Sil">×</button>` : ''}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ========== BLOK İŞLEMLERİ ==========
+const list = document.getElementById('blockList');
+BLOCKS.forEach(b => {
+  const d = document.createElement('div');
+  d.className = 'block-item';
+  d.innerHTML = `<span class="icon">${b.icon}</span><div><span>${b.name}</span><small>${b.desc}</small></div>`;
+  d.onclick = () => {
+    if(b.type === 'nav'){ addMenuToCurrentPage(); return; }
+    pushUndo();
+    addBlock(b.type);
+  };
+  list.appendChild(d);
 });
 
-document.querySelectorAll('.pv-nav .links a').forEach(link => {
-  link.addEventListener('click', function(e){
-    const target = document.querySelector(this.getAttribute('href'));
-    if(target){
-      e.preventDefault();
-      document.querySelectorAll('.site-page').forEach(p => p.style.display = 'none');
-      target.style.display = 'block';
-      window.scrollTo(0,0);
+const defaults = {
+  nav:    {title:'Ana Sayfa', text:'Logo', bg:'#ffffff', color:'#1f2937', btn:'#3b82f6'},
+  hero:   {title:'Hayalindeki Siteye Hoş Geldin', text:'Metinlerin üzerine tıklayarak doğrudan düzenleyebilir, soldan yeni sayfalar ekleyebilirsin.', bg:'#3b82f6', color:'#ffffff', btn:'#f59e0b'},
+  about:  {title:'Hakkımızda', text:'İşinizi büyütmek için çalışan uzman ekibimizle tanışın. Bu metni doğrudan tıklayıp düzenleyebilirsiniz.', bg:'#f8fafc', color:'#1f2937', btn:'#3b82f6'},
+  cards:  {title:'Hizmetlerimiz', text:'Hızlı Çözüm • Güvenilir Hizmet • Uygun Fiyat', cards:[
+    {icon:'🚀',title:'Hızlı Çözüm',description:'İhtiyacınıza uygun, hızlı ve etkili hizmet.',image:''},
+    {icon:'🛡️',title:'Güvenilir Hizmet',description:'Şeffaf süreç ve güvenilir çalışma anlayışı.',image:''},
+    {icon:'💎',title:'Uygun Fiyat',description:'Bütçenize uygun, kaliteli çözümler.',image:''}
+  ], bg:'#ffffff', color:'#1f2937', btn:'#3b82f6'},
+  gallery:{title:'Galeri', text:'Projelerimizden örnekler', bg:'#f1f5f9', color:'#1f2937', btn:'#3b82f6'},
+  contact:{title:'Bize Ulaşın', text:'Mesajınızı gönderin, en kısa sürede dönüş yapalım.', bg:'#ffffff', color:'#1f2937', btn:'#3b82f6'},
+  footer: {title:'© 2026 Tüm hakları saklıdır.', text:'📞 İletişim • 📍 Merkez Ofis', bg:'#1e293b', color:'#e2e8f0', btn:'#3b82f6'},
+
+  video:{title:'Tanıtım Videomuz',text:'Hikâyemizi ve çalışmalarımızı izleyin.',videoUrl:'',bg:'#0f172a',color:'#ffffff',btn:'#3b82f6'},
+  testimonials:{title:'Müşterilerimiz Ne Diyor?',text:'Birlikte çalıştığımız kişilerin deneyimleri.',items:[{name:'Ayşe Yılmaz',role:'Müşteri',text:'Profesyonel, hızlı ve güvenilir bir süreçti.',rating:5},{name:'Mehmet Demir',role:'İşletme sahibi',text:'Beklentimizin üzerinde bir çalışma ortaya çıktı.',rating:5}],bg:'#f8fafc',color:'#1f2937',btn:'#3b82f6'},
+  faq:{title:'Sıkça Sorulan Sorular',text:'Merak ettiklerinizin yanıtlarını burada bulabilirsiniz.',items:[{question:'Nasıl hizmet alabilirim?',answer:'İletişim formundan bize ulaşabilirsiniz.'},{question:'Süreç ne kadar sürer?',answer:'Projenin kapsamına göre birlikte planlanır.'}],bg:'#ffffff',color:'#1f2937',btn:'#3b82f6'},
+  stats:{title:'Rakamlarla Biz',text:'Başarılarımızı ölçülebilir sonuçlarla paylaşıyoruz.',items:[{value:'150+',label:'Tamamlanan Proje'},{value:'98%',label:'Memnuniyet'},{value:'10+',label:'Yıllık Deneyim'}],bg:'#eff6ff',color:'#1e3a8a',btn:'#3b82f6'},
+  team:{title:'Ekibimizle Tanışın',text:'Uzman ekibimizle tanışın.',members:[{name:'Elif Kaya',role:'Proje Yöneticisi',bio:'Projelerin planlama ve koordinasyonunu yürütür.',image:''},{name:'Can Yıldız',role:'Tasarımcı',bio:'Markalar için yaratıcı çözümler geliştirir.',image:''}],bg:'#ffffff',color:'#1f2937',btn:'#3b82f6'},
+  pricing:{title:'Size Uygun Paketi Seçin',text:'İhtiyacınıza göre esnek çözümler.',plans:[{name:'Başlangıç',price:'₺2.500',period:'proje başına',features:['Temel hizmet','E-posta desteği'],button:'Teklif Al',url:'#iletisim',featured:false},{name:'Profesyonel',price:'₺5.000',period:'proje başına',features:['Tüm temel özellikler','Öncelikli destek','Revizyon'],button:'Paketi Seç',url:'#iletisim',featured:true}],bg:'#f8fafc',color:'#1f2937',btn:'#3b82f6'},
+  map:{title:'Bizi Ziyaret Edin',text:'Konumumuzu harita üzerinden görüntüleyin.',address:'Hatay, Türkiye',height:'360px',bg:'#ffffff',color:'#1f2937',btn:'#3b82f6'},
+  social:{title:'Bizi Takip Edin',text:'Sosyal medya hesaplarımızdan bize ulaşın.',links:[{platform:'Instagram',url:'https://instagram.com/'},{platform:'LinkedIn',url:'https://linkedin.com/'},{platform:'YouTube',url:'https://youtube.com/'}],bg:'#f8fafc',color:'#1f2937',btn:'#3b82f6'},
+  blog:{title:'Blog & Makaleler',text:'Güncel yazılarımızı ve uzman görüşlerimizi keşfedin.',posts:[{title:'Dijital Dünyada Yeni Yaklaşımlar',excerpt:'Dijital dönüşümde öne çıkan yöntemleri keşfedin.',date:'',url:'#',image:''},{title:'Başarılı Proje Yönetimi',excerpt:'İyi planlanmış projelerle sürdürülebilir sonuçlar.',date:'',url:'#',image:''}],bg:'#ffffff',color:'#1f2937',btn:'#3b82f6'},
+  form:{title:'Bize Ulaşın',text:'Formu doldurun, talebinizi değerlendirelim.',submitText:'Gönder',endpoint:'',successMessage:'Mesajınız başarıyla iletildi.',fields:[{name:'name',label:'Ad Soyad',type:'text',placeholder:'Adınız ve soyadınız',required:true},{name:'email',label:'E-posta',type:'email',placeholder:'ornek@eposta.com',required:true},{name:'phone',label:'Telefon',type:'tel',placeholder:'05xx xxx xx xx',required:false},{name:'message',label:'Mesajınız',type:'textarea',placeholder:'Talebinizi yazın',required:true}],bg:'#ffffff',color:'#1f2937',btn:'#3b82f6'},
+};
+
+function addBlock(type){
+  const pg = getCurrentPage();
+  const mainColor = document.getElementById('siteColor').value || '#3b82f6';
+  const item = JSON.parse(JSON.stringify(defaults[type]));
+  if(type === 'nav') item.title = getMenuString();
+  if(type === 'hero') item.bg = mainColor;
+  else item.btn = mainColor;
+  pg.blocks.push({type, ...item, font:"'Segoe UI',sans-serif"});
+  selected = pg.blocks.length - 1;
+  render();
+}
+
+function removeBlock(i){
+  const pg = getCurrentPage();
+  pg.blocks.splice(i, 1);
+  if(selected >= pg.blocks.length) selected = pg.blocks.length - 1;
+  render();
+}
+
+// ========== ÖNİZLEME ÜZERİNDE DOĞRUDAN YAZI DÜZENLEME ==========
+function onInlineEdit(blockIdx, field, el){
+  const pg = getCurrentPage();
+  if(!pg || !pg.blocks[blockIdx]) return;
+  pg.blocks[blockIdx][field] = el.innerText;
+  if(selected === blockIdx){
+    if(field === 'title' && document.getElementById('bTitle')) document.getElementById('bTitle').value = el.innerText;
+    if(field === 'text' && document.getElementById('bText')) document.getElementById('bText').value = el.innerText;
+  }
+}
+
+function blockHTML(b, i, forExport=false){
+  const s = `background:${b.bg};color:${b.color};font-family:${b.font}`;
+  const sel = forExport ? '' : `onclick="selectBlock(${i})"`;
+  const designAttr = ` data-design="${b.designStyle || 'standard'}"${b.designFamily ? ` data-family="${b.designFamily}"` : ''}`;
+  const del = forExport ? '' : `<button class="del" onclick="event.stopPropagation();pushUndo();removeBlock(${i})">×</button>`;
+  const activeClass = (!forExport && i === selected) ? ' selected-block' : '';
+  const siteTitle = document.getElementById('siteName').value || 'Benim Sitem';
+  const ceTitle = forExport ? '' : `contenteditable="true" onclick="event.stopPropagation();selectBlock(${i})" oninput="onInlineEdit(${i},'title',this)"`;
+  const ceText  = forExport ? '' : `contenteditable="true" onclick="event.stopPropagation();selectBlock(${i})" oninput="onInlineEdit(${i},'text',this)"`;
+
+  let inner = '';
+  switch(b.type){
+    case 'nav': {
+      const links = b.title.split('|').map(l => l.trim()).filter(Boolean);
+      const linksHtml = links.map(l => {
+        const isCurrent = !forExport && norm(l) === norm(getCurrentPage().title);
+        const clickAttr = forExport
+          ? `href="#page-${norm(l).replace(/[^a-z0-9]/g,'')}"`
+          : `href="#" onclick="event.preventDefault();event.stopPropagation();switchPageByTitle('${l.replace(/'/g,"\\'")}')"`;
+        return `<a ${clickAttr} class="${isCurrent ? 'active-nav' : ''}" style="color:${b.color}">${l}</a>`;
+      }).join('');
+      inner = `<div class="pv-nav" style="${s}"><b style="font-size:18px">${siteTitle}</b><div class="links">${linksHtml}</div></div>`;
+      break;
+    }
+    case 'hero':
+      inner = `<div class="pv-hero" style="${s}"><h1 ${ceTitle}>${b.title}</h1><p ${ceText}>${b.text}</p><a class="pv-btn" href="#iletisim" style="background:${b.btn};color:#fff">Hemen Başla</a></div>`;
+      break;
+    case 'about':
+      inner = `<div class="pv-about" style="${s}"><h2 ${ceTitle}>${b.title}</h2><p ${ceText}>${b.text}</p></div>`;
+      break;
+    case 'cards':
+      const serviceCards = b.cards || b.text.split('•').map((name,k)=>({icon:['🚀','🛡️','💎'][k]||'✨',title:name.trim(),description:'Profesyonel standartlarda sunulan özel çözüm detayı.',image:''}));
+      inner = `<div class="pv-cards" style="${s}"><h2 style="grid-column:1/-1;text-align:center" ${ceTitle}>${b.title}</h2>${serviceCards.map(card=>`<div class="pv-card" style="background:${b.color}0d;border:1px solid ${b.color}26">${card.image ? `<img src="${card.image}" alt="${escapeAttr(card.title)}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px">` : `<div class="ic">${escapeHtml(card.icon||'✨')}</div>`}<h3>${escapeHtml(card.title)}</h3><p style="font-size:13.5px;opacity:.8;margin-top:6px">${escapeHtml(card.description)}</p></div>`).join('')}</div>`;
+      break;
+    case 'gallery':
+      inner = `<div class="pv-gallery" style="${s}"><h2 style="grid-column:1/-1;text-align:center" ${ceTitle}>${b.title}</h2>${['Proje 1','Proje 2','Proje 3','Proje 4','Proje 5','Proje 6'].map((lbl,k)=>`<div style="background:${b.btn};opacity:${.45+k*.09}">${lbl}</div>`).join('')}</div>`;
+      break;
+    case 'contact':
+      inner = `<div class="pv-contact" id="iletisim" style="${s}"><h2 style="text-align:center;margin-bottom:10px" ${ceTitle}>${b.title}</h2><p style="text-align:center;margin-bottom:14px;opacity:.85" ${ceText}>${b.text}</p><input placeholder="Adınız Soyadınız"><input placeholder="Telefon veya E-posta"><textarea placeholder="Mesajınız" rows="3"></textarea><button class="pv-btn" style="background:${b.btn};color:#fff;border:none;width:100%;cursor:pointer">Gönder</button></div>`;
+      break;
+    case 'video': case 'testimonials': case 'faq': case 'stats': case 'team': case 'pricing': case 'map': case 'social': case 'blog': case 'form':
+      inner = renderExtraBlock(b,i,forExport);
+      break;
+    case 'footer':
+      inner = `<div class="pv-footer" style="${s}"><b>${siteTitle}</b><br><span style="opacity:.85" ${ceTitle}>${b.title}</span><br><span style="font-size:13px;opacity:.75" ${ceText}>${b.text}</span></div>`;
+      break;
+  }
+  return `<div class="canvas-block${activeClass}"${designAttr} ${sel}>${del}${inner}</div>`;
+}
+
+function renderPreviewOnly(){
+  const pv = document.getElementById('preview');
+  const pg = getCurrentPage();
+  const siteName = document.getElementById('siteName').value || 'siten';
+  document.getElementById('urlPreview').textContent = norm(siteName).replace(/[^a-z0-9]/g,'') + '.com/' + norm(pg.title).replace(/[^a-z0-9]/g,'');
+  document.getElementById('activePageBadge').textContent = 'Sayfa: ' + pg.title;
+  document.getElementById('blockCountLabel').textContent = pg.blocks.length + ' Bölüm';
+
+  pv.innerHTML = pg.blocks.length
+    ? pg.blocks.map((b,i)=>blockHTML(b,i)).join('')
+    : `<div class="empty-hint"><b>"${pg.title}"</b> sayfası şu an boş.<br>Soldan blok ekleyebilir, <b>+ Ekle</b> ile yeni sayfalar oluşturabilir veya alttan komut yazabilirsiniz.</div>`;
+}
+
+function render(){
+  const pg = getCurrentPage();
+  document.getElementById('activePageTitleInput').value = pg.title;
+  renderLeftPages();
+  renderPreviewOnly();
+  loadSettings();
+}
+
+function selectBlock(i){
+  selected = i;
+  renderPreviewOnly();
+  loadSettings();
+}
+
+function loadSettings(){
+  const pg = getCurrentPage();
+  const has = selected >= 0 && pg.blocks[selected];
+  document.getElementById('noSel').style.display = has ? 'none' : 'block';
+  document.getElementById('editArea').style.display = has ? 'block' : 'none';
+  if(has){
+    const b = pg.blocks[selected];
+    bTitle.value = b.title;
+    bText.value = b.text;
+    bBg.value = b.bg;
+    bColor.value = b.color;
+    bBtn.value = b.btn;
+    bFont.value = b.font;
+  }
+  renderAdvancedEditor(has ? pg.blocks[selected] : null);
+  const cardsEditor = document.getElementById('cardsEditor');
+  if(cardsEditor){
+    cardsEditor.style.display = has && pg.blocks[selected].type === 'cards' ? 'block' : 'none';
+    if(has && pg.blocks[selected].type === 'cards') renderCardsEditor(pg.blocks[selected]);
+  }
+}
+
+function liveSideEdit(){
+  const pg = getCurrentPage();
+  if(selected < 0 || !pg.blocks[selected]) return;
+  const block = pg.blocks[selected];
+  Object.assign(block, {
+    title: bTitle.value,
+    text: bText.value,
+    bg: bBg.value,
+    color: bColor.value,
+    btn: bBtn.value,
+    font: bFont.value
+  });
+  if(block.type === 'cards'){
+    block.cards = block.cards || [];
+    block.cards.forEach((card,i) => {
+      const title = document.getElementById('cardTitle'+i);
+      const desc = document.getElementById('cardDesc'+i);
+      const icon = document.getElementById('cardIcon'+i);
+      if(title) card.title = title.value;
+      if(desc) card.description = desc.value;
+      if(icon) card.icon = icon.value;
+    });
+  }
+  renderPreviewOnly();
+}
+
+function renderAdvancedEditor(block){
+ const host=document.getElementById('advancedBlockEditor');if(!host)return;if(!block){host.innerHTML='';return;}
+ const st=block.style||{};let h='<div class="advanced-editor"><h5>Metin biçimlendirme</h5><div class="format-toolbar"><button type="button" onmousedown="event.preventDefault()" onclick="formatSelectedText(\'bold\')"><b>B</b></button><button type="button" onclick="formatSelectedText(\'italic\')"><i>I</i></button><button type="button" onclick="formatSelectedText(\'underline\')"><u>U</u></button><button type="button" onclick="formatSelectedText(\'justifyLeft\')">☰</button><button type="button" onclick="formatSelectedText(\'justifyCenter\')">≡</button><button type="button" onclick="formatSelectedText(\'justifyRight\')">☷</button><button type="button" onclick="insertTextLink()">🔗</button></div>';
+ h+='<h5>Tipografi</h5><div class="row2"><div><label>Başlık boyutu</label><input placeholder="36px" value="'+escapeAttr(st.titleSize||'')+'" onchange="setBlockStyle(\'titleSize\',this.value)"></div><div><label>Paragraf boyutu</label><input placeholder="16px" value="'+escapeAttr(st.textSize||'')+'" onchange="setBlockStyle(\'textSize\',this.value)"></div></div>';
+ h+='<div class="row2"><div><label>Satır aralığı</label><input type="number" min=".8" max="3" step=".1" value="'+escapeAttr(st.lineHeight||'1.6')+'" onchange="setBlockStyle(\'lineHeight\',this.value)"></div><div><label>Başlık kalınlığı</label><select onchange="setBlockStyle(\'weight\',this.value)"><option value="inherit">Varsayılan</option><option value="400">Normal</option><option value="500">Orta</option><option value="600">Yarı kalın</option><option value="700">Kalın</option><option value="800">Ekstra kalın</option></select></div></div>';
+ h+='<label>Paragraf kalınlığı</label><select onchange="setBlockStyle(\'textWeight\',this.value)"><option value="inherit">Varsayılan</option><option value="400">Normal</option><option value="500">Orta</option><option value="600">Yarı kalın</option><option value="700">Kalın</option></select>';
+ h+='<label>Metin hizalama</label><select onchange="setBlockStyle(\'align\',this.value)"><option value="left">Sola</option><option value="center">Ortala</option><option value="right">Sağa</option><option value="justify">İki yana</option></select>';
+ h+='<h5>Bölüm ölçüleri ve görünüm</h5><div class="row2"><div><label>Genişlik</label><input placeholder="100% / 900px" value="'+escapeAttr(st.width||'100%')+'" onchange="setBlockStyle(\'width\',this.value)"></div><div><label>Yükseklik</label><input placeholder="auto / 400px" value="'+escapeAttr(st.height||'auto')+'" onchange="setBlockStyle(\'height\',this.value)"></div></div>';
+ h+='<div class="row2"><div><label>İç boşluk</label><input placeholder="40px 24px" value="'+escapeAttr(st.padding||'')+'" onchange="setBlockStyle(\'padding\',this.value)"></div><div><label>Kenar boşluğu</label><input placeholder="0 auto 24px" value="'+escapeAttr(st.margin||'')+'" onchange="setBlockStyle(\'margin\',this.value)"></div></div>';
+ h+='<div class="row2"><div><label>Kenarlık</label><input placeholder="1px solid #ddd" value="'+escapeAttr(st.border||'')+'" onchange="setBlockStyle(\'border\',this.value)"></div><div><label>Köşe yuvarlama</label><input placeholder="16px" value="'+escapeAttr(st.radius||'')+'" onchange="setBlockStyle(\'radius\',this.value)"></div></div>';
+ h+='<label>Gölge</label><select onchange="setBlockStyle(\'shadow\',this.value)"><option value="none">Yok</option><option value="0 4px 16px rgba(0,0,0,.12)">Yumuşak</option><option value="0 12px 32px rgba(0,0,0,.18)">Belirgin</option><option value="0 20px 50px rgba(0,0,0,.25)">Derin</option></select>';
+ h+='<h5>Arka plan görseli</h5><input type="file" accept="image/*" onchange="uploadBlockBackground(this)"><div class="row2"><div><label>Görsel boyutu</label><select onchange="setBlockStyle(\'backgroundSize\',this.value)"><option>cover</option><option>contain</option><option>auto</option></select></div><div><label>Görsel konumu</label><select onchange="setBlockStyle(\'backgroundPosition\',this.value)"><option>center center</option><option>center top</option><option>center bottom</option><option>left center</option><option>right center</option></select></div></div>';
+ if(block.type==='hero')h+='<h5>Buton ayarları</h5><label>Buton metni</label><input value="'+escapeAttr(block.buttonText||'Hemen Başla')+'" oninput="updateBlockField(\'buttonText\',this.value)"><label>Buton bağlantısı</label><input placeholder="https://... veya #iletisim" value="'+escapeAttr(block.buttonHref||'#iletisim')+'" oninput="updateBlockField(\'buttonHref\',this.value)"><label>Bağlantı hedefi</label><select onchange="updateBlockField(\'buttonTarget\',this.value)"><option value="_self">Aynı sekme</option><option value="_blank">Yeni sekme</option></select>';
+ if(block.type==='gallery')h+='<h5>Galeri görselleri</h5><div id="galleryEditorItems"></div><input type="file" accept="image/*" multiple onchange="uploadGalleryImages(this)"><button type="button" class="mini-btn" onclick="addGallerySlot()">+ Görsel alanı ekle</button>';
+ h+='<h5>Duyarlı tasarım</h5><div class="row2"><div><label>Mobil başlık boyutu</label><input placeholder="24px" value="'+escapeAttr(st.mobileTitleSize||'')+'" onchange="setBlockStyle(\'mobileTitleSize\',this.value)"></div><div><label>Mobil iç boşluk</label><input placeholder="24px 16px" value="'+escapeAttr(st.mobilePadding||'')+'" onchange="setBlockStyle(\'mobilePadding\',this.value)"></div></div><div class="row2"><div><label>Mobil paragraf boyutu</label><input placeholder="14px" value="'+escapeAttr(st.mobileTextSize||'')+'" onchange="setBlockStyle(\'mobileTextSize\',this.value)"></div><div><label>Masaüstü paragraf boyutu</label><input placeholder="18px" value="'+escapeAttr(st.desktopTextSize||'')+'" onchange="setBlockStyle(\'desktopTextSize\',this.value)"></div></div><div class="row2"><div><label>Masaüstü başlık boyutu</label><input placeholder="48px" value="'+escapeAttr(st.desktopTitleSize||'')+'" onchange="setBlockStyle(\'desktopTitleSize\',this.value)"></div><div><label>Masaüstü iç boşluk</label><input placeholder="64px 40px" value="'+escapeAttr(st.desktopPadding||'')+'" onchange="setBlockStyle(\'desktopPadding\',this.value)"></div></div></div>';host.innerHTML=h;if(block.type==='gallery')renderGalleryEditor(block);
+}
+function cssSafe(v){return String(v||'').trim().slice(0,120).replace(/[<>;{}]/g,'');}
+function setBlockStyle(key,value){const b=getCurrentPage().blocks[selected];if(!b)return;pushUndo();b.style=b.style||{};b.style[key]=cssSafe(value);render();}
+function updateBlockField(key,value){const b=getCurrentPage().blocks[selected];if(!b)return;b[key]=String(value).slice(0,500);renderPreviewOnly();scheduleSave();}
+function formatSelectedText(command){if(command==='justifyLeft'||command==='justifyCenter'||command==='justifyRight'){const b=getCurrentPage().blocks[selected];if(!b)return;pushUndo();b.style=b.style||{};b.style.align=command==='justifyLeft'?'left':command==='justifyCenter'?'center':'right';render();return;}const sel=window.getSelection();if(!sel||!sel.rangeCount||!document.getElementById('preview').contains(sel.anchorNode)){notify('Önizlemede biçimlendirmek istediğiniz metni seçin.');return;}pushUndo();document.execCommand(command,false,null);const b=getCurrentPage().blocks[selected];if(b){const root=document.querySelector('#preview .canvas-block.selected-block');if(root){b.richTitle=root.querySelector('h1,h2')?.innerHTML||'';b.richText=root.querySelector('p')?.innerHTML||'';}scheduleSave();}}
+function insertTextLink(){const url=prompt('Bağlantı adresi (https://...)');if(!url)return;if(!(url.indexOf('https://')===0||url.indexOf('http://')===0||url.indexOf('mailto:')===0||url.indexOf('tel:')===0)){notify('Geçerli bir bağlantı adresi girin.');return;}const sel=window.getSelection();if(!sel||!sel.rangeCount||!document.getElementById('preview').contains(sel.anchorNode)){notify('Önizlemede bağlantı verilecek metni seçin.');return;}pushUndo();document.execCommand('createLink',false,url);const b=getCurrentPage().blocks[selected],root=document.querySelector('#preview .canvas-block.selected-block');if(b&&root){b.richTitle=root.querySelector('h1,h2')?.innerHTML||'';b.richText=root.querySelector('p')?.innerHTML||'';scheduleSave();}}
+function uploadBlockBackground(input){const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')||file.size>4*1024*1024){notify('Görsel formatı geçerli olmalı ve 4 MB aşılmamalı.');return;}const reader=new FileReader();reader.onload=()=>{pushUndo();getCurrentPage().blocks[selected].backgroundImage=reader.result;render();};reader.readAsDataURL(file);}
+function renderGalleryEditor(block){const host=document.getElementById('galleryEditorItems');if(!host)return;block.galleryImages=block.galleryImages||[];host.innerHTML=block.galleryImages.map((it,i)=>'<div class="gallery-edit-row">'+(it.src?'<img src="'+it.src+'" alt="">':'<span>Görsel '+(i+1)+'</span>')+'<input value="'+escapeAttr(it.alt||'')+'" placeholder="Görsel açıklaması" onchange="updateGalleryAlt('+i+',this.value)"><button type="button" onclick="removeGalleryImage('+i+')">Sil</button></div>').join('');}
+function uploadGalleryImages(input){const files=Array.from(input.files||[]),block=getCurrentPage().blocks[selected];if(!block||block.type!=='gallery')return;files.forEach(file=>{if(!file.type.startsWith('image/')||file.size>4*1024*1024){notify('Her görsel 4 MB altında olmalı.');return;}const reader=new FileReader();reader.onload=()=>{pushUndo();block.galleryImages=block.galleryImages||[];block.galleryImages.push({src:reader.result,alt:file.name.split('.').slice(0,-1).join('.')||file.name});render();};reader.readAsDataURL(file);});input.value='';}
+function addGallerySlot(){const b=getCurrentPage().blocks[selected];if(!b)return;pushUndo();b.galleryImages=b.galleryImages||[];b.galleryImages.push({src:'',alt:'Yeni görsel'});render();}
+function updateGalleryAlt(i,v){const b=getCurrentPage().blocks[selected];if(!b||!b.galleryImages[i])return;b.galleryImages[i].alt=v;scheduleSave();}
+function removeGalleryImage(i){const b=getCurrentPage().blocks[selected];if(!b||!b.galleryImages)return;pushUndo();b.galleryImages.splice(i,1);render();}
+function renderCardsEditor(block){
+  const host = document.getElementById('cardsEditorItems');
+  if(!host) return;
+  block.cards = block.cards || block.text.split('•').map((name,i)=>({
+    icon:['🚀','🛡️','💎'][i]||'✨', title:name.trim(), description:'Hizmetiniz hakkında kısa açıklama.', image:''
+  }));
+  host.innerHTML = block.cards.map((card,i)=>`
+    <div class="card-edit-item">
+      <label>Kart ${i+1} — Simge</label>
+      <input id="cardIcon${i}" value="${escapeAttr(card.icon||'✨')}" oninput="liveSideEdit()">
+      <label>Kart başlığı</label>
+      <input id="cardTitle${i}" value="${escapeAttr(card.title||'')}" oninput="liveSideEdit()">
+      <label>Kart açıklaması</label>
+      <textarea id="cardDesc${i}" oninput="liveSideEdit()">${escapeHtml(card.description||'')}</textarea>
+      <label>Kart görseli</label>
+      <input type="file" accept="image/*" onchange="uploadCardImage(${i},this)">
+      ${card.image ? `<img class="card-image-preview" src="${card.image}" alt="Kart görseli">` : '<small style="color:#94a3b8">Henüz görsel eklenmedi.</small>'}
+      ${card.image ? `<button type="button" class="mini-btn" onclick="removeCardImage(${i})">Görseli kaldır</button>` : ''}
+      <button type="button" class="mini-btn del-pg" onclick="removeServiceCard(${i})">Kartı sil</button>
+    </div>`).join('') + '<button type="button" class="btn btn-teal" onclick="addServiceCard()">+ Yeni Hizmet Kartı Ekle</button>';
+}
+
+function addServiceCard(){
+  const block = getCurrentPage().blocks[selected];
+  if(!block || block.type !== 'cards') return;
+  pushUndo();
+  block.cards = block.cards || [];
+  block.cards.push({icon:'✨',title:'Yeni Hizmet',description:'Hizmet açıklamasını buraya yazın.',image:''});
+  render();
+  notify('Yeni hizmet kartı eklendi');
+}
+function removeServiceCard(index){
+  const block = getCurrentPage().blocks[selected];
+  if(!block || !block.cards || block.cards.length <= 1) { notify('En az bir hizmet kartı kalmalıdır.'); return; }
+  pushUndo();
+  block.cards.splice(index,1);
+  render();
+  notify('Hizmet kartı silindi');
+}
+
+function escapeHtml(value){
+  return String(value||'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+}
+function escapeAttr(value){ return escapeHtml(value).replace(/'/g,'&#39;'); }
+
+function uploadCardImage(index,input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ notify('Lütfen bir görsel dosyası seçin.'); return; }
+  if(file.size > 5*1024*1024){ notify('Görsel en fazla 5 MB olabilir.'); input.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const block = getCurrentPage().blocks[selected];
+    if(!block || block.type !== 'cards') return;
+    pushUndo();
+    block.cards = block.cards || [];
+    block.cards[index].image = reader.result;
+    render();
+    notify('Kart görseli eklendi');
+  };
+  reader.readAsDataURL(file);
+}
+function removeCardImage(index){
+  const block = getCurrentPage().blocks[selected];
+  if(!block || !block.cards || !block.cards[index]) return;
+  pushUndo();
+  block.cards[index].image = '';
+  render();
+  notify('Kart görseli kaldırıldı');
+}
+
+function deleteSelected(){
+  if(selected >= 0){
+    pushUndo();
+    removeBlock(selected);
+  }
+}
+
+function clearAll(){
+  pushUndo();
+  getCurrentPage().blocks = [];
+  selected = -1;
+  render();
+  notify('Aktif sayfa temizlendi');
+}
+
+function pushUndo(){
+  undoStack.push(JSON.stringify({ pages, currentPageId }));
+  if(undoStack.length > 25) undoStack.shift();
+}
+
+// ========== ÇOKLU SAYFA MESLEK SİTESİ ÜRETİCİ & EKSİK TAMAMLAYICI ==========
+const PROFESSIONS = [
+  {
+    keys: ['avukat', 'hukuk','arabulucu','noter'],
+    designFamily:'legal',
+    siteName: 'Kaya Hukuk Bürosu',
+    mainColor: '#1e3a8a',
+    font: 'Georgia,serif',
+    pages: [
+      { title: 'Ana Sayfa', blocks: [
+        { type:'hero', title:'Haklarınızı Güçlü Hukuki Stratejiyle Koruyoruz', text:'Ticaret, ceza ve aile hukukunda şeffaf ve sonuç odaklı danışmanlık.', bg:'#1e3a8a', color:'#ffffff', btn:'#f59e0b' },
+        { type:'cards', title:'Uzmanlık Alanlarımız', text:'Ticaret Hukuku • Aile & Miras Hukuku • İş Hukuku', bg:'#ffffff', color:'#1e293b', btn:'#1e3a8a' }
+      ]},
+      { title: 'Hakkımızda', blocks: [
+        { type:'about', title:'Kurumsal Hukuk Yaklaşımımız', text:'Müvekkillerimizin hukuki süreçlerini titizlikle analiz ediyor, önleyici hukuk ve dava takibi sunuyoruz.', bg:'#f8fafc', color:'#1e293b', btn:'#1e3a8a' }
+      ]},
+      { title: 'İletişim', blocks: [
+        { type:'contact', title:'Danışmanlık Randevusu', text:'Dosyanız için ön değerlendirme talebi oluşturun.', bg:'#ffffff', color:'#1e293b', btn:'#1e3a8a' }
+      ]}
+    ]
+  },
+  {
+    keys: ['diş', 'dis', 'doktor', 'klinik','psikolog','psikiyatri','fizyoterapist','diyetisyen','veteriner','göz kliniği','estetik','eczane','hemşire','kişisel antrenör','yoga','pilates'],
+    designFamily:'clinic',
+    siteName: 'NovaDent Diş Kliniği',
+    mainColor: '#0284c7',
+    font: "'Segoe UI',sans-serif",
+    pages: [
+      { title: 'Ana Sayfa', blocks: [
+        { type:'hero', title:'Sağlıklı ve Özgüvenli Gülüşler', text:'Dijital ölçüm teknolojileri ve uzman hekim kadromuzla ağrısız tedavi deneyimi.', bg:'#0284c7', color:'#ffffff', btn:'#f59e0b' },
+        { type:'cards', title:'Tedavilerimiz', text:'İmplant & Protez • Gülüş Tasarımı • Ortodonti', bg:'#ffffff', color:'#1e293b', btn:'#0284c7' }
+      ]},
+      { title: 'Tedaviler', blocks: [
+        { type:'about', title:'Modern Diş Hekimliği Uygulamaları', text:'Steril klinik ortamında çocuk ve yetişkin hastalarımıza özel tedavi planları hazırlıyoruz.', bg:'#f8fafc', color:'#1e293b', btn:'#0284c7' },
+        { type:'gallery', title:'Kliniğimizden Kareler', text:'Teknolojik Altyapı', bg:'#ffffff', color:'#1e293b', btn:'#0284c7' }
+      ]},
+      { title: 'Randevu', blocks: [
+        { type:'contact', title:'Online Muayene Randevusu', text:'Bilgilerinizi bırakın, sizi hemen arayalım.', bg:'#ffffff', color:'#1e293b', btn:'#0284c7' }
+      ]}
+    ]
+  },
+  {
+    keys: ['restoran', 'kafe', 'yemek','pastane','fırın','catering'],
+    designFamily:'restaurant',
+    siteName: 'Lezzet Durağı Restoran',
+    mainColor: '#b45309',
+    font: 'Georgia,serif',
+    pages: [
+      { title: 'Ana Sayfa', blocks: [
+        { type:'hero', title:'Taze Malzemeler, Unutulmaz Lezzetler', text:'Geleneksel tarifleri modern sunumlarla buluşturduğumuz sofralarımıza davetlisiniz.', bg:'#b45309', color:'#ffffff', btn:'#f59e0b' },
+        { type:'cards', title:'Öne Çıkanlar', text:'Odun Ateşi Izgaralar • Özel Tatlılar • Kahvaltı & Brunch', bg:'#ffffff', color:'#1e293b', btn:'#b45309' }
+      ]},
+      { title: 'Menü', blocks: [
+        { type:'gallery', title:'Menümüzden Seçmeler', text:'Şefin Özel Tabakları', bg:'#f8fafc', color:'#1e293b', btn:'#b45309' }
+      ]},
+      { title: 'Rezervasyon', blocks: [
+        { type:'contact', title:'Masa Rezervasyonu', text:'Özel gün ve akşam yemekleri için yerinizi ayırtın.', bg:'#ffffff', color:'#1e293b', btn:'#b45309' }
+      ]}
+    ]
+  },
+  {
+    keys: ['mimar', 'mimarlık', 'inşaat', 'insaat','iç mimar','peyzaj','şehir plancısı','dekorasyon','harita mühendisi','mühendis','enerji'],
+    designFamily:'architecture',
+    siteName: 'Aras Mimarlık & Yapı',
+    mainColor: '#334155',
+    font: "'Segoe UI',sans-serif",
+    pages: [
+      { title: 'Ana Sayfa', blocks: [
+        { type:'hero', title:'Estetik ve Güvenli Yaşam Alanları', text:'Konsept tasarımdan anahtar teslim uygulamaya kadar modern mimari çözümler.', bg:'#334155', color:'#ffffff', btn:'#f59e0b' },
+        { type:'cards', title:'Hizmetlerimiz', text:'Mimari Proje • 3D Görselleştirme • İç Mimari', bg:'#ffffff', color:'#1e293b', btn:'#334155' }
+      ]},
+      { title: 'Projeler', blocks: [
+        { type:'gallery', title:'Tamamlanan Projelerimiz', text:'Konut ve Ticari Yapılar', bg:'#f8fafc', color:'#1e293b', btn:'#334155' }
+      ]},
+      { title: 'İletişim', blocks: [
+        { type:'contact', title:'Proje Teklifi Alın', text:'Projeniz için keşif talebi oluşturun.', bg:'#ffffff', color:'#1e293b', btn:'#334155' }
+      ]}
+    ]
+  },
+  {
+    keys: ['yazılım', 'yazilim', 'ajans','siber güvenlik','yapay zeka','mobil uygulama','oyun stüdyosu','telekom','grafik tasarım','içerik üretici','videograf'],
+    designFamily:'agency',
+    siteName: 'ÇAĞBAŞ Creative Studio',
+    mainColor: '#4f46e5',
+    font: "'Segoe UI',sans-serif",
+    pages: [
+      { title: 'Ana Sayfa', blocks: [
+        { type:'hero', title:'Yeni Nesil Web ve Yapay Zekâ Çözümleri', text:'Modern arayüz tasarımı, yüksek hızlı yazılım ve dijital içerik üretimi.', bg:'#4f46e5', color:'#ffffff', btn:'#f59e0b' },
+        { type:'cards', title:'Disiplinlerimiz', text:'Web Tasarımı • Yapay Zekâ Üretimi • Marka Kimliği', bg:'#ffffff', color:'#1e293b', btn:'#4f46e5' }
+      ]},
+      { title: 'Portfolyo', blocks: [
+        { type:'gallery', title:'Seçilmiş Çalışmalar', text:'Dijital Projeler', bg:'#f8fafc', color:'#1e293b', btn:'#4f46e5' }
+      ]},
+      { title: 'Teklif Al', blocks: [
+        { type:'contact', title:'Projenizi Başlatalım', text:'İhtiyaçlarınızı yazın, size özel plan hazırlayalım.', bg:'#ffffff', color:'#1e293b', btn:'#4f46e5' }
+      ]}
+    ]
+  },
+  {
+    keys: ['emlak', 'gayrimenkul','oto galeri'],
+    designFamily:'realestate',
+    siteName: 'Elit Gayrimenkul',
+    mainColor: '#0f766e',
+    font: "'Segoe UI',sans-serif",
+    pages: [
+      { title: 'Ana Sayfa', blocks: [
+        { type:'hero', title:'Hayalinizdeki Eve Güvenle Ulaşın', text:'Konut ve ticari gayrimenkul yatırımlarında güncel piyasa analizi.', bg:'#0f766e', color:'#ffffff', btn:'#f59e0b' },
+        { type:'cards', title:'Hizmetlerimiz', text:'Konut Alım Satım • Ticari Portföy • Ücretsiz Ekspertiz', bg:'#ffffff', color:'#1e293b', btn:'#0f766e' }
+      ]},
+      { title: 'Portföy', blocks: [
+        { type:'gallery', title:'Öne Çıkan İlanlar', text:'Güncel Portföyler', bg:'#f8fafc', color:'#1e293b', btn:'#0f766e' }
+      ]},
+      { title: 'İletişim', blocks: [
+        { type:'contact', title:'Değerleme & Bilgi Talebi', text:'Aradığınız kriterleri bize iletin.', bg:'#ffffff', color:'#1e293b', btn:'#0f766e' }
+      ]}
+    ]
+  },
+  {
+    keys:['kuaför','kuafor','güzellik','guzellik','estetik salonu','berber','makyaj','moda tasarım','terzi','takı'],
+    designFamily:'beauty',
+    siteName:'Luna Güzellik & Kuaför', mainColor:'#be185d', font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Kendinize Zaman Ayırın',text:'Saç, bakım ve güzellik uygulamalarında profesyonel dokunuş.',bg:'#be185d',color:'#ffffff',btn:'#f9a8d4'},{type:'cards',title:'Hizmetlerimiz',text:'Saç Tasarımı • Cilt Bakımı • Profesyonel Makyaj',bg:'#ffffff',color:'#1e293b',btn:'#be185d'}]},
+      {title:'Hizmetlerimiz',blocks:[{type:'cards',title:'Bakım ve Güzellik Uygulamaları',text:'Saç Kesim & Renklendirme • Cilt Bakımı • Özel Gün Hazırlığı',bg:'#fff1f2',color:'#1e293b',btn:'#be185d'}]},
+      {title:'Randevu',blocks:[{type:'contact',title:'Randevunuzu Oluşturun',text:'Size uygun gün ve saat için bize ulaşın.',bg:'#ffffff',color:'#1e293b',btn:'#be185d'}]}
+    ]
+  },
+  {
+    keys:['otel','turizm','konaklama','pansiyon','etkinlik mekânı'],
+    designFamily:'hotel',
+    siteName:'Mavi Kıyı Hotel',mainColor:'#0e7490',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Konforun ve Huzurun Adresi',text:'Unutulmaz bir konaklama deneyimi için sizi bekliyoruz.',bg:'#0e7490',color:'#ffffff',btn:'#fbbf24'},{type:'cards',title:'Konaklama Seçenekleri',text:'Standart Odalar • Aile Süitleri • Deniz Manzaralı Odalar',bg:'#ffffff',color:'#1e293b',btn:'#0e7490'}]},
+      {title:'Odalar',blocks:[{type:'gallery',title:'Odalarımızı Keşfedin',text:'Konforlu yaşam alanları',bg:'#f0fdfa',color:'#1e293b',btn:'#0e7490'}]},
+      {title:'İletişim & Rezervasyon',blocks:[{type:'contact',title:'Rezervasyon Talebi',text:'Konaklama tarihinizi bize iletin.',bg:'#ffffff',color:'#1e293b',btn:'#0e7490'}]}
+    ]
+  },
+  {
+    keys:['sağlık merkezi','saglik merkezi','sağlık','saglik','poliklinik','sağlık hizmeti'],
+    designFamily:'health',
+    siteName:'Yaşam Sağlık Merkezi',mainColor:'#0f766e',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Sağlığınız İçin Yanınızdayız',text:'Bilgilendirme ve randevu süreçlerinde güvenilir sağlık hizmeti.',bg:'#0f766e',color:'#ffffff',btn:'#14b8a6'},{type:'cards',title:'Birimlerimiz',text:'Genel Sağlık • Danışmanlık • Kontrol ve Takip',bg:'#ffffff',color:'#1e293b',btn:'#0f766e'}]},
+      {title:'Birimlerimiz',blocks:[{type:'about',title:'Sağlık Birimlerimiz',text:'Hizmet kapsamı ve başvuru süreçleri hakkında bilgi alın.',bg:'#f0fdfa',color:'#1e293b',btn:'#0f766e'}]},
+      {title:'Randevu',blocks:[{type:'contact',title:'Randevu Talebi',text:'İletişim bilgilerinizi bırakın.',bg:'#ffffff',color:'#1e293b',btn:'#0f766e'}]}
+    ]
+  },
+  {
+    keys:['eğitim','egitim','kurs','akademi','özel öğretmen','dil okulu','üniversite','anaokulu','sürücü kursu','eğitim danışmanı'],
+    designFamily:'education',
+    siteName:'Pusula Eğitim Akademisi',mainColor:'#4338ca',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Hedeflerinize Birlikte Ulaşalım',text:'Eğitim programları ve uzman eğitmen kadrosuyla öğrenme yolculuğunuz.',bg:'#4338ca',color:'#ffffff',btn:'#fbbf24'},{type:'cards',title:'Programlarımız',text:'Yabancı Dil • Sınav Hazırlık • Mesleki Eğitim',bg:'#ffffff',color:'#1e293b',btn:'#4338ca'}]},
+      {title:'Eğitimler',blocks:[{type:'cards',title:'Eğitim Programları',text:'Grup Dersleri • Birebir Eğitim • Online Eğitim',bg:'#eef2ff',color:'#1e293b',btn:'#4338ca'}]},
+      {title:'Kayıt & İletişim',blocks:[{type:'contact',title:'Bilgi ve Kayıt Talebi',text:'Programlar hakkında bilgi alın.',bg:'#ffffff',color:'#1e293b',btn:'#4338ca'}]}
+    ]
+  },
+  {
+    keys:['oto servis','oto','otomotiv','tamirhane','oto yıkama','lastik','kaporta'],
+    designFamily:'auto',
+    siteName:'Usta Garaj Oto Servis',mainColor:'#334155',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Aracınız Emin Ellerde',text:'Bakım, onarım ve arıza tespitinde deneyimli servis ekibi.',bg:'#334155',color:'#ffffff',btn:'#f97316'},{type:'cards',title:'Servis Hizmetlerimiz',text:'Periyodik Bakım • Mekanik Onarım • Arıza Tespiti',bg:'#ffffff',color:'#1e293b',btn:'#334155'}]},
+      {title:'Hizmetler',blocks:[{type:'cards',title:'Bakım ve Onarım',text:'Motor Bakımı • Fren Sistemi • Elektrik & Elektronik',bg:'#f8fafc',color:'#1e293b',btn:'#334155'}]},
+      {title:'Randevu',blocks:[{type:'contact',title:'Servis Randevusu',text:'Aracınız ve ihtiyacınız hakkında bilgi verin.',bg:'#ffffff',color:'#1e293b',btn:'#334155'}]}
+    ]
+  },
+  {
+    keys:['e-ticaret','eticaret','online mağaza','online magaza','mağaza','toptan','çiçekçi','pet shop'],
+    designFamily:'commerce',
+    siteName:'NovaShop',mainColor:'#7c3aed',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Yeni Sezonu Keşfedin',text:'Özenle seçilmiş ürünlerle alışveriş deneyiminizi yenileyin.',bg:'#7c3aed',color:'#ffffff',btn:'#fbbf24'},{type:'cards',title:'Kategoriler',text:'Yeni Gelenler • Çok Satanlar • Kampanyalar',bg:'#ffffff',color:'#1e293b',btn:'#7c3aed'}]},
+      {title:'Kategoriler',blocks:[{type:'gallery',title:'Ürün Koleksiyonu',text:'Öne çıkan ürünler',bg:'#f5f3ff',color:'#1e293b',btn:'#7c3aed'}]},
+      {title:'İletişim',blocks:[{type:'contact',title:'Sipariş ve Destek',text:'Ürün ve siparişleriniz için bize ulaşın.',bg:'#ffffff',color:'#1e293b',btn:'#7c3aed'}]}
+    ]
+  },
+  {
+    keys:['fotoğrafçı','fotografci','fotoğraf','fotograf','müzisyen','sanatçı','yazar','haber'],
+    designFamily:'photo',
+    siteName:'Kare Fotoğraf Stüdyosu',mainColor:'#475569',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Anlarınızı Ölümsüzleştiriyoruz',text:'Düğün, portre ve kurumsal çekimlerde yaratıcı fotoğrafçılık.',bg:'#475569',color:'#ffffff',btn:'#c084fc'},{type:'cards',title:'Çekim Paketlerimiz',text:'Düğün & Nişan • Portre • Kurumsal Çekim',bg:'#ffffff',color:'#1e293b',btn:'#475569'}]},
+      {title:'Portfolyo',blocks:[{type:'gallery',title:'Fotoğraf Galerisi',text:'Seçilmiş çalışmalar',bg:'#f8fafc',color:'#1e293b',btn:'#475569'}]},
+      {title:'İletişim',blocks:[{type:'contact',title:'Çekim Talebi',text:'Etkinlik ve çekim detaylarını paylaşın.',bg:'#ffffff',color:'#1e293b',btn:'#475569'}]}
+    ]
+  },
+  {
+    keys:['teknik servis','teknik','bilgisayar servisi','elektrikçi','tesisatçı','klima'],
+    designFamily:'tech',
+    siteName:'TeknoFix Teknik Servis',mainColor:'#0369a1',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Teknolojiniz İçin Hızlı Destek',text:'Bilgisayar, telefon ve elektronik cihazlar için bakım ve onarım.',bg:'#0369a1',color:'#ffffff',btn:'#38bdf8'},{type:'cards',title:'Teknik Hizmetler',text:'Arıza Tespiti • Bakım & Onarım • Veri Kurtarma',bg:'#ffffff',color:'#1e293b',btn:'#0369a1'}]},
+      {title:'Hizmetler',blocks:[{type:'cards',title:'Onarım Çözümleri',text:'Bilgisayar • Telefon • Ağ Sistemleri',bg:'#f0f9ff',color:'#1e293b',btn:'#0369a1'}]},
+      {title:'Destek',blocks:[{type:'contact',title:'Servis Talebi Oluşturun',text:'Cihazınız ve arızası hakkında bilgi verin.',bg:'#ffffff',color:'#1e293b',btn:'#0369a1'}]}
+    ]
+  },
+  {
+    keys:['danışmanlık','danismanlik','danışman','danisman','mali müşavir','finans','sigorta','lojistik','dış ticaret','insan kaynakları','üretim','temizlik','güvenlik','nakliyat','tarım','dernek'],
+    designFamily:'consulting',
+    siteName:'Pusula Danışmanlık',mainColor:'#1d4ed8',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Doğru Kararlar, Güçlü Adımlar',text:'İşletmelere strateji, süreç ve gelişim danışmanlığı.',bg:'#1d4ed8',color:'#ffffff',btn:'#fbbf24'},{type:'cards',title:'Danışmanlık Alanlarımız',text:'İş Geliştirme • Proje Yönetimi • Kurumsal Eğitim',bg:'#ffffff',color:'#1e293b',btn:'#1d4ed8'}]},
+      {title:'Hizmetlerimiz',blocks:[{type:'about',title:'Çözüm Odaklı Danışmanlık',text:'İhtiyaç analiziyle başlayan, ölçülebilir hedeflere odaklanan çalışma modeli.',bg:'#eff6ff',color:'#1e293b',btn:'#1d4ed8'}]},
+      {title:'İletişim',blocks:[{type:'contact',title:'Ön Görüşme Talebi',text:'İhtiyacınızı paylaşın, birlikte değerlendirelim.',bg:'#ffffff',color:'#1e293b',btn:'#1d4ed8'}]}
+    ]
+  },
+  {
+    keys:['organizasyon','etkinlik','düğün','dugun'],
+    designFamily:'events',
+    siteName:'Anı Organizasyon',mainColor:'#a21caf',font:"'Segoe UI',sans-serif",
+    pages:[
+      {title:'Ana Sayfa',blocks:[{type:'hero',title:'Hayallerinizdeki Etkinliği Tasarlıyoruz',text:'Düğün, davet ve kurumsal organizasyonlarda yaratıcı çözümler.',bg:'#a21caf',color:'#ffffff',btn:'#f0abfc'},{type:'cards',title:'Organizasyonlarımız',text:'Düğün & Nişan • Kurumsal Etkinlik • Özel Davet',bg:'#ffffff',color:'#1e293b',btn:'#a21caf'}]},
+      {title:'Hizmetler',blocks:[{type:'gallery',title:'Etkinliklerimizden Kareler',text:'Özel anlardan seçkiler',bg:'#fdf4ff',color:'#1e293b',btn:'#a21caf'}]},
+      {title:'Teklif Al',blocks:[{type:'contact',title:'Etkinliğinizi Planlayalım',text:'Tarih ve etkinlik detaylarını paylaşın.',bg:'#ffffff',color:'#1e293b',btn:'#a21caf'}]}
+    ]
+  }
+];
+
+function buildMultiPageProfession(prof){
+  pushUndo();
+  const style=selectedDesignStyle||'premium', family=prof.designFamily||'general', color=prof.mainColor||'#334155', ink='#172033';
+  const catalog={
+    legal:{heading:'Hukuki çalışma alanları',services:['Ticaret ve şirketler hukuku','Ceza hukuku','Aile ve miras hukuku','İş hukuku'],descs:['Şirketlerin sözleşme ve uyuşmazlık süreçlerine hukuki destek.','Soruşturma ve kovuşturma süreçlerinde hukuki temsil.','Aile ve miras hukukuna ilişkin süreçlerin takibi.','İşçi ve işveren ilişkilerinde hukuki danışmanlık.'],hero:'Hukuki süreçlerinizde güvenilir ve stratejik yaklaşım',sub:'Haklarınızı korumak için kapsamlı değerlendirme, şeffaf iletişim ve planlı hukuki destek.',pages:['Ana Sayfa','Uzmanlık Alanları','Çalışma Yaklaşımımız','Bilgi Merkezi','İletişim'],cta:'Ön Görüşme Talep Edin',accent:'#c7a66a',layout:'editorial'},
+    clinic:{heading:'Tedavi ve uygulama alanları',services:['Koruyucu diş hekimliği','Estetik diş hekimliği','İmplant ve protez','Ortodonti'],descs:['Ağız ve diş sağlığını korumaya yönelik muayene.','Kişiye özel estetik değerlendirme ve planlama.','Hekim değerlendirmesiyle implant ve protez seçenekleri.','Diş ve çene yapısına yönelik ortodontik takip.'],hero:'Sağlıklı gülüşler, özenle planlanan tedavi',sub:'Modern klinik deneyimi, anlaşılır bilgilendirme ve kişiye özel tedavi planlaması.',pages:['Ana Sayfa','Tedaviler','Kliniğimiz','Hasta Rehberi','Randevu'],cta:'Randevu Talep Edin',accent:'#67c7d7',layout:'clinical'},
+    health:{heading:'Sağlık hizmetleri',services:['Muayene ve değerlendirme','Kontrol ve takip','Uzman görüşü','Randevu planlama'],descs:['Başvuru nedeninin uzman tarafından değerlendirilmesi.','İhtiyaca göre planlanan takip süreci.','Sağlık konularında bilgilendirme ve yönlendirme.','Uygun zaman için randevu talebi.'],hero:'Sağlığınıza odaklanan, insanı merkeze alan hizmet',sub:'Bilgilendirme, değerlendirme ve takip süreçlerinde özenli sağlık deneyimi.',pages:['Ana Sayfa','Birimlerimiz','Uzman Kadromuz','Bilgilendirme','Randevu'],cta:'Randevu Oluşturun',accent:'#65bfae',layout:'clinical'},
+    restaurant:{heading:'Menüden seçkiler',services:['Şefin imza tabakları','Mevsimsel lezzetler','Özel içecekler','Tatlılar ve atıştırmalıklar'],descs:['Özenle hazırlanan mutfak seçkileri.','Mevsiminde ürünlerle hazırlanan tabaklar.','Yemek deneyimine eşlik eden içecekler.','Günün tatlı ve hafif lezzetleri.'],hero:'Lezzetin, atmosferin ve iyi anların buluşma noktası',sub:'Özenle hazırlanan menümüzü keşfedin; soframızda size de yer var.',pages:['Ana Sayfa','Menü','Mekânımız','Etkinlikler','Rezervasyon'],cta:'Masa Ayırtın',accent:'#d9a15f',layout:'hospitality'},
+    architecture:{heading:'Tasarım ve uygulama',services:['Mimari tasarım','İç mimari','3D görselleştirme','Proje ve saha koordinasyonu'],descs:['İhtiyaçtan konsept projeye bütüncül tasarım.','Mekânın işlevini ve karakterini geliştiren iç mimari.','Tasarım kararlarını görünür kılan gerçekçi sunumlar.','Proje takvimi ve uygulama aşamalarının koordinasyonu.'],hero:'Mekânlara karakter, fikirlere mimari form',sub:'Konseptten uygulamaya, estetik ve işlevi aynı çizgide buluşturan tasarım.',pages:['Ana Sayfa','Projeler','Hizmetler','Stüdyo','İletişim'],cta:'Projenizi Konuşalım',accent:'#a89b89',layout:'portfolio'},
+    agency:{heading:'Dijital üretim alanları',services:['Web tasarım ve yazılım','Marka kimliği ve grafik','Yapay zekâ çözümleri','Dijital büyüme ve içerik'],descs:['Markaya özel arayüzler ve işlevsel dijital ürünler.','Tutarlı ve ayırt edilebilir görsel kimlik sistemleri.','Üretim süreçlerine entegre edilen yapay zekâ araçları.','İçerik, kampanya ve dijital iletişim yönetimi.'],hero:'Markanız için dijitalde yeni bir standart',sub:'Strateji, tasarım ve teknolojiyi güçlü dijital deneyimlere dönüştürüyoruz.',pages:['Ana Sayfa','Hizmetler','Projeler','Stüdyo','Proje Başlat'],cta:'Projenizi Başlatın',accent:'#9b8cff',layout:'digital'},
+    realestate:{heading:'Gayrimenkul çözümleri',services:['Konut portföyü','Ticari gayrimenkul','Yatırım danışmanlığı','Değerleme ve portföy yönetimi'],descs:['Satılık ve kiralık konut seçenekleri.','Ofis, mağaza ve ticari mülk portföyü.','Bölge ve yatırım hedeflerine göre bilgilendirme.','Gayrimenkul sürecinin planlı yönetimi.'],hero:'Doğru mülk, doğru lokasyon, güvenli karar',sub:'Gayrimenkul arayışınızı piyasa bilgisi ve profesyonel danışmanlıkla kolaylaştırın.',pages:['Ana Sayfa','Portföy','Hizmetler','Bölgeler','İletişim'],cta:'Portföyü Görüşelim',accent:'#b9a06b',layout:'property'},
+    beauty:{heading:'Bakım ve güzellik',services:['Saç tasarımı','Cilt bakımı','El ve ayak bakımı','Özel gün hazırlığı'],descs:['Tarzınıza uygun kesim, renklendirme ve şekillendirme.','Bakım rutininize uygun profesyonel uygulamalar.','Bakımlı ve zarif görünüm için salon hizmetleri.','Özel anlar için kişisel hazırlık.'],hero:'Kendinizin en iyi hâline alan açın',sub:'Kişisel tarzınızı öne çıkaran bakım ve güzellik deneyimleri.',pages:['Ana Sayfa','Uygulamalar','Salon','Öncesi & Sonrası','Randevu'],cta:'Randevunuzu Alın',accent:'#d78ca9',layout:'beauty'},
+    hotel:{heading:'Konaklama deneyimi',services:['Konforlu odalar','Gastronomi','Spa ve dinlenme','Etkinlik ve toplantı'],descs:['Farklı konaklama ihtiyaçlarına uygun oda seçenekleri.','Yerel tatlar ve özenli sunumlar.','Dinlenme ve yenilenme alanları.','Özel buluşmalar için planlanabilir alanlar.'],hero:'Şehrin ritminden uzak, konforun merkezinde',sub:'Konaklamanızı özel kılan detayları keşfedin ve yolculuğunuzu planlayın.',pages:['Ana Sayfa','Odalar','Deneyimler','Galeri','Rezervasyon'],cta:'Konaklamanızı Planlayın',accent:'#c6ad7b',layout:'hospitality'},
+    education:{heading:'Eğitim programları',services:['Eğitim programları','Uzman eğitmenler','Atölye ve etkinlikler','Öğrenci gelişim takibi'],descs:['Hedeflere göre yapılandırılmış öğrenme programları.','Alanında uzman eğitim kadrosu.','Uygulamalı öğrenme ve grup çalışmaları.','Gelişimi izleyen ölçme ve değerlendirme.'],hero:'Merakla başlayan öğrenme, güçlü bir geleceğe dönüşür',sub:'Her yaş ve hedef için ilham veren, planlı ve erişilebilir eğitim deneyimi.',pages:['Ana Sayfa','Programlar','Eğitmenler','Kampüs','Başvuru'],cta:'Programları Keşfedin',accent:'#e2b85e',layout:'academic'},
+    auto:{heading:'Servis ve bakım çözümleri',services:['Periyodik bakım','Mekanik onarım','Elektronik arıza tespiti','Ekspertiz ve kontrol'],descs:['Üretici önerilerine uygun bakım planlaması.','Araç sistemlerine yönelik onarım hizmetleri.','Arıza kodu ve sistem kontrolleri.','Araç durumunun teknik olarak incelenmesi.'],hero:'Aracınız için doğru teşhis, güvenilir servis',sub:'Bakım ve onarım sürecini şeffaf bilgilendirme ve teknik özenle yönetin.',pages:['Ana Sayfa','Servis Hizmetleri','Teknoloji','Bakım Rehberi','Servis Randevusu'],cta:'Servis Randevusu Alın',accent:'#f28b45',layout:'industrial'},
+    commerce:{heading:'Öne çıkan koleksiyonlar',services:['Yeni sezon','Çok tercih edilenler','Koleksiyonlar','Kampanyalar'],descs:['Yeni ürün ve koleksiyonları keşfedin.','Öne çıkan ürünleri inceleyin.','İlgi alanınıza göre alışveriş yapın.','Güncel fırsat ve kampanyalar.'],hero:'Seçkin ürünler, zahmetsiz alışveriş deneyimi',sub:'Koleksiyonları keşfedin, aradığınız ürüne kolayca ulaşın.',pages:['Ana Sayfa','Mağaza','Koleksiyonlar','Marka Hikâyesi','Destek'],cta:'Koleksiyonu Keşfedin',accent:'#b69ae8',layout:'commerce'},
+    photo:{heading:'Görsel hikâye anlatımı',services:['Portre ve kişisel çekim','Düğün ve etkinlik','Ürün ve marka çekimi','Video prodüksiyon'],descs:['Kişiliği ve duyguyu yansıtan portreler.','Özel anların doğal ve estetik kaydı.','Markalar için güçlü görsel içerik.','Hareketli görüntü ve kurgu üretimi.'],hero:'Her karede bir hikâye, her hikâyede bir iz',sub:'Fotoğraf ve film aracılığıyla anları, markaları ve fikirleri anlatıyoruz.',pages:['Ana Sayfa','Portfolyo','Hizmetler','Hakkımda','Çekim Talebi'],cta:'Çekim Planlayın',accent:'#c5a5e8',layout:'portfolio'},
+    tech:{heading:'Teknoloji çözümleri',services:['Yazılım geliştirme','Bulut ve altyapı','Siber güvenlik','Otomasyon ve veri'],descs:['İş ihtiyaçlarına göre ölçeklenebilir yazılım.','Güvenilir bulut mimarisi ve sistem yönetimi.','Dijital varlıklar için güvenlik yaklaşımı.','Tekrarlanan süreçleri otomatikleştiren çözümler.'],hero:'Karmaşık teknolojiyi işiniz için çalışan çözüme dönüştürün',sub:'Yazılım, altyapı ve otomasyonla daha verimli dijital operasyonlar.',pages:['Ana Sayfa','Çözümler','Teknolojiler','Vaka Analizleri','İletişim'],cta:'Teknik Görüşme Planlayın',accent:'#53c5e8',layout:'digital'},
+    consulting:{heading:'Danışmanlık hizmetleri',services:['Strateji ve yol haritası','Süreç analizi','Kurumsal gelişim','Proje yönetimi'],descs:['Hedefleri netleştiren stratejik planlama.','İşleyişi inceleyen ve fırsatları belirleyen analiz.','Yetkinlik ve performans geliştirme.','Planlama, koordinasyon ve takip.'],hero:'Daha net kararlar, daha güçlü sonuçlar',sub:'İş hedeflerinizi analiz, strateji ve uygulanabilir yol haritasıyla destekleyin.',pages:['Ana Sayfa','Uzmanlık','Yaklaşımımız','İçgörüler','Görüşme'],cta:'Görüşme Talep Edin',accent:'#8da9c9',layout:'editorial'},
+    events:{heading:'Etkinlik ve organizasyon',services:['Kurumsal etkinlik','Düğün ve özel davet','Konsept ve dekor','Planlama ve koordinasyon'],descs:['Lansman, toplantı ve marka etkinlikleri.','Kişisel hikâyelere özel davet tasarımları.','Mekân ve deneyim için yaratıcı konsept.','Bütçe, takvim ve tedarikçi koordinasyonu.'],hero:'Unutulmayacak anlar, kusursuz planlama ile başlar',sub:'Fikrinizi konseptten son detaya kadar etkileyici bir deneyime dönüştürüyoruz.',pages:['Ana Sayfa','Hizmetler','Konseptler','Galeri','Teklif Al'],cta:'Etkinliğinizi Planlayın',accent:'#d6a1cf',layout:'editorial'}
+  };
+  const d=catalog[family]||catalog.consulting;
+  const items=d.services.map((title,i)=>({icon:['✦','◈','◎','↗'][i],title,description:d.descs[i],image:''}));
+  const hero={type:'hero',title:d.hero,text:d.sub,bg:color,color:'#ffffff',btn:d.accent,buttonText:d.cta,buttonHref:'#iletisim',style:{titleSize:style==='premium'?'62px':'48px',textSize:'18px',padding:style==='premium'?'140px 9%':'105px 8%'}};
+  const cards=(title,list=items,bg='#fff')=>({type:'cards',title,text:list.map(x=>x.title).join(' • '),cards:list,bg,color:ink,btn:color});
+  const about=(title,text,bg='#f7f8fa')=>({type:'about',title,text,bg,color:ink,btn:color});
+  const gallery=(title,text)=>({type:'gallery',title,text,bg:'#f5f6f8',color:ink,btn:color});
+  const contact=(title,text)=>({type:'contact',title,text,bg:'#fff',color:ink,btn:color});
+  const nav=()=>({type:'nav',title:d.pages.join('|'),text:'Logo',bg:'#fff',color:ink,btn:color,font:prof.font});
+  const footer=()=>({type:'footer',title:'© 2026 '+prof.siteName+' — Tüm hakları saklıdır.',text:'Bilgi, randevu ve iş birliği talepleri için bizimle iletişime geçin.',bg:'#111827',color:'#e5e7eb',btn:color});
+  const page=(title,blocks)=>({id:'pg_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),title,inMenu:true,blocks:[nav(),...blocks,footer()].map(b=>({...b,font:prof.font,designStyle:style,designFamily:family}))});
+  const trust={type:'stats',title:'Özenli süreç, net iletişim',text:'Çalışma yaklaşımımızın temel ilkeleri',items:[{value:'01',label:'İhtiyaç analizi'},{value:'02',label:'Şeffaf planlama'},{value:'03',label:'Süreç takibi'}],bg:'#f3f4f6',color:ink,btn:color};
+  const feedback={type:'testimonials',title:'Deneyim ve güven',text:'Bu alan gerçek müşteri yorumları ve onaylı referanslarla güncellenebilir.',items:[{name:'Müşteri yorumu',role:'Gerçek yorum eklenecek',text:'Bu örnek alanı kendi doğrulanmış müşteri geri bildiriminizle değiştirin.',rating:5}],bg:'#fff',color:ink,btn:color};
+  const faq={type:'faq',title:'Merak edilenler',text:'Sık sorulan konular hakkında bilgi alın.',items:[{question:'Nasıl başlayabiliriz?',answer:'İletişim formu üzerinden ihtiyacınızı iletebilirsiniz.'},{question:'Süreç nasıl ilerler?',answer:'İhtiyaçlar netleştirilir ve size uygun çalışma planı paylaşılır.'}],bg:'#f8fafc',color:ink,btn:color};
+  let built;
+  if(family==='legal' && style!=='mini'){
+    const legalHero={type:'hero',title:'Hukuki süreçlerde güven, deneyim ve kararlı temsil',text:'Her dosyanın kendine özgü koşullarını dikkatle değerlendiriyor; müvekkillerimize şeffaf, stratejik ve çözüm odaklı hukuki danışmanlık sunuyoruz.',bg:'#101010',color:'#e9d8b5',btn:'#cbb58e',buttonText:'Ön Görüşme Talep Edin',buttonHref:'#iletisim',style:{titleSize:style==='premium'?'58px':'46px',textSize:'18px',padding:style==='premium'?'145px 9%':'105px 8%'}};
+    const legalStats={type:'stats',title:'Deneyimle güçlenen hukuki yaklaşım',text:'Rakamları ve kurumsal bilgileri kendi gerçek verilerinizle güncelleyin.',items:[{value:'10+',label:'Yıllık deneyim'},{value:'200+',label:'Tamamlanan dosya'},{value:'30+',label:'Kurumsal müvekkil'},{value:'7/24',label:'İletişim desteği'}],bg:'#111111',color:'#e9d8b5',btn:'#cbb58e'};
+    const legalTeam={type:'team',title:'Hukuk ekibimizle tanışın',text:'Avukat ve uzman kadronuzu, özgeçmişleri ve gerçek portreleriyle tanıtın.',members:[{name:'Kıdemli Avukat',role:'Kurucu Ortak',bio:'Ticaret ve şirketler hukuku'},{name:'Avukat',role:'Ceza Hukuku',bio:'Ceza soruşturma ve kovuşturma süreçleri'},{name:'Avukat',role:'Aile Hukuku',bio:'Aile ve miras hukuku uyuşmazlıkları'},{name:'Hukuk Danışmanı',role:'İş Hukuku',bio:'İşçi ve işveren danışmanlığı'}],bg:'#171717',color:'#e9d8b5',btn:'#cbb58e'};
+    const legalServices={type:'cards',title:'Bireyler ve işletmeler için hukuki hizmetler',text:'Ticaret • Ceza • Aile ve Miras • İş Hukuku',cards:[{icon:'§',title:'Ticaret ve Şirketler',description:'Sözleşmeler, ticari uyuşmazlıklar ve şirket danışmanlığı.'},{icon:'⚖',title:'Ceza Hukuku',description:'Soruşturma ve kovuşturma süreçlerinde hukuki temsil.'},{icon:'◇',title:'Aile ve Miras',description:'Aile hukuku, boşanma ve miras uyuşmazlıkları.'},{icon:'▤',title:'İş Hukuku',description:'İşçi ve işveren ilişkilerinde hukuki danışmanlık.'}],bg:'#171717',color:'#e9d8b5',btn:'#cbb58e'};
+    const legalQuote={type:'testimonials',title:'Güven, özen ve güçlü iletişim',text:'Bu alana yalnızca izin alınmış, gerçek müvekkil yorumları eklenmelidir.',items:[{name:'Müvekkil görüşü',role:'Onaylı referans eklenecek',text:'Gerçek bir müvekkil değerlendirmesi bu alanda yayınlanabilir.',rating:5}],bg:'#111111',color:'#e9d8b5',btn:'#cbb58e'};
+    const legalFaq={type:'faq',title:'Sık sorulan sorular',text:'Hukuki danışmanlık sürecine dair temel bilgiler.',items:[{question:'İlk görüşme öncesinde hangi belgeleri hazırlamalıyım?',answer:'Konuya ilişkin mevcut belgeleri ve sürecin kısa bir özetini hazırlamanız görüşmeyi verimli kılar.'},{question:'Başvurum nasıl değerlendirilir?',answer:'Talebiniz ve belgeleriniz incelendikten sonra izlenebilecek hukuki yollar hakkında bilgilendirme yapılır.'},{question:'Online görüşme mümkün mü?',answer:'Uygunluk ve dosyanın niteliğine göre çevrim içi ön görüşme planlanabilir.'}],bg:'#171717',color:'#e9d8b5',btn:'#cbb58e'};
+    const legalContact={type:'form',title:'Hukuki danışmanlık için bize ulaşın',text:'Konu başlığını ve iletişim bilgilerinizi iletin. Ekibimiz sizinle iletişime geçsin.',fields:[{name:'name',label:'Ad Soyad',type:'text',required:true},{name:'email',label:'E-posta',type:'email',required:true},{name:'phone',label:'Telefon',type:'tel',required:true},{name:'subject',label:'Hukuki konu',type:'text',required:true},{name:'message',label:'Kısaca açıklama',type:'textarea',required:true}],submitText:'Görüşme Talep Et',successMessage:'Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.',bg:'#171717',color:'#e9d8b5',btn:'#9f855b'};
+    if(style==='standard'){
+      built=[page('Ana Sayfa',[legalHero,legalServices]),page('Uzmanlık Alanları',[legalServices,legalFaq]),page('İletişim',[legalContact])];
+    }else{
+      built=[page('Ana Sayfa',[legalHero,legalStats,legalServices]),page('Uzmanlık Alanları',[legalServices,about('Hukuki uzmanlık alanlarımız', 'Her dosyayı kendi koşulları içinde ele alıyor; hukuki riskleri, seçenekleri ve süreçleri açık biçimde değerlendiriyoruz.','#171717')]),page('Ekibimiz',[legalTeam,legalQuote]),page('Bilgi Merkezi',[about('Hukuki bilgi ve değerlendirmeler','Mevzuat, yargı kararları ve uygulamadaki gelişmeler hakkında bilgilendirici içerikler.','#171717'),legalFaq]),page('İletişim',[legalContact,{type:'map',title:'Ofisimize ulaşın',text:'Ofis adresinizi ve konumunuzu buraya ekleyin.',address:'Ofis adresi eklenecek',height:'320px',bg:'#171717',color:'#e9d8b5',btn:'#cbb58e'}])];
+    }
+  }else if(style==='mini'){
+    built=[page('Ana Sayfa',[hero,cards(d.heading,items.slice(0,3)),contact(d.cta,'İhtiyacınızı paylaşın; sizinle iletişime geçelim.')])];
+  }else if(style==='standard'){
+    built=[
+      page('Ana Sayfa',[hero,cards(d.heading,items.slice(0,3)),trust]),
+      page(d.pages[1],[about(d.heading,d.sub),cards(d.pages[1],items)]),
+      page(d.pages[4],[contact(d.cta,'Talebinizi iletin; ilgili ekip sizinle iletişime geçsin.'),faq])
+    ];
+  }else{
+    built=[
+      page('Ana Sayfa',[hero,trust,cards(d.heading,items.slice(0,3),'#f4f5f7'),about('Yaklaşımımız',d.sub)]),
+      page(d.pages[1],[about(d.pages[1],d.sub),cards(d.heading,items)]),
+      page(d.pages[2],[gallery(d.pages[2],'Seçilmiş çalışmalar, uygulamalar ve hizmet alanlarından görsel seçki.'),feedback]),
+      page(d.pages[3],[about('Bilgi ve ilham', 'Sektörünüze dair güncel bilgiler, çalışma notları ve sık sorulan konular.'),faq]),
+      page(d.pages[4],[contact(d.cta,'İhtiyacınızı ve beklentinizi paylaşın. Size uygun sonraki adımı birlikte belirleyelim.'),{type:'map',title:'Konum ve ulaşım',text:'İşletme adresinizi ve harita konumunuzu buradan ekleyebilirsiniz.',address:'Adres bilgisi eklenecek',height:'320px',bg:'#fff',color:ink,btn:color}])
+    ];
+  }
+  document.getElementById('siteName').value=prof.siteName;
+  document.getElementById('siteColor').value=color;
+  pages=built;currentPageId=pages[0].id;selected=1;syncMenuToAllPages();render();
+  notify('✓ '+prof.siteName+' için '+({mini:'Mini',standard:'Standart',pro:'Pro',premium:'Premium'}[style]||'Premium')+' sektörel site kurgusu oluşturuldu.');
+}
+function fixAndProtectLayout(){
+  pushUndo();
+  const siteName = document.getElementById('siteName').value.trim() || 'Profesyonel Sitem';
+  const mainColor = document.getElementById('siteColor').value || '#3b82f6';
+
+  pages.forEach(pg => {
+    if(pg.blocks.length === 0){
+      pg.blocks = [
+        { type:'nav', title:getMenuString(), text:'Logo', bg:'#ffffff', color:'#1e293b', btn:mainColor, font:"'Segoe UI',sans-serif" },
+        { type:'hero', title: pg.title + ' — ' + siteName, text:'Bu sayfanın metinlerine doğrudan tıklayarak düzenleyebilirsiniz.', bg:mainColor, color:'#ffffff', btn:'#f59e0b', font:"'Segoe UI',sans-serif" },
+        { type:'footer', title:'© 2026 ' + siteName, text:'Tüm Hakları Saklıdır.', bg:'#0f172a', color:'#e2e8f0', btn:mainColor, font:"'Segoe UI',sans-serif" }
+      ];
+    } else {
+      if(!pg.blocks.some(b => b.type === 'nav')){
+        pg.blocks.unshift({ type:'nav', title:getMenuString(), text:'Logo', bg:'#ffffff', color:'#1e293b', btn:mainColor, font:"'Segoe UI',sans-serif" });
+      }
+      if(!pg.blocks.some(b => b.type === 'footer')){
+        pg.blocks.push({ type:'footer', title:'© 2026 ' + siteName, text:'Tüm Hakları Saklıdır.', bg:'#0f172a', color:'#e2e8f0', btn:mainColor, font:"'Segoe UI',sans-serif" });
+      }
+      const navs = pg.blocks.filter(b => b.type === 'nav');
+      const foots = pg.blocks.filter(b => b.type === 'footer');
+      const mids = pg.blocks.filter(b => b.type !== 'nav' && b.type !== 'footer');
+      pg.blocks = [...navs, ...mids, ...foots];
     }
   });
-});
-<\/script>
-</body>
-</html>`;
+  syncMenuToAllPages();
+  render();
+  notify('🛡️ Tüm sayfalardaki eksikler tamamlandı ve menüler eşitlendi');
 }
 
-function openExport(){
-  openMembershipGate();
+
+function selectProfessionTemplate(value){
+  if(!value)return;
+  const select=document.getElementById('professionSelect');
+  runCommand('Bana '+value+' için profesyonel web sitesi yap');
+  if(select)select.value='';
 }
 
-function copyCode(){
-  if(currentPlan === 'Başlangıç'){
-    openMembershipGate();
+function runCommand(override){
+  const input = document.getElementById('cmdInput');
+  const raw = (override !== undefined ? override : input.value).trim();
+  if(!raw) return;
+  if(override === undefined) input.value = '';
+  const cmd = norm(raw);
+
+  // Sayfa ekleme komutu ("Hakkımızda sayfası ekle")
+  const pageMatch = raw.match(/(.+?)\s+sayfas[ıi]\s+(?:ekle|oluştur|aç)/i);
+  if(pageMatch){
+    createNewPage(pageMatch[1].trim());
     return;
   }
-  codeOut.select();
-  navigator.clipboard.writeText(codeOut.value);
-  notify('📋 Çoklu sayfa HTML kodu kopyalandı');
-}
 
-function downloadCode(){
-  if(currentPlan === 'Başlangıç'){
-    openMembershipGate();
+  // Menü ekleme komutu
+  if(/menü ekle|menu ekle/.test(cmd)){
+    addMenuToCurrentPage();
     return;
   }
-  const blob = new Blob([buildCode()], {type:'text/html'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = (document.getElementById('siteName').value || 'site') + '.html';
-  a.click();
+
+  // Eksik tamamla / düzen koru
+  if(/(eksik|tamamla|düzeni koru|toparla|düzelt)/.test(cmd)){
+    fixAndProtectLayout();
+    return;
+  }
+
+  // Geri al
+  if(/geri al|undo/.test(cmd)){
+    if(undoStack.length){
+      const prev = JSON.parse(undoStack.pop());
+      pages = prev.pages;
+      currentPageId = prev.currentPageId;
+      selected = -1;
+      render();
+      notify('↩️ Son işlem geri alındı');
+    }
+    return;
+  }
+
+  // Meslek sitesi oluşturma
+  const matchedProf = PROFESSIONS.find(p => p.keys.some(k => cmd.includes(norm(k))));
+  if(matchedProf){
+    buildMultiPageProfession(matchedProf);
+    notify('🏗️ ' + matchedProf.siteName + ' — ' + ({mini:'Mini',standard:'Standart',pro:'Pro',premium:'Premium'}[selectedDesignStyle]||'Standart') + ' tasarım oluşturuldu');
+    return;
+  }
+
+  // Tekil blok ekleme
+  if(/ekle|oluştur/.test(cmd)){
+    for(const b of BLOCKS){
+      if(b.keys.some(k => cmd.includes(norm(k)))){
+        if(b.type === 'nav'){ addMenuToCurrentPage(); return; }
+        pushUndo();
+        addBlock(b.type);
+        notify(b.icon + ' ' + b.name + ' eklendi');
+        return;
+      }
+    }
+  }
+
+  // Renk değiştirme
+  const colorKey = Object.keys(COLORS).find(c => cmd.includes(norm(c)));
+  if(colorKey){
+    const hex = COLORS[colorKey];
+    const pg = getCurrentPage();
+    pushUndo();
+    if(selected >= 0 && pg.blocks[selected]){
+      pg.blocks[selected].bg = hex;
+    } else {
+      document.getElementById('siteColor').value = hex;
+    }
+    render();
+    notify('🎨 Renk güncellendi: ' + colorKey);
+    return;
+  }
+
+  notify('İpucu: "Hizmetler sayfası ekle", "Menü ekle", "Diş kliniği sitesi yap"');
 }
-// ===== WORKSPACE PERSISTENCE + EDITOR OPERATIONS =====
-const AUTOSAVE_KEY='cagbas-ai-studio-workspace-v2';
-let redoStack=[], selectedBlocks=[], draggedBlockIndex=null, saveTimer=null;
-function workspaceSnapshot(){return {pages:JSON.parse(JSON.stringify(pages)),currentPageId:currentPageId,siteName:document.getElementById('siteName').value,siteColor:document.getElementById('siteColor').value,customDomain:document.getElementById('customDomainInput').value,selectedDesignStyle:selectedDesignStyle,currentPlan:currentPlan};}
-function saveWorkspace(){try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(workspaceSnapshot()));}catch(e){notify('Kayıt alanı doldu. Büyük görselleri küçültün veya kaldırın.');}}
-function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveWorkspace,160);}
-function restoreWorkspace(){try{const raw=localStorage.getItem(AUTOSAVE_KEY);if(!raw)return;const d=JSON.parse(raw);if(!d||!Array.isArray(d.pages)||!d.pages.length)return;pages=d.pages;currentPageId=pages.some(p=>p.id===d.currentPageId)?d.currentPageId:pages[0].id;document.getElementById('siteName').value=d.siteName||'Benim Sitem';document.getElementById('siteColor').value=d.siteColor||'#3b82f6';document.getElementById('customDomainInput').value=d.customDomain||'';selectedDesignStyle=d.selectedDesignStyle||'standard';currentPlan=d.currentPlan||null;if(currentPlan){document.getElementById('planBadge').textContent=currentPlan==='Başlangıç'?'Demo Modu':'Paket: '+currentPlan;document.getElementById('packageModal').classList.add('hidden');document.getElementById('mainPanel').classList.add('active');}notify('Önceki tasarım otomatik kayıttan geri yüklendi.');}catch(e){localStorage.removeItem(AUTOSAVE_KEY);}}
-const originalPushUndo=pushUndo;
-pushUndo=function(){undoStack.push(workspaceSnapshot());if(undoStack.length>50)undoStack.shift();redoStack.length=0;};
-function applyHistory(d){pages=d.pages;currentPageId=pages.some(p=>p.id===d.currentPageId)?d.currentPageId:pages[0].id;if(d.siteName!==undefined)document.getElementById('siteName').value=d.siteName;if(d.siteColor)document.getElementById('siteColor').value=d.siteColor;if(d.customDomain!==undefined)document.getElementById('customDomainInput').value=d.customDomain;selectedDesignStyle=d.selectedDesignStyle||'standard';selected=-1;selectedBlocks=[];render();}
-function undo(){if(!undoStack.length){notify('Geri alınacak işlem yok.');return;}redoStack.push(workspaceSnapshot());applyHistory(undoStack.pop());notify('İşlem geri alındı.');}
-function redo(){if(!redoStack.length){notify('Yinelenecek işlem yok.');return;}undoStack.push(workspaceSnapshot());applyHistory(redoStack.pop());notify('İşlem yinelendi.');}
-function updateSelectionUI(){const e=document.getElementById('selectionCount');if(e)e.textContent=selectedBlocks.length+' seçili';document.querySelectorAll('#preview .canvas-block').forEach((el,i)=>el.classList.toggle('multi-selected',selectedBlocks.includes(i)));}
-function selectBlock(i,event){if(event&&(event.ctrlKey||event.metaKey||event.shiftKey)){selectedBlocks=selectedBlocks.includes(i)?selectedBlocks.filter(x=>x!==i):selectedBlocks.concat(i);selected=i;}else{selected=i;selectedBlocks=[i];}renderPreviewOnly();loadSettings();updateSelectionUI();}
-function duplicateSelected(){const pg=getCurrentPage(),ids=(selectedBlocks.length?selectedBlocks:[selected]).filter(i=>i>=0).sort((a,b)=>a-b);if(!ids.length){notify('Önce blok seçin.');return;}pushUndo();const copies=ids.map(i=>JSON.parse(JSON.stringify(pg.blocks[i])));const at=ids[ids.length-1]+1;pg.blocks.splice(at,0,...copies);selectedBlocks=copies.map((x,i)=>at+i);selected=selectedBlocks[selectedBlocks.length-1];render();notify(copies.length+' blok çoğaltıldı.');}
-function deleteSelected(){const pg=getCurrentPage(),ids=(selectedBlocks.length?selectedBlocks:[selected]).filter(i=>i>=0).sort((a,b)=>b-a);if(!ids.length){notify('Silinecek blok seçin.');return;}if(!confirm(ids.length+' seçili bloğu silmek istiyor musunuz?'))return;pushUndo();ids.forEach(i=>pg.blocks.splice(i,1));selected=-1;selectedBlocks=[];render();notify(ids.length+' blok silindi.');}
-function deleteBlockAt(i){if(!confirm('Bu bloğu silmek istiyor musunuz?'))return;pushUndo();getCurrentPage().blocks.splice(i,1);selected=-1;selectedBlocks=[];render();}
-function moveSelected(dir){const pg=getCurrentPage(),ids=(selectedBlocks.length?selectedBlocks:[selected]).filter(i=>i>=0).sort((a,b)=>a-b);if(!ids.length)return;pushUndo();if(dir<0){ids.forEach(i=>{if(i>0&&!ids.includes(i-1))[pg.blocks[i-1],pg.blocks[i]]=[pg.blocks[i],pg.blocks[i-1]];});}else{ids.slice().reverse().forEach(i=>{if(i<pg.blocks.length-1&&!ids.includes(i+1))[pg.blocks[i+1],pg.blocks[i]]=[pg.blocks[i],pg.blocks[i+1]];});}selectedBlocks=ids.map(i=>Math.max(0,Math.min(pg.blocks.length-1,i+dir)));selected=selectedBlocks[selectedBlocks.length-1];render();notify('Blok sırası güncellendi.');}
-function duplicatePage(id,event){if(event)event.stopPropagation();const p=pages.find(x=>x.id===id);if(!p)return;if(currentPlan==='Başlangıç'&&pages.length>=3){notify('Demo kullanımında en fazla 3 sayfa oluşturabilirsiniz.');return;}pushUndo();const c=JSON.parse(JSON.stringify(p));c.id='page_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);c.title=p.title+' (Kopya)';pages.splice(pages.indexOf(p)+1,0,c);currentPageId=c.id;selected=-1;selectedBlocks=[];syncMenuToAllPages();render();notify('Sayfa çoğaltıldı.');}
-const originalDeletePage=deletePage;
-deletePage=function(id,event){if(event)event.stopPropagation();if(pages.length<=1){notify('En az 1 sayfa kalmalıdır.');return;}const p=pages.find(x=>x.id===id);if(!confirm('“'+(p?p.title:'Sayfa')+'” sayfasını silmek istediğinize emin misiniz?'))return;pushUndo();pages=pages.filter(x=>x.id!==id);if(currentPageId===id)currentPageId=pages[0].id;selected=-1;selectedBlocks=[];syncMenuToAllPages();render();notify('Sayfa silindi.');};
-const originalRender=render;
-render=function(){originalRender();const box=document.getElementById('pageList');if(box)box.querySelectorAll('.page-item').forEach((el,i)=>{const p=pages[i];if(p&&!el.querySelector('.duplicate-page')){const b=document.createElement('button');b.className='mini-btn duplicate-page';b.type='button';b.title='Sayfayı çoğalt';b.textContent='⧉';b.onclick=e=>duplicatePage(p.id,e);el.querySelector('.page-item-actions').prepend(b);}});scheduleSave();};
-const originalRenderPreview=renderPreviewOnly;
-renderPreviewOnly=function(){originalRenderPreview();document.querySelectorAll('#preview .canvas-block').forEach((el,i)=>{el.setAttribute('draggable','true');el.dataset.blockIndex=i;el.ondragstart=e=>{draggedBlockIndex=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i));el.classList.add('dragging');};el.ondragover=e=>{e.preventDefault();};el.ondrop=e=>{e.preventDefault();const from=draggedBlockIndex;if(from===null||from===i)return;pushUndo();const arr=getCurrentPage().blocks;const item=arr.splice(from,1)[0];arr.splice(i,0,item);draggedBlockIndex=null;selected=i;selectedBlocks=[i];render();notify('Blok sürükle-bırak ile taşındı.');};el.ondragend=()=>{draggedBlockIndex=null;el.classList.remove('dragging');};});scheduleSave();};
-document.addEventListener('click',e=>{const block=e.target.closest('#preview .canvas-block');if(block&&(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();e.stopImmediatePropagation();selectBlock(Number(block.dataset.blockIndex),e);}},true);
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){e.preventDefault();undo();}else if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))){e.preventDefault();redo();}});
-window.addEventListener('pagehide',saveWorkspace);window.addEventListener('beforeunload',saveWorkspace);
-function addEditorToolbar(){const bar=document.querySelector('.preview-bar > div:last-child');if(!bar||document.getElementById('editorTools'))return;const tools=document.createElement('div');tools.id='editorTools';tools.className='editor-tools';tools.innerHTML='<button type="button" onclick="undo()" title="Geri al">↶</button><button type="button" onclick="redo()" title="Yinele">↷</button><button type="button" onclick="moveSelected(-1)" title="Yukarı taşı">↑</button><button type="button" onclick="moveSelected(1)" title="Aşağı taşı">↓</button><button type="button" onclick="duplicateSelected()" title="Seçili blokları çoğalt">⧉</button><button type="button" onclick="deleteSelected()" title="Seçili blokları sil">Sil</button><span id="selectionCount">0 seçili</span>';bar.appendChild(tools);}
-const oldSelectPlan=selectPlan;selectPlan=function(name){oldSelectPlan(name);saveWorkspace();};
-const renderAdvancedEditorOriginal=renderAdvancedEditor;
-renderAdvancedEditor=function(block){renderAdvancedEditorOriginal(block);if(block&&['video','testimonials','faq','stats','team','pricing','map','social','blog','form'].includes(block.type))renderStructuredEditor(block);};
-restoreWorkspace();addEditorToolbar();renderCustomBlockLibrary();render();
-const originalRemoveBlock=removeBlock;
-removeBlock=function(i){if(!confirm('Bu bloğu silmek istediğinize emin misiniz?'))return;const pg=getCurrentPage();pg.blocks.splice(i,1);selected=-1;selectedBlocks=[];render();};
-const originalInlineEdit=onInlineEdit;
-onInlineEdit=function(i,field,el){originalInlineEdit(i,field,el);scheduleSave();};
-const originalSwitchPage=switchPage;
-switchPage=function(id){selectedBlocks=[];originalSwitchPage(id);};
-const originalRunCommand=runCommand;
-runCommand=function(override){const value=String(override!==undefined?override:(document.getElementById('cmdInput').value||''));if(/geri al|undo/i.test(value)){undo();if(override===undefined)document.getElementById('cmdInput').value='';return;}if(/yinele|redo/i.test(value)){redo();if(override===undefined)document.getElementById('cmdInput').value='';return;}return originalRunCommand(override);};
-// Advanced visual editor rendering extensions
-const baseBlockHTML=blockHTML;
-blockHTML=function(b,i,forExport=false){let out=baseBlockHTML(b,i,forExport);const st=b.style||{};const safeBg=b.backgroundImage?"url('"+String(b.backgroundImage).replace(/[\\']/g,'')+"')":'none';const css='--mobile-title-size:'+(st.mobileTitleSize||'inherit')+';--mobile-text-size:'+(st.mobileTextSize||'inherit')+';--mobile-padding:'+(st.mobilePadding||'0')+';background-image:'+safeBg+';background-size:'+(st.backgroundSize||'cover')+';background-position:'+(st.backgroundPosition||'center center')+';width:'+(st.width||'100%')+';min-height:'+(st.height||'auto')+';margin:'+(st.margin||'0')+';padding:'+(st.padding||'0')+';border:'+(st.border||'none')+';border-radius:'+(st.radius||'0')+';box-shadow:'+(st.shadow||'none')+';text-align:'+(st.align||'left');const innerBase='background:'+b.bg+';color:'+b.color+';font-family:'+b.font;out=out.replace('style="'+innerBase+'"','style="'+innerBase+';background-image:'+safeBg+';background-size:'+(st.backgroundSize||'cover')+';background-position:'+(st.backgroundPosition||'center center')+'"');out=out.replace('data-design=','style="'+css+'" data-mobile-title="'+escapeAttr(st.mobileTitleSize||'')+'" data-mobile-text="'+escapeAttr(st.mobileTextSize||'')+'" data-mobile-padding="'+escapeAttr(st.mobilePadding||'')+'" data-design=');out=out.replace('<h1 ','<h1 style="font-size:'+(st.desktopTitleSize||st.titleSize||'inherit')+';font-weight:'+(st.weight||'inherit')+';line-height:'+(st.lineHeight||'inherit')+'" ');out=out.replace('<h2 ','<h2 style="font-size:'+(st.desktopTitleSize||st.titleSize||'inherit')+';font-weight:'+(st.weight||'inherit')+';line-height:'+(st.lineHeight||'inherit')+'" ');out=out.replace('<p ','<p style="font-size:'+(st.desktopTextSize||st.textSize||'inherit')+';font-weight:'+(st.textWeight||'inherit')+';line-height:'+(st.lineHeight||'inherit')+'" ');function setInner(tag,html){const a=out.indexOf('<'+tag),start=out.indexOf('>',a)+1,end=out.indexOf('</'+tag+'>',start);if(a>=0&&start>0&&end>=0)out=out.slice(0,start)+html+out.slice(end);}if(b.richTitle)setInner(b.type==='hero'?'h1':'h2',sanitizeRichHTML(b.richTitle));if(b.richText)setInner('p',sanitizeRichHTML(b.richText));if(b.type==='hero'){out=out.replace('>Hemen Başla</a>','>'+(escapeHtml(b.buttonText||'Hemen Başla'))+'</a>');out=out.replace('href="#iletisim"','href="'+escapeAttr(safeButtonHref(b.buttonHref||'#iletisim'))+'"');out=out.replace('class="pv-btn" href=','class="pv-btn" target="'+(b.buttonTarget==='_blank'?'_blank':'_self')+'" rel="noopener noreferrer" href=');}if(b.type==='gallery'&&b.galleryImages&&b.galleryImages.length){const start=out.indexOf('<div class="pv-gallery"'),outerEnd=out.lastIndexOf('</div>'),end=out.lastIndexOf('</div>',outerEnd-1)+6;const headStart=out.indexOf('<h2',start),headEnd=headStart>=0?out.indexOf('</h2>',headStart)+5:0;const heading=headStart>=0?out.slice(headStart,headEnd):'';const images=b.galleryImages.map(x=>x.src?'<img src="'+x.src+'" alt="'+escapeAttr(x.alt||'')+'" style="width:100%;height:180px;object-fit:cover;border-radius:8px">':'').join('');if(start>=0&&end>start)out=out.slice(0,start)+'<div class="pv-gallery" style="'+css+'">'+heading+images+'</div>'+out.slice(end);}return out;};
-const baseRender=render;render=function(){baseRender();document.querySelectorAll('#preview .canvas-block').forEach((el,i)=>{const b=getCurrentPage().blocks[i],st=b&&b.style||{};if(st.desktopPadding)el.style.padding=st.desktopPadding;if(st.mobilePadding||st.mobileTitleSize||st.mobileTextSize){const id='cb-mobile-'+i;el.dataset.mobileId=id;let tag=document.getElementById(id);if(!tag){tag=document.createElement('style');tag.id=id;document.head.appendChild(tag);}let rules='@media(max-width:700px){[data-mobile-id="'+id+'"]{'+(st.mobilePadding?'padding:'+st.mobilePadding+'!important;':'')+'} [data-mobile-id="'+id+'"] h1,[data-mobile-id="'+id+'"] h2{'+(st.mobileTitleSize?'font-size:'+st.mobileTitleSize+'!important;':'')+'} [data-mobile-id="'+id+'"] p{'+(st.mobileTextSize?'font-size:'+st.mobileTextSize+'!important;':'')+'}}';tag.textContent=rules;}});};
-function safeButtonHref(value){const v=String(value||'').trim();return /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(v)?v:'#iletisim';}
-function sanitizeRichHTML(html){const box=document.createElement('div');box.innerHTML=String(html||'');box.querySelectorAll('*').forEach(el=>{if(!['B','STRONG','I','EM','U','A','BR','SPAN'].includes(el.tagName)){el.replaceWith(document.createTextNode(el.textContent||''));return;}Array.from(el.attributes).forEach(attr=>{if(el.tagName==='A'&&attr.name==='href'&&/^https?:\/\//i.test(attr.value))return;el.removeAttribute(attr.name);});if(el.tagName==='A'&&!/^https?:\/\//i.test(el.getAttribute('href')||''))el.removeAttribute('href');});return box.innerHTML;}
 
-// ===== BLOK SİSTEMİ 21–32 =====
-function safeImageSrc(value){var u=String(value||'').trim();return (/^https:\/\//i.test(u)||/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,/i.test(u))?u:'';}
-function safeWebURL(value,fallback){var u=String(value||'').trim();return /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(u)?u:(fallback||'#');}
-function videoEmbedURL(value){var u=String(value||'').trim(),m;if((m=u.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/i)))return 'https://www.youtube-nocookie.com/embed/'+m[1];if((m=u.match(/[?&]v=([A-Za-z0-9_-]{6,})/i)))return 'https://www.youtube-nocookie.com/embed/'+m[1];if((m=u.match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{6,})/i)))return 'https://www.youtube-nocookie.com/embed/'+m[1];if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/i)))return 'https://player.vimeo.com/video/'+m[1];return '';}
-function renderExtraBlock(b,i,forExport){
- var title=escapeHtml(b.title||''),desc=escapeHtml(b.text||''),items='',out='',style='background:'+b.bg+';color:'+b.color+';font-family:'+b.font;
- if(b.type==='video'){var embed=videoEmbedURL(b.videoUrl);out='<section class="pv-extra pv-video" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p>'+(embed?'<div class="pv-video-frame"><iframe src="'+embed+'" title="'+title+'" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div>':'<div class="pv-placeholder">Geçerli bir YouTube veya Vimeo bağlantısı girin.</div>')+'</section>';}
- else if(b.type==='testimonials'){items=(b.items||[]).map(function(x){return '<article class="pv-extra-card"><div class="pv-stars">'+('★'.repeat(Math.max(1,Math.min(5,Number(x.rating)||5))))+'</div><p>“'+escapeHtml(x.text||'')+'”</p><b>'+escapeHtml(x.name||'')+'</b><small>'+escapeHtml(x.role||'')+'</small></article>';}).join('');out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><div class="pv-extra-grid">'+items+'</div></section>';}
- else if(b.type==='faq'){items=(b.items||[]).map(function(x){return '<details class="pv-faq-item" onclick=\"event.stopPropagation()\"><summary>'+escapeHtml(x.question||'Soru')+'</summary><p>'+escapeHtml(x.answer||'')+'</p></details>';}).join('');out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><div class="pv-faq-list">'+items+'</div></section>';}
- else if(b.type==='stats'){items=(b.items||[]).map(function(x){return '<div class="pv-extra-card pv-stat"><strong>'+escapeHtml(x.value||'0')+'</strong><span>'+escapeHtml(x.label||'')+'</span></div>';}).join('');out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><div class="pv-extra-grid">'+items+'</div></section>';}
- else if(b.type==='team'){items=(b.members||[]).map(function(x){return '<article class="pv-extra-card pv-person">'+(x.image?'<img src="'+escapeAttr(safeImageSrc(x.image))+'" alt="'+escapeAttr(x.name||'')+'">':'<div class="pv-person-placeholder">👤</div>')+'<h3>'+escapeHtml(x.name||'')+'</h3><b>'+escapeHtml(x.role||'')+'</b><p>'+escapeHtml(x.bio||'')+'</p></article>';}).join('');out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><div class="pv-extra-grid">'+items+'</div></section>';}
- else if(b.type==='pricing'){items=(b.plans||[]).map(function(x){return '<article class="pv-extra-card pv-price '+(x.featured?'featured':'')+'"><h3>'+escapeHtml(x.name||'Paket')+'</h3><strong>'+escapeHtml(x.price||'')+'</strong><small>'+escapeHtml(x.period||'')+'</small><ul>'+(x.features||[]).map(function(z){return '<li>'+escapeHtml(z)+'</li>';}).join('')+'</ul><a class="pv-btn" href="'+escapeAttr(safeWebURL(x.url))+'" style="background:'+b.btn+';color:#fff" onclick=\"event.stopPropagation()\">'+escapeHtml(x.button||'Detayları Gör')+'</a></article>';}).join('');out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><div class="pv-extra-grid">'+items+'</div></section>';}
- else if(b.type==='map'){var address=String(b.address||'').trim(),mh=/^\d{2,4}px$/.test(b.height||'')?b.height:'360px';out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><div class="pv-map" style="height:'+mh+'"><iframe title="Konum haritası" loading="lazy" src="https://www.google.com/maps?q='+encodeURIComponent(address)+'&output=embed"></iframe></div><p class="pv-map-address">'+escapeHtml(address)+'</p></section>';}
- else if(b.type==='social'){items=(b.links||[]).map(function(x){return '<a class="pv-social-link" href="'+escapeAttr(safeWebURL(x.url))+'" target="_blank" rel="noopener noreferrer" onclick=\"event.stopPropagation()\">'+escapeHtml(x.platform||'Sosyal Medya')+' ↗</a>';}).join('');out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><div class="pv-social-list">'+items+'</div></section>';}
- else if(b.type==='blog'){items=(b.posts||[]).map(function(x){return '<article class="pv-extra-card pv-post">'+(x.image?'<img src="'+escapeAttr(safeImageSrc(x.image))+'" alt="'+escapeAttr(x.title||'')+'">':'')+'<small>'+escapeHtml(x.date||'')+'</small><h3>'+escapeHtml(x.title||'')+'</h3><p>'+escapeHtml(x.excerpt||'')+'</p><a onclick=\"event.stopPropagation()\" href="'+escapeAttr(safeWebURL(x.url))+'">Makaleyi oku →</a></article>';}).join('');out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><div class="pv-extra-grid">'+items+'</div></section>';}
- else if(b.type==='form'){var fields=(b.fields||[]).map(function(x){var nm=String(x.name||'field').replace(/[^a-zA-Z0-9_-]/g,'');var req=x.required?' required':'';var label='<label>'+escapeHtml(x.label||nm)+(x.required?' *':'')+'</label>';if(x.type==='textarea')return '<div class="pv-form-field">'+label+'<textarea name="'+nm+'" placeholder="'+escapeAttr(x.placeholder||'')+'"'+req+' rows="4"></textarea></div>';var typ=['text','email','tel','number','date','url'].indexOf(x.type)>=0?x.type:'text';return '<div class="pv-form-field">'+label+'<input type="'+typ+'" name="'+nm+'" placeholder="'+escapeAttr(x.placeholder||'')+'"'+req+'></div>';}).join('');out='<section class="pv-extra" style="'+style+'"><h2>'+title+'</h2><p>'+desc+'</p><form class="pv-form" onclick=\"event.stopPropagation()\" data-cagbas-form data-endpoint="'+escapeAttr(b.endpoint||'')+'" data-success="'+escapeAttr(b.successMessage||'Mesajınız iletildi.')+'">'+fields+'<button class="pv-btn" type="submit" style="background:'+b.btn+';color:#fff;border:0">'+escapeHtml(b.submitText||'Gönder')+'</button><p class="pv-form-status" aria-live="polite"></p></form></section>';}
- return out;
-}
-function renderStructuredEditor(block){
- var host=document.getElementById('advancedBlockEditor');if(!host||!block)return;var b=block,html='<div class="advanced-editor" id="structuredBlockEditor"><h5>Blok içeriği</h5>';
- function field(label,key,value,ph){html+='<label>'+label+'</label><input value="'+escapeAttr(value||'')+'" placeholder="'+escapeAttr(ph||'')+'" oninput="setStructuredValue(\''+key+'\',this.value)">';}
- function rows(arr,kind){html+='<div class="structured-items">';(arr||[]).forEach(function(x,i){html+='<div class="structured-item"><b>'+kind+' '+(i+1)+'</b>';var map={Soru:['question','answer'],Yorum:['name','role','text','rating'],İstatistik:['value','label'],Üye:['name','role','bio','image'],Paket:['name','price','period','features','button','url'],Bağlantı:['platform','url'],Makale:['title','excerpt','date','url','image'],Alan:['name','label','type','placeholder']}[kind]||[];var labels={question:'Soru',answer:'Yanıt',name:'Ad / İsim',role:'Görev',text:'Yorum',rating:'Yıldız (1–5)',value:'Değer',label:'Etiket',bio:'Açıklama',image:'Görsel URL',price:'Fiyat',period:'Dönem',features:'Özellikler (| ile ayırın)',button:'Buton metni',url:'Bağlantı URL',platform:'Platform',title:'Başlık',excerpt:'Özet',date:'Tarih',type:'Alan türü',placeholder:'Yer tutucu'};map.forEach(function(k){var v=x[k];if(Array.isArray(v))v=v.join(' | ');html+='<label>'+labels[k]+'</label><input value="'+escapeAttr(v||'')+'" oninput="updateStructuredItem(\''+kind+'\','+i+',\''+k+'\',this.value)">';});if(kind==='Paket')html+='<label><input type="checkbox" '+(x.featured?'checked':'')+' onchange="updateStructuredItem(\'Paket\','+i+',\'featured\',this.checked)"> Öne çıkan</label>';if(kind==='Alan')html+='<label><input type="checkbox" '+(x.required?'checked':'')+' onchange="updateStructuredItem(\'Alan\','+i+',\'required\',this.checked)"> Zorunlu</label>';html+='<button type="button" class="mini-btn del-pg" onclick="removeStructuredItem(\''+kind+'\','+i+')">Sil</button></div>';});html+='</div><button type="button" class="mini-btn" onclick="addStructuredItem(\''+kind+'\')">+ '+kind+' ekle</button>';}
- if(b.type==='video')field('YouTube / Vimeo bağlantısı','videoUrl',b.videoUrl,'https://www.youtube.com/watch?v=...');
- if(b.type==='map'){field('Adres veya konum','address',b.address,'Şehir, cadde, işletme');field('Harita yüksekliği','height',b.height,'360px');}
- if(b.type==='form'){field('Form gönderim endpoint adresi','endpoint',b.endpoint,'https://formspree.io/f/...');field('Gönder butonu','submitText',b.submitText,'Gönder');field('Başarılı gönderim mesajı','successMessage',b.successMessage,'Mesajınız iletildi.');rows(b.fields,'Alan');}
- if(b.type==='faq')rows(b.items,'Soru');if(b.type==='testimonials')rows(b.items,'Yorum');if(b.type==='stats')rows(b.items,'İstatistik');if(b.type==='team')rows(b.members,'Üye');if(b.type==='pricing')rows(b.plans,'Paket');if(b.type==='social')rows(b.links,'Bağlantı');if(b.type==='blog')rows(b.posts,'Makale');
- html+='</div>';host.insertAdjacentHTML('beforeend',html);
-}
-function setStructuredValue(k,v){var b=getCurrentPage().blocks[selected];if(!b)return;pushUndo();b[k]=v;renderPreviewOnly();scheduleSave();}
-function structuredArray(kind){var b=getCurrentPage().blocks[selected];if(!b)return null;var k={Soru:'items',Yorum:'items',İstatistik:'items',Üye:'members',Paket:'plans',Bağlantı:'links',Makale:'posts',Alan:'fields'}[kind];if(!k)return null;b[k]=b[k]||[];return b[k];}
-function addStructuredItem(kind){var a=structuredArray(kind);if(!a)return;pushUndo();var t={Soru:{question:'Yeni soru',answer:'Yanıtınızı yazın.'},Yorum:{name:'Müşteri adı',role:'Müşteri',text:'Yorumunuzu yazın.',rating:5},İstatistik:{value:'100+',label:'Yeni gösterge'},Üye:{name:'Yeni ekip üyesi',role:'Görev',bio:'Kısa tanıtım',image:''},Paket:{name:'Yeni paket',price:'₺0',period:'',features:['Yeni özellik'],button:'Teklif Al',url:'#iletisim',featured:false},Bağlantı:{platform:'Yeni platform',url:'https://'},Makale:{title:'Yeni makale',excerpt:'Makale özeti',date:'',url:'#',image:''},Alan:{name:'new_field',label:'Yeni alan',type:'text',placeholder:'Yanıtınızı yazın',required:false}};a.push(JSON.parse(JSON.stringify(t[kind])));render();}
-function updateStructuredItem(kind,i,k,v){var a=structuredArray(kind);if(!a||!a[i])return;if(k==='features')a[i].features=String(v).split('|').map(function(x){return x.trim();}).filter(Boolean);else a[i][k]=v;scheduleSave();renderPreviewOnly();}
-function removeStructuredItem(kind,i){var a=structuredArray(kind);if(!a)return;pushUndo();a.splice(i,1);render();}
-const CUSTOM_BLOCKS_KEY='cagbas-ai-studio-custom-blocks-v1';
-function readCustomBlocks(){try{return JSON.parse(localStorage.getItem(CUSTOM_BLOCKS_KEY)||'[]');}catch(e){return [];}}
-function saveSelectedAsCustomBlock(){var b=getCurrentPage().blocks[selected];if(!b){notify('Önce kaydetmek istediğiniz bloğu seçin.');return;}var n=prompt('Özel blok adı:',b.title||b.type);if(!n)return;var a=readCustomBlocks();a.push({id:'custom_'+Date.now(),name:n,block:JSON.parse(JSON.stringify(b))});try{localStorage.setItem(CUSTOM_BLOCKS_KEY,JSON.stringify(a));renderCustomBlockLibrary();notify('Özel blok kitaplığına kaydedildi.');}catch(e){notify('Kitaplık alanı dolu. Büyük görselleri küçültün.');}}
-function insertCustomBlock(id){var x=readCustomBlocks().find(function(v){return v.id===id;});if(!x)return;pushUndo();getCurrentPage().blocks.push(JSON.parse(JSON.stringify(x.block)));selected=getCurrentPage().blocks.length-1;render();notify('Özel blok sayfaya eklendi.');}
-function deleteCustomBlock(id){if(!confirm('Bu özel blok kitaplıktan silinsin mi?'))return;localStorage.setItem(CUSTOM_BLOCKS_KEY,JSON.stringify(readCustomBlocks().filter(function(x){return x.id!==id;})));renderCustomBlockLibrary();}
-function renderCustomBlockLibrary(){var host=document.getElementById('savedBlockList');if(!host)return;var a=readCustomBlocks();host.innerHTML=a.length?a.map(function(x){return '<div class="custom-library-row"><button type="button" class="mini-btn" onclick="insertCustomBlock(\''+x.id+'\')">＋ '+escapeHtml(x.name)+'</button><button type="button" class="mini-btn del-pg" onclick="deleteCustomBlock(\''+x.id+'\')">×</button></div>';}).join(''):'<small style="color:#94a3b8">Henüz özel blok kaydedilmedi.</small>';}
-function handleExportedForms(){document.addEventListener('submit',async function(e){var form=e.target.closest('form[data-cagbas-form]');if(!form)return;e.preventDefault();var endpoint=form.dataset.endpoint||'',status=form.querySelector('.pv-form-status'),button=form.querySelector('button[type=submit]');if(!endpoint){if(status)status.textContent='Formu etkinleştirmek için editörde Formspree veya kendi API endpoint adresinizi girin.';return;}if(!/^https:\/\//i.test(endpoint)){if(status)status.textContent='Güvenli (HTTPS) bir gönderim adresi kullanın.';return;}if(button)button.disabled=true;if(status)status.textContent='Gönderiliyor…';try{var response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);form.reset();if(status)status.textContent=form.dataset.success||'Mesajınız iletildi.';}catch(err){if(status)status.textContent='Gönderim tamamlanamadı. Endpoint adresini ve form hizmeti ayarlarını kontrol edin.';}finally{if(button)button.disabled=false;}});}
+// ========== ÇOKLU SAYFA HTML DIŞA AKTARIM ==========
+function buildCode(){
+  const siteTitle = document.getElementById('siteName').value || 'Benim Sitem';
+  const pagesHtml = pages.map((pg, idx) => {
+    const slug = norm(pg.title).replace(/[^a-z0-9]/g,'') || ('sayfa' + idx);
+    const blocksMarkup = pg.blocks.map((b, i) => blockHTML(b, i, true)).join('\n');
+    return `<div class="site-page" id="page-${slug}" style="display:${idx === 0 ? 'block' : 'none'}">\n${blocksMarkup}\n</div>`;
+  }).join('\n\n');
 
-handleExportedForms();
-// superseded by responsive render wrapper above
-</script>
-</body>
-</html>
-
-/* Reference-led Specter Ross legal design */
-.canvas-block[data-family="legal"] .pv-nav{background:#0d0d0d!important;color:#e6d4b3!important;border-bottom:1px solid #5a4b36;padding:18px 4%}
-.canvas-block[data-family="legal"] .pv-nav b,.canvas-block[data-family="legal"] .pv-nav a{color:#e6d4b3!important;font:12px Georgia,serif}
-.canvas-block[data-family="legal"] .pv-nav .links{gap:24px}
-.canvas-block[data-family="legal"] .pv-hero{background:#0d0d0d!important;color:#e6d4b3!important;text-align:center!important;padding:105px 9% 62px!important;min-height:0!important}
-.canvas-block[data-family="legal"] .pv-hero h1{font:clamp(38px,5vw,62px) Georgia,serif!important;max-width:800px;margin:0 auto 18px;line-height:1.08;letter-spacing:-1px}
-.canvas-block[data-family="legal"] .pv-hero p{color:#d2c3a9!important;max-width:620px;font:15px Georgia,serif!important;line-height:1.7;margin:0 auto 22px!important}
-.canvas-block[data-family="legal"] .pv-btn{background:#d9c49f!important;color:#17130d!important;border-radius:2px;padding:13px 22px;font:13px Georgia,serif}
-.canvas-block[data-family="legal"] .pv-law-gallery{display:block!important;background:#0d0d0d!important;padding:0 0 38px!important;max-width:none!important}
-.canvas-block[data-family="legal"] .pv-law-gallery>h2,.canvas-block[data-family="legal"] .pv-law-gallery-intro{display:none}
-.canvas-block[data-family="legal"] .pv-law-gallery-grid{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:12px;max-width:1120px;margin:auto;padding:0 18px}
-.canvas-block[data-family="legal"] .pv-law-gallery-grid figure{height:230px;position:relative;overflow:hidden;background:#222}
-.canvas-block[data-family="legal"] .pv-law-gallery-grid figure img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78) saturate(.72)}
-.canvas-block[data-family="legal"] .pv-law-gallery-grid figcaption{position:absolute;bottom:12px;left:14px;color:#f1dfbf;font:13px Georgia,serif;text-shadow:0 1px 4px #000}
-.canvas-block[data-family="legal"] .pv-extra{background:#0d0d0d!important;color:#e6d4b3!important;padding:66px 7%!important;border:0!important}
-.canvas-block[data-family="legal"] .pv-extra>h2{font:clamp(30px,3.5vw,44px) Georgia,serif!important;color:#e6d4b3!important;text-align:left!important;margin:0 0 12px!important}
-.canvas-block[data-family="legal"] .pv-extra>p{color:#c9b99e!important;line-height:1.7;text-align:left;margin:0 0 26px}
-.canvas-block[data-family="legal"] .pv-extra-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.canvas-block[data-family="legal"] .pv-extra-card,.canvas-block[data-family="legal"] .pv-card{background:#242222!important;border:1px solid #393633!important;border-radius:3px!important;color:#e6d4b3!important;padding:22px!important;text-align:left!important}
-.canvas-block[data-family="legal"] .pv-cards{background:#0d0d0d!important;color:#e6d4b3!important;padding:62px 7%!important;max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
-.canvas-block[data-family="legal"] .pv-cards>h2{font:clamp(30px,3.5vw,42px) Georgia,serif!important;text-align:left!important;color:#e6d4b3!important;margin:0 0 18px!important}
-.canvas-block[data-family="legal"] .pv-card{min-height:155px}
-.canvas-block[data-family="legal"] .pv-card .ic{font:26px Georgia,serif;color:#cbb58e}
-.canvas-block[data-family="legal"] .pv-card h3,.canvas-block[data-family="legal"] .pv-extra-card h3{font:23px Georgia,serif;color:#e6d4b3}
-.canvas-block[data-family="legal"] .pv-card p,.canvas-block[data-family="legal"] .pv-extra-card p{font:13px Georgia,serif!important;color:#c9bda8!important;line-height:1.65}
-.canvas-block[data-family="legal"] .pv-stat{background:transparent!important;border:0!important;border-right:1px solid #514638!important;text-align:center!important}
-.canvas-block[data-family="legal"] .pv-stat strong{display:block;color:#e6d4b3!important;font:36px Georgia,serif}
-.canvas-block[data-family="legal"] .pv-stat span{color:#c9bda8;font:11px Georgia,serif}
-.canvas-block[data-family="legal"] .pv-person img{width:100%;height:210px;object-fit:cover;border-radius:2px!important;filter:saturate(.72)}
-.canvas-block[data-family="legal"] .pv-person{text-align:left!important}
-.canvas-block[data-family="legal"] .pv-person b{display:block;color:#c9b99e;font-size:12px;margin:5px 0}
-.canvas-block[data-family="legal"] .pv-faq-item{background:#242222!important;border:1px solid #49423a!important;color:#e6d4b3!important;padding:16px;margin:8px 0}
-.canvas-block[data-family="legal"] .pv-form input,.canvas-block[data-family="legal"] .pv-form textarea{background:#242222!important;border:1px solid #62533e!important;color:#f4ead7!important}
-.canvas-block[data-family="legal"] .pv-footer{background:#090909!important;color:#cbb58e!important;border-top:1px solid #5a4b36;padding:30px 7%}
-@media(max-width:700px){.canvas-block[data-family="legal"] .pv-law-gallery-grid{grid-template-columns:1fr 1fr}.canvas-block[data-family="legal"] .pv-law-gallery-grid figure{height:150px}.canvas-block[data-family="legal"] .pv-law-gallery-grid figure:nth-child(2){grid-column:1/-1}.canvas-block[data-family="legal"] .pv-extra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.canvas-block[data-family="legal"] .pv-cards{grid-template-columns:1fr!important;padding:42px 18px!important}}
-
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${siteTitle}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;color:#1f2937}
+a{text-decoration:none}
+.pv-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid rgba(0,0,0,.08)}
+.pv-nav .links{display:flex;gap:16px;flex-wrap:wrap}
+.pv-nav .links a{font-size:14px;font-weight:600}
+.pv-hero{text-align:center;padding:76px 24px}
+.pv-hero h1{font-size:36px;margin-bottom:14px}
+.pv-hero p{font-size:17px;opacity:.88;margin-bottom:22px;max-width:680px;margin-left:auto;margin-right:auto}
+.pv-btn{display:inline-block;padding:12px 28px;border-radius:30px;font-weight:700}
+.pv-about{padding:56px 24px;max-width:820px;margin:auto;text-align:center}
+.pv-about h2{font-size:28px;margin-bottom:14px}
+.pv-about p{line-height:1.7;opacity:.85}
+.pv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;padding:48px 28px;max-width:1000px;margin:auto}
+.pv-card{border-radius:14px;padding:24px;text-align:center}
+.pv-card .ic{font-size:34px;margin-bottom:10px}
+.pv-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:40px 28px;max-width:900px;margin:auto}
+.pv-gallery div{height:110px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.pv-contact{padding:48px 28px;max-width:500px;margin:auto}
+.pv-contact input,.pv-contact textarea{width:100%;margin-bottom:10px;padding:11px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px}
+.pv-footer{text-align:center;padding:26px;font-size:14px}
 .canvas-block[data-design="mini"] .pv-hero{padding:38px 18px}
 .canvas-block[data-design="mini"] .pv-hero h1{font-size:28px}
 .canvas-block[data-design="mini"] .pv-cards{padding:25px 18px;gap:10px}
