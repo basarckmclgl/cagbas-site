@@ -428,6 +428,12 @@ document.addEventListener('DOMContentLoaded', function () {
         event.preventDefault();
         event.stopPropagation();
         if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+        // İletişim sayfasında sitenin ortak üç kategorili çerez panelini kullan.
+        if (/\/bize-ulasin\.html$/.test(window.location.pathname) &&
+            window.CAGBASCookieConsent && typeof window.CAGBASCookieConsent.open === 'function') {
+            window.CAGBASCookieConsent.open();
+            return;
+        }
         openPreferences();
     }, true);
 
