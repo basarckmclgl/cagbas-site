@@ -33,7 +33,9 @@
  if(/web|site|internet|kurumsal/.test(t))return choose(services[0]);if(/grafik|logo|kimlik|afiş|broşür/.test(t))return choose(services[1]);if(/sosyal medya|instagram|içerik|post|reels/.test(t))return choose(services[2]);if(/reklam|pazarlama|seo|google|kampanya/.test(t))return choose(services[3]);if(/örnek|katalog|portföy|çalışma/.test(t))return catalog();
  if(/fiyat|ücret|bütçe|teklif/.test(t)){say("Proje fiyatı kapsam ve ihtiyaçlara göre belirlenir. En doğru değerlendirme için WhatsApp üzerinden görüşebiliriz.");return wa();}
  say("Size doğru yönlendirme yapabilmem için hizmet alanını seçebilirsiniz.");picks(services.map(s=>({label:s,run:()=>choose(s)})));}
- root.querySelector("#cagbas-assistant-toggle").onclick=()=>{panel.classList.toggle("open");if(panel.classList.contains("open")&&!log.children.length)start();};
+ function openAssistant(){panel.classList.add("open");if(!log.children.length)start();}
+ root.querySelector("#cagbas-assistant-toggle").onclick=()=>{if(panel.classList.contains("open"))panel.classList.remove("open");else openAssistant();};
+ document.addEventListener("click",e=>{const trigger=e.target.closest('[data-open-assistant],a[href="#cagbas-assistant"]');if(!trigger)return;e.preventDefault();openAssistant();});
  root.querySelector(".cagbas-bot-close").onclick=()=>panel.classList.remove("open");
  root.querySelector("form").onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v)return;input.value="";say(v,"user");answer(v);};
 })();
