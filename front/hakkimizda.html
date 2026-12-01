@@ -41,6 +41,20 @@
 @media(max-width:1000px){.fact-card{grid-template-columns:62px 1fr;min-height:83px;padding:8px}.fact-art{width:58px;height:58px}.fact-art svg{width:54px;height:54px}.fact-copy b{font-size:11px}.fact-copy small{font-size:9px}}
 @media(max-width:700px){.fact-stack{grid-template-columns:1fr 1fr;gap:8px}.fact-card{grid-template-columns:1fr;justify-items:center;text-align:center;gap:7px;min-height:155px;padding:10px 8px}.fact-art{width:60px;height:60px}.fact-copy{border-left:0;border-top:2px solid #ff941f;padding:7px 0 0}.fact-copy b{font-size:10px}.fact-copy small{font-size:8px;line-height:1.4}}
 @media(max-width:380px){.fact-stack{grid-template-columns:1fr 1fr}.fact-card{min-height:150px}}
+
+.purpose{position:relative;padding:18px 0 22px;overflow:hidden;background:linear-gradient(90deg,#fff 0%,#f8fcff 50%,#fff 100%)}
+.purpose:before,.purpose:after{content:"";position:absolute;bottom:-48px;width:180px;height:130px;pointer-events:none;filter:blur(1px)}
+.purpose:before{left:-95px;background:linear-gradient(35deg,#06a9e9,#b6eaff);transform:rotate(18deg);border-radius:55%}
+.purpose:after{right:-95px;background:linear-gradient(35deg,#ff9c28,#ffe0b6);transform:rotate(-18deg);border-radius:55%}
+.purpose-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.purpose-card{display:flex;align-items:center;gap:18px;min-height:94px;padding:15px 22px;border-radius:22px;box-shadow:0 8px 18px rgba(20,57,90,.12);border:1px solid rgba(255,255,255,.8)}
+.purpose-card.mission{background:linear-gradient(110deg,#d8f1ff,#bfe5fb)}
+.purpose-card.vision{background:linear-gradient(110deg,#fff0df,#ffe4c5)}
+.purpose-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center}
+.purpose-icon svg{width:52px;height:52px;filter:drop-shadow(0 3px 2px #18395b20)}
+.purpose-card h3{font:800 17px/1.2 Manrope;color:#08294d;margin:0 0 5px}
+.purpose-card p{font:500 12px/1.45 "DM Sans",sans-serif;color:#183653;margin:0}
+@media(max-width:700px){.purpose{padding:14px 0 18px}.purpose-grid{grid-template-columns:1fr;gap:10px}.purpose-card{min-height:82px;padding:12px 15px;gap:13px;border-radius:17px}.purpose-icon,.purpose-icon svg{width:44px;height:44px}.purpose-icon{flex-basis:44px}.purpose-card h3{font-size:14px}.purpose-card p{font-size:10px}}
 </style></head>
 <body id="top"><div class="topbar"></div>
 <header class="header"><div class="wrap nav"><a class="logo" href="/" aria-label="ÇAĞBAŞ ana sayfa"><img src="/_assets/images/cagbas-logo.svg" alt="ÇAĞBAŞ Creative Studio"></a>
@@ -58,7 +72,10 @@
 <article class="fact-card"><div class="fact-art"><svg viewBox="0 0 100 100" role="img" aria-label="Teknik destek kulaklığı illüstrasyonu"><path d="M20 52V42a30 30 0 0 1 60 0v10" fill="none" stroke="#123b68" stroke-width="10" stroke-linecap="round"/><rect x="13" y="46" width="17" height="30" rx="8" fill="#ff8a1d"/><rect x="70" y="46" width="17" height="30" rx="8" fill="#ff8a1d"/><path d="M78 73c0 11-9 17-21 17H48" fill="none" stroke="#123b68" stroke-width="6" stroke-linecap="round"/><rect x="36" y="47" width="50" height="34" rx="12" fill="#ff8a1d"/><circle cx="50" cy="64" r="3.5" fill="#fff"/><circle cx="61" cy="64" r="3.5" fill="#fff"/><circle cx="72" cy="64" r="3.5" fill="#fff"/></svg></div><div class="fact-copy"><b>Teknik Destek</b><small>Proje sonrası da yanınızda olur, kesintisiz destek sunarız.</small></div></article>
 </div>
 </div></section>
-<section class="purpose"><div class="wrap purpose-grid"><article class="purpose-card mission"><div class="purpose-icon">◎</div><div><h3>Misyonumuz</h3><p>Markaların ihtiyaçlarına uygun, yaratıcı ve ölçülebilir dijital çözümler üretmek.</p></div></article><article class="purpose-card vision"><div class="purpose-icon">◉</div><div><h3>Vizyonumuz</h3><p>Türkiye’den ve uluslararası ölçekte tercih edilen, güvenilir bir kreatif stüdyo olmak.</p></div></article></div></section>
+<section class="purpose"><div class="wrap purpose-grid">
+<article class="purpose-card mission"><div class="purpose-icon"><svg viewBox="0 0 64 64" role="img" aria-label="Hedef ve ok illüstrasyonu"><circle cx="29" cy="35" r="21" fill="none" stroke="#1689d5" stroke-width="5"/><circle cx="29" cy="35" r="12" fill="none" stroke="#1689d5" stroke-width="4"/><circle cx="29" cy="35" r="4" fill="#1689d5"/><path d="M27 36 53 10m-13 1h13v13" fill="none" stroke="#1689d5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Misyonumuz</h3><p>Markaların dijital dünyada güçlü, görünür ve sürdürülebilir bir yapıya kavuşmasını sağlamak.</p></div></article>
+<article class="purpose-card vision"><div class="purpose-icon"><svg viewBox="0 0 64 64" role="img" aria-label="Göz illüstrasyonu"><path d="M4 32S15 14 32 14s28 18 28 18-11 18-28 18S4 32 4 32Z" fill="none" stroke="#f58220" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="32" r="10" fill="none" stroke="#f58220" stroke-width="5"/><circle cx="32" cy="32" r="4" fill="#f58220"/></svg></div><div><h3>Vizyonumuz</h3><p>Türkiye’nin önde gelen yaratıcı dijital stüdyolarından biri olarak, markalara global ölçekte değer katmak.</p></div></article>
+</div></section>
 <section class="values"><div class="wrap"><div class="values-head"><div><span class="section-label">DEĞERLERİMİZ</span><h2>Çalışma Prensiplerimiz</h2></div><p>Her projede benimsediğimiz ilkeler, birlikte çalışma biçimimizi ve ortaya koyduğumuz işin niteliğini belirler.</p></div><div class="values-grid">
 <article class="value-card"><div class="value-icon">◇</div><h3>Yaratıcılık</h3><p>Özgün fikirlerle markaya özel çözümler geliştiririz.</p></article>
 <article class="value-card"><div class="value-icon">⬡</div><h3>Güven</h3><p>Açık iletişim ve şeffaf iş birliği kurarız.</p></article>
