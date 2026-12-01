@@ -421,34 +421,16 @@ document.addEventListener('DOMContentLoaded', function () {
         analyticsToggle.focus();
     }
 
-    // Cookie settings controls must open the preference dialog, never navigate to the policy page.
+    // İletişim sayfasında tıklamayı ortak cagbas-cookie-consent.js bileşenine bırak.
+    // Diğer sayfalarda mevcut site çerez tercih penceresi aynen çalışmaya devam eder.
     document.addEventListener('click', function (event) {
         const control = event.target.closest('.cagbas-cookie-launcher, .footer-cookie-settings, [data-cookie-settings]');
         if (!control) return;
+        if (/\\/bize-ulasin\\.html$/.test(window.location.pathname)) {
+            return; // Event, ortak üç kategorili çerez panelinin dinleyicisine ulaşsın.
+        }
         event.preventDefault();
         event.stopPropagation();
-        if (/\/bize-ulasin\.html$/.test(window.location.pathname)) {
-            // İletişim sayfasında diğer sayfalardaki mevcut üç kategorili paneli doğrudan aç.
-            const sharedPanel = document.getElementById('cagbas-cookie-consent');
-            if (sharedPanel) {
-                const currentPreferences = window.CAGBASCookieConsent &&
-                    typeof window.CAGBASCookieConsent.read === 'function'
-                    ? window.CAGBASCookieConsent.read() : null;
-                const analytics = sharedPanel.querySelector('#cc-analytics');
-                const marketing = sharedPanel.querySelector('#cc-marketing');
-                if (analytics) analytics.checked = !!(currentPreferences && currentPreferences.analytics);
-                if (marketing) marketing.checked = !!(currentPreferences && currentPreferences.marketing);
-                sharedPanel.hidden = false;
-                sharedPanel.style.display = 'block';
-                if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
-                return;
-            }
-            if (window.CAGBASCookieConsent && typeof window.CAGBASCookieConsent.open === 'function') {
-                window.CAGBASCookieConsent.open();
-                if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
-                return;
-            }
-        }
         if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
         openPreferences();
     }, true);
