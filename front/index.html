@@ -2111,5 +2111,40 @@ body.mobile-nav-open{overflow:hidden!important}body[dir=rtl] .mobile-menu-links-
  html body .menu-container>.mobile-menu-container,html body .menu-container>.mobile-menu-links-wrapper{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;max-height:0!important;overflow:hidden!important}
 }
 </style>
+
+<style id="cagbas-blog-header-mobile-render">
+@media(max-width:767px){
+ .cb-blog-mobile-header{display:block!important;width:100%!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #eee9f2!important;box-shadow:0 6px 24px rgba(25,18,35,.045)!important;position:relative!important;z-index:1200!important}
+ .cb-blog-mobile-header__inner{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;width:100%!important;min-height:0!important;margin:0!important;padding:12px 18px 16px!important;box-sizing:border-box!important}
+ .cb-blog-mobile-header__logo{display:flex!important;align-items:center!important}
+ .cb-blog-mobile-header__logo img{display:block!important;width:116px!important;height:auto!important;max-height:44px!important;object-fit:contain!important}
+ .cb-blog-mobile-header__nav{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:10px 14px!important;width:100%!important;margin:0!important;padding:0!important}
+ .cb-blog-mobile-header__nav a{display:inline-block!important;color:#292432!important;font-family:Georgia,'Times New Roman',serif!important;font-size:12px!important;font-weight:700!important;line-height:1.8!important;letter-spacing:.01em!important;white-space:nowrap!important;text-decoration:none!important}
+ .cb-blog-mobile-header__nav a:hover{color:#8056a9!important}
+}
+@media(min-width:768px){.cb-blog-mobile-header{display:none!important}}
+</style>
+<script id="cagbas-blog-header-mobile-render-js">
+(function(){
+ function renderBlogStyleMobileHeader(){
+  if(window.innerWidth>767 || document.querySelector('.cb-blog-mobile-header')) return;
+  var old=document.querySelector('.menu-container');
+  if(!old || !old.parentNode) return;
+  var header=document.createElement('header');
+  header.className='cb-blog-mobile-header';
+  header.innerHTML='<div class="cb-blog-mobile-header__inner"><a class="cb-blog-mobile-header__logo" href="/" aria-label="ÇAĞBAŞ Ana Sayfa"><img src="/_assets/images/cagbas-logo.svg" width="116" alt="ÇAĞBAŞ"></a><nav class="cb-blog-mobile-header__nav" aria-label="Ana menü"><a href="/">Ana Sayfa</a><a href="/hakkimizda">Hakkımızda</a><a href="/hizmetlerimiz">Hizmetlerimiz</a><a href="/blog">Blog</a><a href="/bize-ulasin">İletişim</a></nav></div>';
+  old.parentNode.insertBefore(header,old);
+  old.style.setProperty('display','none','important');
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderBlogStyleMobileHeader,{once:true});
+ else renderBlogStyleMobileHeader();
+ window.addEventListener('resize',function(){
+  var h=document.querySelector('.cb-blog-mobile-header'),old=document.querySelector('.menu-container');
+  if(window.innerWidth<=767){renderBlogStyleMobileHeader();if(old)old.style.setProperty('display','none','important')}
+  else {if(h)h.remove();if(old)old.style.removeProperty('display')}
+ });
+})();
+</script>
+
 </body>
 </html>
