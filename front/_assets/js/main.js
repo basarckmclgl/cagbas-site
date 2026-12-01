@@ -347,6 +347,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // Hide the consent banner on Cloudflare Pages preview deployments only.
+    // Analytics remains denied by default; production consent UI is unchanged.
+    if (location.hostname.endsWith('.pages.dev')) {
+        return;
+    }
+
     let banner = document.querySelector('.cookie-container');
 
     if (!banner) {
