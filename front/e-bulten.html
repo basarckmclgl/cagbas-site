@@ -82,6 +82,8 @@ html body .langSelector {
 (function(){
  const form=document.getElementById('newsletterForm'); if(!form) return;
  const action=document.getElementById('newsletterAction');
+ const initialEmail=new URLSearchParams(location.search).get('email');
+ if(initialEmail){document.getElementById('newsletterEmail').value=initialEmail;}
  const email=document.getElementById('newsletterEmail');
  const button=form.querySelector('button[type="submit"]');
  const feedback=document.getElementById('newsletterFeedback');
