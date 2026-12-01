@@ -134,10 +134,10 @@
 <form id="contact-form" method="post">
 <div class="contact-form-grid">
 <div class="contact-field"><input type="text" id="FullName" name="FullName" placeholder="Ad Soyad *" aria-label="Ad Soyad" maxlength="100" required></div>
-<div class="contact-field"><input type="email" id="Email" name="Email" placeholder="E-posta *" aria-label="E-posta" maxlength="100" required></div>
-<div class="contact-field"><input type="tel" id="Phone" name="Phone" placeholder="Telefon (isteğe bağlı)" aria-label="Telefon" maxlength="100"></div>
+<div class="contact-field"><input type="email" id="Email" name="Email" placeholder="E-posta *" aria-label="E-posta" maxlength="254" required></div>
+<div class="contact-field"><input type="tel" id="Phone" name="Phone" placeholder="Telefon (isteğe bağlı)" aria-label="Telefon" maxlength="40"></div>
 <div class="contact-field"><select id="Subject" name="Subject" aria-label="Konu seçin" required><option value="">Konu Seçin *</option><option>Web Tasarım</option><option>Grafik Tasarım</option><option>Sosyal Medya Yönetimi</option><option>Dijital Pazarlama</option><option>İş Birliği</option><option>Diğer</option></select></div>
-<div class="contact-field full"><textarea id="Message" name="Message" placeholder="Projenizden ve ihtiyaçlarınızdan bahsedin... *" aria-label="Mesajınız" maxlength="1000" required></textarea></div>
+<div class="contact-field full"><textarea id="Message" name="Message" maxlength="1000" placeholder="Projenizden ve ihtiyaçlarınızdan bahsedin... *" aria-label="Mesajınız" maxlength="1000" required></textarea></div>
 </div>
 <label class="contact-consent"><input type="checkbox" id="contactConsent" required><span><a href="/yasal-bilgilendirme.html" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma Metni</a>'ni okudum. İletişim talebimin yanıtlanması amacıyla bilgilerimin işlenmesini kabul ediyorum.</span></label>
 <button class="contact-submit" type="submit">✉ &nbsp; Mesaj Gönder <span>→</span></button>
