@@ -581,8 +581,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { method: 'contact_form' });
             contactForm.reset();
-            if (typeof _success === 'function') _success(result.message || 'Mesajınız alındı.');
-            else alert(result.message || 'Mesajınız alındı.');
+            const successMessage = result.emailNotification === 'sent'
+                ? (result.message || 'Mesajınız başarıyla gönderildi.')
+                : (result.error || 'Mesajınız alındı ancak e-posta bildirimi gönderilemedi.');
+            if (typeof _success === 'function') _success(successMessage);
+            else alert(successMessage);
         } catch (error) {
             if (typeof _error === 'function') _error(error.message || 'Bir hata oluştu.');
             else alert(error.message || 'Bir hata oluştu.');
