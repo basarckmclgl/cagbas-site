@@ -32,7 +32,7 @@ export async function onRequestPost({ request, env }) {
   const subject = String(data.subject || "").trim();
   const message = String(data.message || "").trim();
 
-  if (!fullName || !email || !phone || !subject || !message) {
+  if (!fullName || !email || !subject || !message) {
     return json({ error: "Lütfen tüm alanları doldurun." }, 400);
   }
   if (fullName.length > 100 || email.length > 254 || phone.length > 40 || subject.length > 100 || message.length > 1000) {
@@ -67,7 +67,7 @@ export async function onRequestPost({ request, env }) {
       "",
       "Ad Soyad: " + fullName,
       "E-posta: " + email,
-      "Telefon: " + phone,
+      "Telefon: " + (phone || "Belirtilmedi"),
       "Konu: " + subject,
       "",
       "Mesaj:",
@@ -77,7 +77,7 @@ export async function onRequestPost({ request, env }) {
       "<h2>ÇAĞBAŞ web sitesi iletişim formu</h2>" +
       "<p><strong>Ad Soyad:</strong> " + safeName + "</p>" +
       "<p><strong>E-posta:</strong> " + safeEmail + "</p>" +
-      "<p><strong>Telefon:</strong> " + safePhone + "</p>" +
+      "<p><strong>Telefon:</strong> " + (safePhone || "Belirtilmedi") + "</p>" +
       "<p><strong>Konu:</strong> " + safeSubject + "</p>" +
       "<p><strong>Mesaj:</strong><br>" + safeMessage + "</p>"
   };
