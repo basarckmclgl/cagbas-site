@@ -426,8 +426,8 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function (event) {
         const control = event.target.closest('.cagbas-cookie-launcher, .footer-cookie-settings, [data-cookie-settings]');
         if (!control) return;
-        if (/\/bize-ulasin\.html$/.test(window.location.pathname)) {
-            return; // Event, ortak üç kategorili çerez panelinin dinleyicisine ulaşsın.
+        if (document.getElementById('contact-use-shared-cookie-panel')) {
+            return; // İletişim sayfasında ortak çerez panelinin tıklama dinleyicisine bırak.
         }
         event.preventDefault();
         event.stopPropagation();
