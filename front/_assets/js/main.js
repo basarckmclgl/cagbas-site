@@ -347,11 +347,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Hide the consent banner on Cloudflare Pages preview deployments only.
-    // Analytics remains denied by default; production consent UI is unchanged.
-    if (location.hostname.endsWith('.pages.dev')) {
-        return;
-    }
+    // Preview'de banner gösterilmez; footer'daki Çerez Ayarları düğmesi tercih penceresini açar.
+    const isPreviewDeployment = location.hostname.endsWith('.pages.dev');
 
     let banner = document.querySelector('.cookie-container');
 
@@ -412,7 +409,7 @@ document.addEventListener('DOMContentLoaded', function () {
             disableAnalytics();
         }
     } else {
-        banner.hidden = false;
+        banner.hidden = isPreviewDeployment;
         launcher.hidden = true;
         disableAnalytics();
     }
@@ -425,6 +422,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     launcher.addEventListener('click', openPreferences);
+    document.querySelectorAll('.footer-cookie-settings').forEach(function (button) {
+        button.addEventListener('click', openPreferences);
+    });
 
     banner.querySelector('.cookie-accept').addEventListener('click', function () {
         saveConsent(true);
