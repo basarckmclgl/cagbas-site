@@ -421,9 +421,19 @@ document.addEventListener('DOMContentLoaded', function () {
         analyticsToggle.focus();
     }
 
-    launcher.addEventListener('click', openPreferences);
-    document.querySelectorAll('.footer-cookie-settings').forEach(function (button) {
-        button.addEventListener('click', openPreferences);
+    // Cookie settings controls must open the preference dialog, never navigate to the policy page.
+    document.addEventListener('click', function (event) {
+        const control = event.target.closest('.cagbas-cookie-launcher, .footer-cookie-settings, [data-cookie-settings]');
+        if (!control) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+        openPreferences();
+    }, true);
+
+    launcher.addEventListener('click', function (event) {
+        event.preventDefault();
+        openPreferences();
     });
 
     banner.querySelector('.cookie-accept').addEventListener('click', function () {
