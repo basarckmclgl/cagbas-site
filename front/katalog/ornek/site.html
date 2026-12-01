@@ -38,7 +38,7 @@ const sectors={
 "gida":{name:"Gıda & Üretim",brand:"ORIGIN FOOD",tag:"DOĞALLIKTAN GELEN LEZZET",hero:"İyi gıda, özenli üretimle başlar.",desc:"Gıda üretimi, kalite yönetimi ve tedarik süreçlerinde güvenilir çözümler.",services:["Gıda üretim süreçleri","Kalite ve hijyen yönetimi","Tedarik ve dağıtım"],about:"Ürün güvenliği, izlenebilirlik ve kalite standartlarını üretimin her aşamasında önceliklendiriyoruz.",color:"#9a6134",accent:"#d9b75d"},
 "moda-tekstil":{name:"Moda & Tekstil",brand:"ATELIER NOIR",tag:"STİLİNİZİ KENDİ İMZANIZLA TAŞIYIN",hero:"Kumaştan forma, fikirden koleksiyona.",desc:"Moda tasarımı, tekstil üretimi ve özgün koleksiyon geliştirme çözümleri.",services:["Koleksiyon tasarımı","Tekstil üretim danışmanlığı","Marka ve stil geliştirme"],about:"Yaratıcı tasarımı, malzeme bilgisini ve üretim kalitesini bir araya getirerek özgün koleksiyonlar geliştiriyoruz.",color:"#7b435b",accent:"#d7ad83"}
 };
-const slug=location.pathname.split("/").filter(Boolean).slice(-2,-1)[0]||"saglik";
+const slug=new URLSearchParams(location.search).get("sector")||location.pathname.split("/").filter(Boolean).slice(-2,-1)[0]||"saglik";
 const d=sectors[slug]||sectors.saglik;document.documentElement.style.setProperty("--brand",d.color);document.documentElement.style.setProperty("--accent",d.accent);
 const pages=[["home","Ana Sayfa"],["about","Hakkımızda"],["services","Hizmetlerimiz"],["contact","İletişim"]];
 const page=new URLSearchParams(location.search).get("page")||"home";const current=pages.find(p=>p[0]===page)?page:"home";
