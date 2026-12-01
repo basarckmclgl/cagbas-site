@@ -4871,3 +4871,6 @@ section.cagbas-site-footer-content > .cagbas-footer-bottom{
   text-align:center!important;
   direction:ltr!important;
 }
+
+/* Floating cookie-settings launcher is removed site-wide; footer preference control and consent dialog remain available. */
+.cagbas-cookie-launcher{display:none!important}
