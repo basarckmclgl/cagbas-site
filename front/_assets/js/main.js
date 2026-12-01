@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function (event) {
         const control = event.target.closest('.cagbas-cookie-launcher, .footer-cookie-settings, [data-cookie-settings]');
         if (!control) return;
-        if (/\\/bize-ulasin\\.html$/.test(window.location.pathname)) {
+        if (/\/bize-ulasin\.html$/.test(window.location.pathname)) {
             return; // Event, ortak üç kategorili çerez panelinin dinleyicisine ulaşsın.
         }
         event.preventDefault();
