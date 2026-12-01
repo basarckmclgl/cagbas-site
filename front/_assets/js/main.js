@@ -427,7 +427,17 @@ document.addEventListener('DOMContentLoaded', function () {
         const control = event.target.closest('.cagbas-cookie-launcher, .footer-cookie-settings, [data-cookie-settings]');
         if (!control) return;
         if (document.getElementById('contact-use-shared-cookie-panel')) {
-            return; // İletişim sayfasında ortak çerez panelinin tıklama dinleyicisine bırak.
+            // İletişim sayfasında aynı ortak çerez tercih panelini doğrudan aç.
+            event.preventDefault();
+            event.stopPropagation();
+            if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+            if (window.CAGBASCookieConsent && typeof window.CAGBASCookieConsent.open === 'function') {
+                window.CAGBASCookieConsent.open();
+            } else {
+                const sharedPanel = document.getElementById('cagbas-cookie-consent');
+                if (sharedPanel) sharedPanel.hidden = false;
+            }
+            return;
         }
         event.preventDefault();
         event.stopPropagation();
