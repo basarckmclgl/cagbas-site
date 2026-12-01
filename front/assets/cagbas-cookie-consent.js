@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const KEY='cagbas_cookie_preferences_v1';
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){return null}};
-const save=analytics=>{try{localStorage.setItem(KEY,JSON.stringify({necessary:true,analytics,marketing:false,updatedAt:new Date().toISOString()}))}catch(_){}};
+const save=(analytics,marketing)=>{try{localStorage.setItem(KEY,JSON.stringify({necessary:true,analytics,marketing,updatedAt:new Date().toISOString()}))}catch(_){}};
 const style=document.createElement('style');
 style.textContent=`
 #cagbas-cookie-consent{position:fixed;right:18px;bottom:18px;z-index:1000000;width:min(360px,calc(100vw - 28px));padding:19px 18px 16px;background:#fff;border:1px solid #e5e9ed;border-radius:12px;box-shadow:0 14px 45px #071c3526;color:#172b40;font:12px/1.55 Arial,sans-serif}
@@ -33,17 +33,18 @@ style.textContent=`
 `;
 document.head.appendChild(style);
 const panel=document.createElement('section');panel.id='cagbas-cookie-consent';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Çerez tercihleri');panel.setAttribute('aria-live','polite');
-panel.innerHTML='<div class="cc-head"><h2 class="cc-title">Çerez tercihleri</h2><button type="button" class="cc-close" aria-label="Kapat">×</button></div><p class="cc-copy">Zorunlu çerezler sitenin çalışması için gereklidir. Analitik çerezleri yalnızca izninizle kullanılır.</p><div class="cc-row"><div class="cc-row-copy"><span class="cc-row-title">Zorunlu çerezler</span><span class="cc-row-desc">Güvenlik ve temel site işlevleri için gereklidir; kapatılamaz.</span></div><input class="cc-required-state" type="checkbox" checked disabled aria-label="Zorunlu çerezler her zaman aktif"></div><div class="cc-row"><div class="cc-row-copy"><label class="cc-row-title" for="cc-analytics">Analitik çerezleri</label><span class="cc-row-desc">Ziyaret ve kullanım istatistiklerini Google Analytics ile ölçmemizi sağlar.</span></div><label class="cc-switch"><input id="cc-analytics" type="checkbox"><span></span></label></div><div class="cc-actions"><button type="button" class="cc-reject">Reddet</button><button type="button" class="cc-save">Tercihlerimi kaydet</button><button type="button" class="cc-accept">Tümünü kabul et</button></div><div class="cc-links"><a href="/yasal-bilgilendirme.html#cerezler">Çerez politikası</a><a href="/yasal-bilgilendirme.html">Gizlilik ve KVKK</a></div>';
+panel.innerHTML='<div class="cc-head"><h2 class="cc-title">Çerez tercihleri</h2><button type="button" class="cc-close" aria-label="Kapat">×</button></div><p class="cc-copy">Zorunlu çerezler sitenin çalışması için gereklidir. Analitik çerezleri yalnızca izninizle kullanılır.</p><div class="cc-row"><div class="cc-row-copy"><span class="cc-row-title">Zorunlu çerezler</span><span class="cc-row-desc">Güvenlik ve temel site işlevleri için gereklidir; kapatılamaz.</span></div><input class="cc-required-state" type="checkbox" checked disabled aria-label="Zorunlu çerezler her zaman aktif"></div><div class="cc-row"><div class="cc-row-copy"><label class="cc-row-title" for="cc-analytics">Analitik çerezleri</label><span class="cc-row-desc">Ziyaret ve kullanım istatistiklerini Google Analytics ile ölçmemizi sağlar.</span></div><label class="cc-switch"><input id="cc-analytics" type="checkbox"><span></span></label></div><div class="cc-row"><div class="cc-row-copy"><label class="cc-row-title" for="cc-marketing">Reklam / pazarlama çerezleri</label><span class="cc-row-desc">İlgi alanlarınıza uygun reklam ve kampanyaların sunulmasına yardımcı olur.</span></div><label class="cc-switch"><input id="cc-marketing" type="checkbox"><span></span></label></div><div class="cc-actions"><button type="button" class="cc-reject">Reddet</button><button type="button" class="cc-save">Tercihlerimi kaydet</button><button type="button" class="cc-accept">Tümünü kabul et</button></div><div class="cc-links"><a href="/yasal-bilgilendirme.html#cerezler">Çerez politikası</a><a href="/yasal-bilgilendirme.html">Gizlilik ve KVKK</a></div>';
 document.body.appendChild(panel);
 const analytics=panel.querySelector('#cc-analytics');
-const open=()=>{const current=read();analytics.checked=!!(current&&current.analytics);panel.hidden=false};
+const marketing=panel.querySelector('#cc-marketing');
+const open=()=>{const current=read();analytics.checked=!!(current&&current.analytics);marketing.checked=!!(current&&current.marketing);panel.hidden=false};
 const close=()=>{panel.hidden=true};
-const finish=value=>{save(value);close();window.dispatchEvent(new CustomEvent('cagbas:cookie-consent',{detail:{necessary:true,analytics:value,marketing:false}}))};
+const finish=(analyticsValue,marketingValue)=>{save(analyticsValue,marketingValue);close();window.dispatchEvent(new CustomEvent('cagbas:cookie-consent',{detail:{necessary:true,analytics:analyticsValue,marketing:marketingValue}}))};
 panel.querySelector('.cc-close').addEventListener('click',close);
-panel.querySelector('.cc-reject').addEventListener('click',()=>finish(false));
-panel.querySelector('.cc-save').addEventListener('click',()=>finish(analytics.checked));
-panel.querySelector('.cc-accept').addEventListener('click',()=>finish(true));
+panel.querySelector('.cc-reject').addEventListener('click',()=>{analytics.checked=false;marketing.checked=false;finish(false,false)});
+panel.querySelector('.cc-save').addEventListener('click',()=>finish(analytics.checked,marketing.checked));
+panel.querySelector('.cc-accept').addEventListener('click',()=>{analytics.checked=true;marketing.checked=true;finish(true,true)});
 document.addEventListener('click',e=>{if(e.target.closest('.footer-cookie-settings,[data-cookie-settings]')){e.preventDefault();open()}});
-const current=read();if(!current)open();else analytics.checked=!!current.analytics;
+const current=read();if(!current)open();else{analytics.checked=!!current.analytics;marketing.checked=!!current.marketing;}
 window.CAGBASCookieConsent={open,read};
 })();
