@@ -59,14 +59,14 @@ async function sendVerificationEmail(env, email, verifyUrl, unsubscribeUrl) {
     verifyUrl, "", "Bu talebi siz oluşturmadıysanız bu e-postayı yok sayabilirsiniz.", "",
     "E-bülten abonelik talebinizi iptal etmek için: " + unsubscribeUrl, "",
     "ÇAĞBAŞ Creative Studio"
-  ].join("\\n");
+  ].join("\n");
   return sendBrevoEmail(env, email, subject, htmlContent, textContent);
 }
 
 async function sendUnsubscribeConfirmationEmail(env, email, unsubscribeUrl) {
   const subject = "ÇAĞBAŞ e-bülten iptal talebiniz alındı – Onay gerekli";
   const htmlContent = '<!doctype html><html lang="tr"><body style="margin:0;padding:32px 16px;background:#f5f4f8;color:#24212b;font-family:Arial,sans-serif"><main style="max-width:560px;margin:0 auto;padding:36px;background:#fff;border-radius:16px"><p style="font-size:13px;letter-spacing:3px;color:#7750a8;font-weight:bold">ÇAĞBAŞ CREATIVE STUDIO</p><h1 style="font-size:25px">İptal talebinizi aldık</h1><p>ÇAĞBAŞ e-bülten aboneliğinizi iptal etme talebiniz bize ulaştı.</p><p><strong>Önemli:</strong> Aboneliğiniz henüz iptal edilmedi. İptal işlemini tamamlamak için aşağıdaki onay düğmesine basın.</p><p style="margin:28px 0"><a href="' + unsubscribeUrl + '" style="display:inline-block;padding:14px 22px;background:#7752a6;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">İptali onayla</a></p><p>Onay bağlantısını açtıktan sonra gelen sayfada “Abonelikten çıkışı onayla” düğmesine de basmanız gerekir.</p><p style="font-size:13px;color:#777">Bu talebi siz oluşturmadıysanız hiçbir işlem yapmayın; aboneliğiniz devam eder.</p></main></body></html>';
-  const textContent = "ÇAĞBAŞ e-bülten aboneliğinizi iptal etme talebiniz bize ulaştı.\\n\\nAboneliğiniz henüz iptal edilmedi. İptal işlemini tamamlamak için bu bağlantıyı açın ve gelen sayfada onay düğmesine basın:\\n" + unsubscribeUrl + "\\n\\nBu talebi siz oluşturmadıysanız e-postayı yok sayabilirsiniz.";
+  const textContent = "ÇAĞBAŞ e-bülten aboneliğinizi iptal etme talebiniz bize ulaştı.\\n\\nAboneliğiniz henüz iptal edilmedi. İptal işlemini tamamlamak için bu bağlantıyı açın ve gelen sayfada onay düğmesine basın:\\n" + unsubscribeUrl + "\n\nBu talebi siz oluşturmadıysanız e-postayı yok sayabilirsiniz.";
   return sendBrevoEmail(env, email, subject, htmlContent, textContent);
 }
 
