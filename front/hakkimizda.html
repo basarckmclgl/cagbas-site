@@ -55,6 +55,21 @@
 .purpose-card h3{font:800 17px/1.2 Manrope;color:#08294d;margin:0 0 5px}
 .purpose-card p{font:500 12px/1.45 "DM Sans",sans-serif;color:#183653;margin:0}
 @media(max-width:700px){.purpose{padding:14px 0 18px}.purpose-grid{grid-template-columns:1fr;gap:10px}.purpose-card{min-height:82px;padding:12px 15px;gap:13px;border-radius:17px}.purpose-icon,.purpose-icon svg{width:44px;height:44px}.purpose-icon{flex-basis:44px}.purpose-card h3{font-size:14px}.purpose-card p{font-size:10px}}
+
+/* Final reference-match: compact two-column mission/vision strip */
+.purpose{position:relative!important;padding:8px 0 10px!important;min-height:0!important;overflow:hidden!important;background:linear-gradient(90deg,#fff 0%,#f8fcff 50%,#fff 100%)!important}
+.purpose:before,.purpose:after{content:""!important;position:absolute!important;bottom:-34px!important;width:145px!important;height:88px!important;pointer-events:none!important;filter:none!important;z-index:0!important}
+.purpose:before{left:-82px!important;background:linear-gradient(35deg,#08a9e7,#b9edff)!important;transform:rotate(18deg)!important;border-radius:55%!important}
+.purpose:after{right:-82px!important;background:linear-gradient(35deg,#ff9d2a,#ffe1bd)!important;transform:rotate(-18deg)!important;border-radius:55%!important}
+.purpose-grid{position:relative!important;z-index:1!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:22px!important;align-items:center!important}
+.purpose-card{display:flex!important;align-items:center!important;gap:15px!important;min-height:94px!important;height:94px!important;padding:12px 20px!important;border-radius:20px!important;box-shadow:0 7px 16px rgba(20,57,90,.11)!important;border:1px solid rgba(255,255,255,.88)!important}
+.purpose-card.mission{background:linear-gradient(110deg,#d9f1ff,#bfe5fa)!important}
+.purpose-card.vision{background:linear-gradient(110deg,#fff0df,#ffe4c5)!important}
+.purpose-icon{width:48px!important;height:48px!important;flex:0 0 48px!important;display:grid!important;place-items:center!important;background:transparent!important;border-radius:0!important}
+.purpose-icon svg{width:46px!important;height:46px!important;filter:drop-shadow(0 2px 2px #18395b1a)!important}
+.purpose-card h3{font:800 17px/1.15 Manrope!important;color:#09294e!important;margin:0 0 5px!important}
+.purpose-card p{font:500 12px/1.4 "DM Sans",sans-serif!important;color:#183653!important;margin:0!important}
+@media(max-width:700px){.purpose{padding:10px 0 12px!important}.purpose-grid{grid-template-columns:1fr!important;gap:9px!important}.purpose-card{height:auto!important;min-height:78px!important;padding:10px 14px!important;gap:12px!important;border-radius:16px!important}.purpose-icon{width:42px!important;height:42px!important;flex-basis:42px!important}.purpose-icon svg{width:40px!important;height:40px!important}.purpose-card h3{font-size:14px!important}.purpose-card p{font-size:10px!important}}
 </style></head>
 <body id="top"><div class="topbar"></div>
 <header class="header"><div class="wrap nav"><a class="logo" href="/" aria-label="ÇAĞBAŞ ana sayfa"><img src="/_assets/images/cagbas-logo.svg" alt="ÇAĞBAŞ Creative Studio"></a>
