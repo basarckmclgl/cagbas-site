@@ -87,6 +87,21 @@
 .value-card p{font:500 10px/1.35 "DM Sans",sans-serif!important;color:#23334b!important;margin:0!important;max-width:150px}
 @media(max-width:800px){.values{padding:14px 0!important}.values-layout{grid-template-columns:145px minmax(0,1fr)!important}.values-title h2{font-size:18px!important}.value-card{padding:0 10px!important}.value-card h3{font-size:11px!important}.value-card p{font-size:9px!important}}
 @media(max-width:600px){.values-layout{grid-template-columns:1fr!important;gap:13px!important}.values-title{padding:0!important}.values-title h2 br{display:none}.values-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:14px!important}.value-card{padding:0 10px!important;min-height:65px!important}.value-card:nth-child(odd){border-left:0!important;padding-left:0!important}.value-icon{height:22px!important}.value-icon svg{width:21px!important;height:21px!important}}
+
+/* Match the vivid cyan/orange mission-vision strip from the supplied reference */
+.purpose{position:relative!important;isolation:isolate!important;padding:12px 0 13px!important;min-height:0!important;overflow:hidden!important;background:linear-gradient(90deg,#f7fcff 0%,#fff 48%,#fffaf4 100%)!important}
+.purpose:before,.purpose:after{content:""!important;position:absolute!important;bottom:-28px!important;width:210px!important;height:118px!important;pointer-events:none!important;z-index:-1!important;filter:none!important}
+.purpose:before{left:-104px!important;background:linear-gradient(135deg,#20c6f2 0%,#0796dc 58%,#d9f6ff 100%)!important;transform:rotate(15deg)!important;border-radius:0 80% 0 0!important;box-shadow:0 -8px 28px #27bdec44!important}
+.purpose:after{right:-104px!important;background:linear-gradient(225deg,#ffb13b 0%,#ff8416 58%,#fff0d9 100%)!important;transform:rotate(-15deg)!important;border-radius:80% 0 0 0!important;box-shadow:0 -8px 28px #ff9b2844!important}
+.purpose-grid{position:relative!important;z-index:1!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:22px!important;align-items:center!important}
+.purpose-card{display:flex!important;align-items:center!important;gap:15px!important;min-height:94px!important;height:94px!important;padding:12px 20px!important;border-radius:20px!important;box-shadow:0 9px 20px rgba(13,72,118,.16),inset 0 1px 0 #ffffffcc!important;border:1px solid #ffffffd9!important}
+.purpose-card.mission{background:linear-gradient(110deg,#c9edff 0%,#b5e2fa 55%,#d8f1ff 100%)!important}
+.purpose-card.vision{background:linear-gradient(110deg,#ffebd5 0%,#ffdfbd 55%,#fff0df 100%)!important}
+.purpose-icon{width:48px!important;height:48px!important;flex:0 0 48px!important;display:grid!important;place-items:center!important;background:transparent!important;border-radius:0!important}
+.purpose-icon svg{width:46px!important;height:46px!important;filter:drop-shadow(0 3px 3px #123d612c)!important}
+.purpose-card h3{font:800 17px/1.15 Manrope!important;color:#08294c!important;margin:0 0 5px!important}
+.purpose-card p{font:600 12px/1.4 "DM Sans",sans-serif!important;color:#173958!important;margin:0!important}
+@media(max-width:700px){.purpose{padding:10px 0 12px!important}.purpose:before,.purpose:after{width:120px!important;height:70px!important;bottom:-18px!important}.purpose:before{left:-70px!important}.purpose:after{right:-70px!important}.purpose-grid{grid-template-columns:1fr!important;gap:9px!important}.purpose-card{height:auto!important;min-height:78px!important;padding:10px 14px!important;gap:12px!important;border-radius:16px!important}.purpose-icon{width:42px!important;height:42px!important;flex-basis:42px!important}.purpose-icon svg{width:40px!important;height:40px!important}.purpose-card h3{font-size:14px!important}.purpose-card p{font-size:10px!important}}
 </style></head>
 <body id="top"><div class="topbar"></div>
 <header class="header"><div class="wrap nav"><a class="logo" href="/" aria-label="ÇAĞBAŞ ana sayfa"><img src="/_assets/images/cagbas-logo.svg" alt="ÇAĞBAŞ Creative Studio"></a>
