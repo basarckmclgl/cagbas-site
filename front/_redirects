@@ -1,4 +1,5 @@
-/e-bulten /e-bulten.html 200
+/e-bulten /e-bulten.html 301
+/e-bulten/ /e-bulten.html 301
 /ai-studio-yakinda.html /hizmetlerimiz.html 302
 /en/hizmetlerimiz-en /hizmetlerimiz 301
 /en/hizmetlerimiz-en.html /hizmetlerimiz 301
