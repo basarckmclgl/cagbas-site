@@ -142,6 +142,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (data.action && data.action !== "subscribe") return json({ error: "Geçersiz işlem seçildi." }, 400);
   if (data.marketingConsent !== true) return json({ error: "E-bülten gönderimi için onay gereklidir." }, 400);
+  if (!env.BREVO_API_KEY) return json({ error: "E-posta doğrulama hizmeti henüz yapılandırılmadı." }, 503);
 
   try {
     const existing = await env.DB.prepare("SELECT status FROM newsletter_subscribers WHERE email = ?").bind(email).first();
