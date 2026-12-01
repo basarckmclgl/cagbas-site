@@ -427,13 +427,29 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!control) return;
         event.preventDefault();
         event.stopPropagation();
-        if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
-        // İletişim sayfasında sitenin ortak üç kategorili çerez panelini kullan.
-        if (/\/bize-ulasin\.html$/.test(window.location.pathname) &&
-            window.CAGBASCookieConsent && typeof window.CAGBASCookieConsent.open === 'function') {
-            window.CAGBASCookieConsent.open();
-            return;
+        if (/\/bize-ulasin\.html$/.test(window.location.pathname)) {
+            // İletişim sayfasında diğer sayfalardaki mevcut üç kategorili paneli doğrudan aç.
+            const sharedPanel = document.getElementById('cagbas-cookie-consent');
+            if (sharedPanel) {
+                const currentPreferences = window.CAGBASCookieConsent &&
+                    typeof window.CAGBASCookieConsent.read === 'function'
+                    ? window.CAGBASCookieConsent.read() : null;
+                const analytics = sharedPanel.querySelector('#cc-analytics');
+                const marketing = sharedPanel.querySelector('#cc-marketing');
+                if (analytics) analytics.checked = !!(currentPreferences && currentPreferences.analytics);
+                if (marketing) marketing.checked = !!(currentPreferences && currentPreferences.marketing);
+                sharedPanel.hidden = false;
+                sharedPanel.style.display = 'block';
+                if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+                return;
+            }
+            if (window.CAGBASCookieConsent && typeof window.CAGBASCookieConsent.open === 'function') {
+                window.CAGBASCookieConsent.open();
+                if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+                return;
+            }
         }
+        if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
         openPreferences();
     }, true);
 
