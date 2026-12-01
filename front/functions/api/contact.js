@@ -17,7 +17,6 @@ function escapeHtml(value) {
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "İletişim kayıt sistemi henüz yapılandırılmadı." }, 503);
-  if (!env.BREVO_API_KEY) return json({ error: "E-posta hizmeti henüz yapılandırılmadı." }, 503);
   if (!(request.headers.get("content-type") || "").includes("application/json")) {
     return json({ error: "Geçersiz istek biçimi." }, 415);
   }
@@ -49,6 +48,14 @@ export async function onRequestPost({ request, env }) {
   } catch (error) {
     console.error("Contact database error:", error);
     return json({ error: "Mesajınız şu anda kaydedilemedi. Lütfen daha sonra tekrar deneyin." }, 500);
+  }
+
+  if (!env.BREVO_API_KEY) {
+    return json({
+      success: true,
+      emailNotification: "not_configured",
+      error: "Mesajınız kaydedildi ancak e-posta bildirimi henüz yapılandırılmadı."
+    }, 201);
   }
 
   const safeName = escapeHtml(fullName);
