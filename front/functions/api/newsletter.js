@@ -73,11 +73,16 @@ async function sendUnsubscribeConfirmationEmail(env, email, unsubscribeUrl) {
 async function enforceRequestSecurity(request, env, scope, limit, windowMs) {
   const origin = request.headers.get("origin");
   const allowedOrigins = new Set(["https://cagbas.com", "https://www.cagbas.com", "https://cagbas-site.pages.dev"]);
-  let isAllowedPreviewOrigin = false;
-  if (normalizedOrigin) { try { const parsed = new URL(normalizedOrigin); isAllowedPreviewOrigin = parsed.protocol === "https:" && (parsed.hostname === "cagbas-site.pages.dev" || parsed.hostname.endsWith(".cagbas-site.pages.dev")); } catch {} }
   let normalizedOrigin = null;
   if (origin) {
     try { normalizedOrigin = new URL(origin).origin; } catch { normalizedOrigin = ""; }
+  }
+  let isAllowedPreviewOrigin = false;
+  if (normalizedOrigin) {
+    try {
+      const parsed = new URL(normalizedOrigin);
+      isAllowedPreviewOrigin = parsed.protocol === "https:" && (parsed.hostname === "cagbas-site.pages.dev" || parsed.hostname.endsWith(".cagbas-site.pages.dev"));
+    } catch {}
   }
   if (origin && !allowedOrigins.has(normalizedOrigin) && !isAllowedPreviewOrigin) {
     console.warn("Newsletter request rejected: unexpected Origin", origin);
