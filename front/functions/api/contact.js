@@ -1,6 +1,6 @@
 const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
-const SENDER_EMAIL = "cagbas.2026@gmail.com";
-const RECIPIENT_EMAIL = "cagbas.2026@gmail.com";
+const SENDER_EMAIL = "basarcekmecelioglu@cagbas.com";
+const RECIPIENT_EMAIL = "basarcekmecelioglu@cagbas.com";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
