@@ -30,7 +30,7 @@ async function sendBrevoEmail(env, to, subject, htmlContent, textContent) {
       "content-type": "application/json"
     },
     body: JSON.stringify({
-      sender: { name: "ÇAĞBAŞ Creative Studio", email: "cagbas.2026@gmail.com" },
+      sender: { name: "ÇAĞBAŞ Creative Studio", email: "basarcekmecelioglu@cagbas.com" },
       to: [{ email: to }],
       subject,
       htmlContent,
