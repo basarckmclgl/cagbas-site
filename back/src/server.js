@@ -183,7 +183,7 @@ app.post('/send-email', (req, res) => {
 
     let mailOptions = {
         from: Email,
-        to: 'cagbas.2026@gmail.com',
+        to: 'basarcekmecelioglu@cagbas.com',
         //cc:'firmanın ikinci maili veya sahibinin maili yazılabilir. ikinci alıcı.',
         subject: `Yeni İletişim Formu: ${Subject}`,
         text: `İsim Soyisim: ${FullName}\nEmail: ${Email}\nTelefon: ${Phone}\n\nMesaj:\n${Message}`
