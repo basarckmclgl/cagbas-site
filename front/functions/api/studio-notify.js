@@ -30,7 +30,7 @@ async function ensureTable(env) {
 
 async function sendBrevo(env, email, subject, htmlContent, textContent) {
   if (!env.BREVO_API_KEY) throw new Error("Brevo API key is not configured.");
-  const senderEmail = env.BREVO_SENDER_EMAIL || "cagbas.2026@gmail.com";
+  const senderEmail = env.BREVO_SENDER_EMAIL || "basarcekmecelioglu@cagbas.com";
   const senderName = env.BREVO_SENDER_NAME || BRAND;
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
