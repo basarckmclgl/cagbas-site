@@ -20,8 +20,8 @@ function escapeHtml(value) {
 }
 
 const ALLOWED_ORIGINS = new Set(["https://cagbas.com", "https://www.cagbas.com"]);
-const RECIPIENT_EMAIL = "cagbas.2026@gmail.com";
-const SENDER_EMAIL = "cagbas.2026@gmail.com";
+const RECIPIENT_EMAIL = "basarcekmecelioglu@cagbas.com";
+const SENDER_EMAIL = "basarcekmecelioglu@cagbas.com";
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "Proje talep sistemi şu anda kullanılamıyor." }, 503);
