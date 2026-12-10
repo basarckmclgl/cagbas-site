@@ -95,11 +95,50 @@ main#toolbox{padding:66px 0 80px;background:linear-gradient(180deg,#f3f7fb 0,#ff
 .panel-main .field textarea{min-height:82px}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr;min-height:unset}.hero-copy{padding:58px 0 10px}.hero-visual{min-height:350px}.hero-laptop{width:min(520px,85%)}.hero-stats{right:1%;top:35px}.brief-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.hero-grid{width:calc(100% - 36px)}.hero h1{font-size:42px}.hero-visual{min-height:270px}.hero-laptop{width:88%;transform:translateY(12px) rotate(-2deg)}.hero-stats{top:12px;right:-4px;gap:6px}.hero-stats .stat{min-width:100px;padding:8px 10px}.hero-stats .stat span{font-size:9px}.tabs{grid-template-columns:1fr}.tab{justify-content:flex-start;padding:12px 15px}.panel-main .fields{grid-template-columns:1fr}.panel-main .field.full,.panel-main .form-section-label{grid-column:auto}main#toolbox{padding-top:42px}}
+
+/* Distinct editorial identity for Brief — deliberately not a homepage clone */
+.brief-hero{padding:0!important;min-height:530px;overflow:hidden;color:#102944!important;background:#f2f0e9!important;position:relative;isolation:isolate}
+.brief-hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#10294408 1px,transparent 1px),linear-gradient(90deg,#10294408 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,#000,transparent 88%)}
+.brief-hero:after{content:"";position:absolute;z-index:-1;width:440px;height:440px;border-radius:50%;right:9%;top:50%;transform:translateY(-50%);background:#f5a04a1c;filter:blur(3px)}
+.brief-hero-inner{width:min(1160px,calc(100% - 48px));min-height:530px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.brief-hero-copy{padding:68px 0 55px;max-width:570px}
+.brief-overline{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:900;letter-spacing:2.2px;color:#6e7880}
+.brief-overline span{width:26px;height:2px;background:#f0782e}
+.brief-hero h1{font:800 clamp(54px,6.4vw,82px)/.96 Manrope,sans-serif;letter-spacing:-4px;color:#0a2948;margin:26px 0 20px}
+.brief-hero h1 i{font-style:normal;color:#ef762e}
+.brief-hero-copy>p{max-width:450px;color:#596b7a;font-size:15px;line-height:1.9}
+.brief-start{display:inline-flex;align-items:center;gap:35px;margin-top:22px;padding:14px 19px;border-radius:5px;background:#0a2948;color:#fff;text-decoration:none;font-size:12px;font-weight:800;box-shadow:7px 7px 0 #f0782e}
+.brief-start b{font-size:19px;color:#ffad55}
+.brief-proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:48px;padding-top:17px;border-top:1px solid #cdd1cf}
+.brief-proof span{font-size:8px;letter-spacing:1.2px;font-weight:900;color:#77838a}
+.brief-hero-art{height:430px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;border-radius:50%;border:1px solid #0a294833}
+.orbit-outer{width:390px;height:390px;border-style:dashed;transform:rotate(-22deg)}
+.orbit-inner{width:280px;height:280px;border:1px solid #f0782e;box-shadow:0 0 0 18px #f0782e0b,0 0 0 55px #0a294807}
+.orbit-core{width:170px;height:170px;border-radius:50%;background:#0a2948;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;box-shadow:0 25px 55px #0a29482b;transform:rotate(-8deg)}
+.orbit-core span{font:800 48px Manrope;letter-spacing:-5px;color:#ff9b48}
+.orbit-core small{text-align:center;font-size:8px;line-height:1.5;letter-spacing:2px;color:#dbe5ec}
+.orbit-label{position:absolute;display:flex;align-items:center;gap:15px;padding:12px 15px;background:#fff;border:1px solid #e1e2dc;box-shadow:0 9px 22px #0a294410;font-size:9px;letter-spacing:1.4px;font-weight:900;color:#183653}
+.orbit-label b{font-size:16px;color:#ef762e}
+.label-top{top:40px;left:13%}.label-right{right:0;top:48%}.label-bottom{bottom:35px;left:17%}
+.orbit-index{position:absolute;right:10%;bottom:15px;font:800 32px Manrope;color:#0a2948}.orbit-index span{font-size:12px;color:#ef762e;margin:0 4px}
+.orbit-cross{position:absolute;color:#ef762e;font-size:22px}.cross-a{top:55px;right:22%}.cross-b{bottom:75px;right:15%;font-size:17px}
+main#toolbox,main.wrap{background:#f8f9fa;padding-top:58px}
+.intro{text-align:left;max-width:1120px;margin-bottom:22px}.intro h2{font-size:34px;letter-spacing:-1.3px}.intro p{max-width:700px}
+.tabs{justify-content:flex-start;width:100%;margin:24px 0 0;padding:0;border:0;background:transparent;box-shadow:none;gap:0}
+.tab{border-radius:0!important;border:0!important;border-bottom:2px solid #dce2e6!important;background:transparent!important;color:#607182!important;padding:15px 22px!important;box-shadow:none!important;font-size:12px!important}
+.tab[aria-selected="true"]{color:#ef762e!important;border-bottom:2px solid #ef762e!important;box-shadow:none!important}
+.panel.featured-panel{border-radius:0 0 18px 18px;border:1px solid #e1e6e9;border-top:0;box-shadow:0 20px 50px #122b420d;background:#fff}
+.brief-layout{gap:32px}.panel-main .panel-heading{border-bottom:1px solid #e8ecef;padding-bottom:17px}.panel-icon{border-radius:5px;background:#0a2948;color:#ffad55}
+.form-section-label>span{border-radius:4px;background:#fff0e4;color:#e86f2c}
+.brief-aside{gap:14px}.aside-feature,.aside-benefits{border-radius:5px;box-shadow:none;background:#f5f4ef;border-color:#e8e5dc}.aside-foot{border-radius:5px}
+@media(max-width:850px){.brief-hero-inner{grid-template-columns:1fr;gap:0;padding-top:15px}.brief-hero-copy{padding:45px 0 10px}.brief-hero-art{height:340px}.orbit-outer{width:300px;height:300px}.orbit-inner{width:220px;height:220px}.orbit-core{width:135px;height:135px}.orbit-core span{font-size:40px}.label-top{left:7%;top:10px}.label-bottom{left:8%;bottom:15px}.label-right{right:3%;top:48%}}
+@media(max-width:560px){.brief-hero-inner{width:calc(100% - 36px)}.brief-hero h1{font-size:56px;letter-spacing:-3px}.brief-proof{gap:10px}.brief-proof span{font-size:7px}.brief-hero-art{height:290px}.orbit-outer{width:255px;height:255px}.orbit-inner{width:185px;height:185px}.orbit-core{width:115px;height:115px}.orbit-core span{font-size:34px}.orbit-label{padding:9px 10px;font-size:8px}.label-top{left:0}.label-bottom{left:0}.label-right{right:0}.orbit-index{right:4%;font-size:25px}.intro h2{font-size:28px}}
 </style>
 </head>
 <body>
 <header class="header"><div class="wrap nav"><a class="logo" href="/" aria-label="ÇAĞBAŞ ana sayfa"><img src="/_assets/images/cagbas-logo.svg" alt="ÇAĞBAŞ Creative Studio"></a><nav class="navlinks" id="navLinks" aria-label="Ana menü"><a href="/">Ana Sayfa</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/hizmetlerimiz.html">Hizmetlerimiz</a><a href="/katalog.html">Katalog</a><a href="/blog.html">Blog</a><a href="/bize-ulasin.html">İletişim</a><a class="active nav-tools-link" href="/ucretsiz-dijital-araclar.html" aria-current="page">Brief ↗</a></nav><div class="nav-actions"><a class="primary-btn" href="/bize-ulasin.html">Proje Başlat <span>→</span></a><button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false">☰</button></div></div></header>
-<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="kicker">ÇAĞBAŞ · DİJİTAL ÇALIŞMA ALANI</span><h1>Fikrinizi <span>güçlü bir</span><br>dijital projeye dönüştürün.</h1><p>Projenizi doğru tanımlayın, içeriklerinizi planlayın ve yayına hazırlanın. İhtiyacınız olan araçlar tek bir yerde.</p><div class="hero-buttons"><a class="primary-btn" href="#toolbox">Araçları Keşfet <span>↓</span></a><a class="outline-btn" href="#panel-brief">Brief Oluştur <span>↗</span></a></div></div><div class="hero-visual"><div class="hero-laptop"><div class="laptop-screen"><div class="screen-brand"><strong>ÇAĞBAŞ</strong><span>Planla · Üret · Geliştir</span></div></div><div class="laptop-base"></div></div><div class="hero-stats"><div class="stat"><b>✦</b><span>Proje<br>Briefi</span></div><div class="stat"><b>▦</b><span>İçerik<br>Takvimi</span></div><div class="stat"><b>↗</b><span>SEO<br>Kontrolü</span></div></div></div></div></section>
+<section class="hero brief-hero"><div class="wrap brief-hero-inner"><div class="brief-hero-copy"><div class="brief-overline"><span></span> ÇAĞBAŞ / STRATEJİ VE ÜRETİM</div><h1>Önce fikri<br><i>netleştirelim.</i></h1><p>İyi bir dijital iş, doğru sorularla başlar. Projenizin ihtiyaçlarını tanımlayın; planınızı oluşturun ve sonraki adımı güvenle atın.</p><a class="brief-start" href="#toolbox">Çalışma alanına geç <b>↘</b></a><div class="brief-proof"><span>01 — TANIMLA</span><span>02 — PLANLA</span><span>03 — YAYINA HAZIRLA</span></div></div><div class="brief-hero-art" aria-hidden="true"><div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div><div class="orbit-core"><span>CB</span><small>CREATIVE<br>PROCESS</small></div><div class="orbit-label label-top">STRATEJİ <b>↗</b></div><div class="orbit-label label-right">TASARIM <b>✳</b></div><div class="orbit-label label-bottom">GELİŞİM <b>＋</b></div><div class="orbit-index">01<span>/</span>03</div><div class="orbit-cross cross-a">＋</div><div class="orbit-cross cross-b">✳</div></div></div></section>
 <main class="wrap">
 <div class="intro"><h2>İşinizi kolaylaştıran araçlar</h2><p>Her araç belirli bir iş adımını tamamlamaya yardımcı olur. Alanları doldurun, sonucu oluşturun ve kendi çalışma dosyanıza kaydedin.</p></div>
 <div class="tabs" role="tablist" aria-label="Dijital araçlar">
