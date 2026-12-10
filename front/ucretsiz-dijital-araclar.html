@@ -197,7 +197,7 @@ footer.footer>.wrap{display:block;width:min(1200px,calc(100% - 48px));margin:0 a
 <div class="field"><label for="socialBrand">Marka / işletme adı</label><input id="socialBrand" placeholder="Marka adı"></div>
 <div class="field"><label for="socialSector">Sektör</label><input id="socialSector" placeholder="Örn. Yerel perakende"></div>
 <div class="field"><label for="socialGoal">Bu ayın iletişim hedefi</label><select id="socialGoal"><option>Marka bilinirliği</option><option>Ürün veya hizmet talebi</option><option>Topluluk ve etkileşim</option><option>Uzmanlık ve güven oluşturma</option></select></div>
-<div class="field"><label for="socialFrequency">Haftalık yayın sayısı</label><select id="socialFrequency"><option value="3">3 paylaşım</option><option value="4">4 paylaşım</option><option value="5">5 paylaşım</option></select></div>
+<div class="field"><label for="socialFrequency">Haftalık yayın sayısı</label><select id="socialFrequency"><option value="3">3 paylaşım</option><option value="4">4 paylaşım</option><option value="5">5 paylaşım</option></select></div><div class="field"><label for="socialStartDate">Takvim başlangıç tarihi</label><input id="socialStartDate" type="date"></div>
 </div><div class="actions"><button class="btn" type="button" id="makeCalendar">Takvimi oluştur</button></div><div class="result" id="calendarResult" aria-live="polite"></div>
 </section>
 <section class="panel" id="panel-seo" role="tabpanel" aria-labelledby="tab-seo" hidden>
@@ -286,41 +286,72 @@ footer.footer>.wrap{display:block;width:min(1200px,calc(100% - 48px));margin:0 a
   });
 
   const topics = [
-    'Müşterilerin sık sorduğu bir soruya yanıt',
-    'Hizmetinizin nasıl sunulduğunu adım adım anlatın',
-    'Sektörde sık yapılan bir hata ve çözümü',
-    'Ürün veya hizmet seçimi için karşılaştırma rehberi',
-    'Gerçek bir iş süreci veya örnek olay',
-    'Ekibinizin kullandığı pratik bir kontrol listesi',
-    'Sektörünüzden bir kavramı sade dille açıklayın',
-    'Müşteri yorumu veya sık sorulan sorular',
-    'Hizmet kapsamı ve teslim aşamalarını tanıtın',
-    'Bir ürünün / hizmetin kullanım alanlarını gösterin',
-    'Önceki içeriğin devamı veya derinleştirilmiş anlatımı',
-    'Ayın özeti ve takipçiye önerilen sonraki adım'
+    {name:'Müşterinin sık sorduğu bir soruyu yanıtlayın',format:'Carousel',purpose:'Eğitim',cta:'Sorunuzu yorumlara yazın'},
+    {name:'Hizmetinizin adım adım nasıl sunulduğunu gösterin',format:'Kısa video',purpose:'Güven',cta:'Süreci inceleyin'},
+    {name:'Sektörde sık yapılan bir hatayı ve çözümünü anlatın',format:'Carousel',purpose:'Uzmanlık',cta:'Kaydet ve ekibinizle paylaşın'},
+    {name:'Bir ürün veya hizmeti seçim ölçütleriyle karşılaştırın',format:'Carousel',purpose:'Karar desteği',cta:'İhtiyacınıza uygun seçeneği sorun'},
+    {name:'Gerçek bir iş sürecinden öğrenilenleri paylaşın',format:'Fotoğraf + açıklama',purpose:'Şeffaflık',cta:'Detayları öğrenmek için iletişime geçin'},
+    {name:'Kullanışlı bir kontrol listesi sunun',format:'Carousel',purpose:'Eğitim',cta:'Kontrol listesini kaydedin'},
+    {name:'Sektörünüzden bir kavramı sade dille açıklayın',format:'Tek görsel',purpose:'Uzmanlık',cta:'Aklınıza takılanı sorun'},
+    {name:'Sık gelen bir itirazı veya tereddüdü yanıtlayın',format:'Kısa video',purpose:'Güven',cta:'Sorunuzu bize iletin'},
+    {name:'Hizmet kapsamı ve teslim aşamalarını açıklayın',format:'Carousel',purpose:'Şeffaflık',cta:'Proje kapsamını konuşalım'},
+    {name:'Ürünün veya hizmetin kullanım alanlarını gösterin',format:'Fotoğraf + açıklama',purpose:'Ürün farkındalığı',cta:'Size uygun kullanım alanını keşfedin'},
+    {name:'Önceki bir konuyu daha derin bir örnekle tamamlayın',format:'Carousel',purpose:'Eğitim',cta:'Önceki içeriği de inceleyin'},
+    {name:'Ayın öne çıkan öğrenimlerini özetleyin',format:'Kısa video',purpose:'Topluluk',cta:'Sizin deneyiminiz ne?'},
+    {name:'Ürün veya hizmet seçerken bakılması gereken 3 ölçütü anlatın',format:'Carousel',purpose:'Karar desteği',cta:'Karar vermeden önce bize danışın'},
+    {name:'Sık yapılan bir yanlış bilginin doğrusunu açıklayın',format:'Tek görsel',purpose:'Uzmanlık',cta:'Bu bilgiyi paylaşın'},
+    {name:'Hazırlık veya üretim sürecinden kısa bir kesit gösterin',format:'Kısa video',purpose:'Şeffaflık',cta:'Daha fazlasını görmek için takip edin'},
+    {name:'Bir müşteri sorusunu adım adım çözüme dönüştürün',format:'Carousel',purpose:'Eğitim',cta:'Kendi sorunuzu gönderin'},
+    {name:'Hizmet öncesi ve sonrası farkı ölçülebilir biçimde anlatın',format:'Carousel',purpose:'Değer gösterimi',cta:'İhtiyacınızı değerlendirelim'},
+    {name:'Ekibin veya işletmenin çalışma ilkesini tanıtın',format:'Fotoğraf + açıklama',purpose:'Marka bağı',cta:'Bizi daha yakından tanıyın'},
+    {name:'Bir kaynak, araç veya pratik yöntem önerin',format:'Tek görsel',purpose:'Fayda',cta:'Kaynağı kaydedin'},
+    {name:'Ay sonu soru-cevap ve sonraki ayın konu çağrısını yapın',format:'Story dizisi',purpose:'Etkileşim',cta:'Sonraki konu için oy verin'}
   ];
-  const days = ['Pazartesi','Çarşamba','Cuma','Cumartesi','Pazar'];
+  const dayNames = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+  const csvCell = value => '"' + String(value ?? '').replace(/"/g,'""') + '"';
   $('makeCalendar').addEventListener('click', () => {
     const brand = value('socialBrand') || 'Markanız';
     const sector = value('socialSector') || 'sektörünüz';
     const goal = value('socialGoal');
     const frequency = Number(value('socialFrequency') || 3);
-    const items = [];
+    const startValue = value('socialStartDate');
+    const startDate = startValue ? new Date(startValue + 'T12:00:00') : new Date();
+    if (!startValue) {
+      const day = startDate.getDay();
+      startDate.setDate(startDate.getDate() + ((8 - day) % 7 || 7));
+    }
+    const goalCTA = {
+      'Marka bilinirliği':'Markayı tanımaya ve profili incelemeye davet edin',
+      'Ürün veya hizmet talebi':'İhtiyacı ve uygun çözümü konuşmaya davet edin',
+      'Topluluk ve etkileşim':'Soru sorun, yorum ve deneyim isteyin',
+      'Uzmanlık ve güven oluşturma':'Kaydedilebilir bilgi ve kanıtlanabilir süreç paylaşın'
+    }[goal] || 'Kullanıcıyı bir sonraki anlamlı adıma davet edin';
+    const rows = [];
     for (let week = 0; week < 4; week++) {
       for (let post = 0; post < frequency; post++) {
         const index = week * frequency + post;
-        items.push('<li><strong>Hafta ' + (week + 1) + ' · ' + days[post] +
-          ':</strong> ' + topics[index % topics.length] +
-          '<br><span class="muted">' + escapeHTML(sector) +
-          ' sektöründen gerçek bir örnekle geliştirin.</span></li>');
+        const topic = topics[(week * 5 + post) % topics.length];
+        const date = new Date(startDate);
+        date.setDate(startDate.getDate() + week * 7 + Math.round(post * 6 / Math.max(1, frequency - 1)));
+        const dateText = date.toLocaleDateString('tr-TR');
+        const dayText = dayNames[(date.getDay() + 6) % 7];
+        rows.push({week:week+1,date:dateText,day:dayText,topic:topic.name,format:topic.format,purpose:topic.purpose,cta:goalCTA,sector,brand});
       }
     }
+    const html = rows.map(row => '<li><strong>Hafta ' + row.week + ' · ' + row.date + ' · ' + row.day + '</strong><br>' +
+      escapeHTML(row.topic) + '<br><span class="muted">Format: ' + escapeHTML(row.format) +
+      ' · Amaç: ' + escapeHTML(row.purpose) + ' · Sektör uyarlaması: ' + escapeHTML(sector) +
+      '<br>CTA: ' + escapeHTML(row.cta) + '</span></li>').join('');
+    const csv = [['Hafta','Tarih','Gün','Marka','Sektör','İçerik konusu','Format','İçerik amacı','CTA'],
+      ...rows.map(row => [row.week,row.date,row.day,row.brand,row.sector,row.topic,row.format,row.purpose,row.cta])]
+      .map(row => row.map(csvCell).join(';')).join('\r\n');
     $('calendarResult').innerHTML =
       '<h3>' + escapeHTML(brand) + ' · 4 haftalık içerik takvimi</h3>' +
-      '<p><strong>Hedef:</strong> ' + escapeHTML(goal) +
-      ' · <strong>Yayın sıklığı:</strong> Haftada ' + frequency +
-      ' paylaşım · <strong>Toplam:</strong> ' + items.length + ' içerik</p><ol>' +
-      items.join('') + '</ol><p class="muted">Bu takvim bir başlangıç taslağıdır. Yayınlamadan önce konu ve örnekleri işletmenizin gerçek bilgilerine göre düzenleyin.</p>';
+      '<p><strong>Hedef:</strong> ' + escapeHTML(goal) + ' · <strong>Sıklık:</strong> Haftada ' +
+      frequency + ' paylaşım · <strong>Toplam:</strong> ' + rows.length + ' içerik</p>' +
+      '<ol>' + html + '</ol><div class="actions"><button class="btn" type="button" id="downloadCalendar">TAKVİMİ CSV OLARAK İNDİR</button></div>' +
+      '<p class="muted">Öneriler sektör ve hedefe göre düzenlenebilir bir taslaktır. Yayınlamadan önce gerçek ürün, hizmet, fiyat ve deneyim bilgilerinizle doğrulayın.</p>';
+    $('downloadCalendar').addEventListener('click', () => downloadText('cagbas-4-haftalik-icerik-takvimi.csv', '\ufeff' + csv));
   });
 
   const checks = [...document.querySelectorAll('#seoChecklist input[type="checkbox"]')];
