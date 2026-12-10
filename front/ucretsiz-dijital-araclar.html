@@ -139,6 +139,22 @@ main#toolbox,main.wrap{background:#f8f9fa;padding-top:58px}
 
 @media(max-width:1000px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr;row-gap:25px}.footer-brand{grid-row:span 2}}
 @media(max-width:700px){.newsletter-box{grid-template-columns:48px 1fr;padding:18px}.newsletter-action{grid-column:1/-1;justify-self:stretch;justify-content:center;margin-top:5px;min-height:43px}.footer-grid{grid-template-columns:1fr 1fr;gap:24px}.footer-brand{grid-column:1/-1;grid-row:auto}.footer-bottom{align-items:flex-start;flex-direction:column}}
+
+/* Footer must render exactly like the homepage footer, not the legacy generic footer */
+footer.footer{display:block;background:#082342;color:#dce8f3;padding:34px 0 17px;font-size:12px}
+footer.footer>.wrap{display:block;width:min(1200px,calc(100% - 48px));margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.55fr .85fr 1fr 1fr 1fr;gap:25px}
+.footer-brand{grid-column:auto;grid-row:auto}
+.footer-logo{width:150px;filter:brightness(0) invert(1);margin-bottom:12px}
+.footer-brand p{max-width:250px;font-size:11px;line-height:1.55;color:#c4d2df;margin:0 0 12px}
+.footer h3{font:800 13px Manrope;color:#fff;margin:5px 0 14px}
+.footer-links{display:grid;gap:7px}
+.footer-links a,.footer-links span{font-size:11px;line-height:1.35;color:#d2dfeb;text-decoration:none}
+.footer-links a:hover{color:#ff9a37}
+.footer-bottom{border-top:1px solid #ffffff30;margin-top:20px;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:10px;color:#b5c8d9}
+.footer-bottom a{color:#ffad5d;text-decoration:none;font-weight:800}
+@media(max-width:1000px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr;row-gap:25px}.footer-brand{grid-row:span 2}}
+@media(max-width:700px){.footer{padding:30px 0 14px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}.footer-brand{grid-column:1/-1;grid-row:auto}.footer-logo{width:135px}.footer h3{font-size:12px;margin-bottom:10px}.footer-links{gap:7px}.footer-links a,.footer-links span{font-size:10px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:7px;margin-top:17px}}
 </style>
 </head>
 <body>
@@ -354,4 +370,6 @@ main#toolbox,main.wrap{background:#f8f9fa;padding-top:58px}
     }
   });
 })();
+</script><script>
+document.querySelector('.footer-cookie-settings')?.addEventListener('click',(event)=>{event.preventDefault();if(window.CAGBASCookieConsent&&typeof window.CAGBASCookieConsent.open==='function'){window.CAGBASCookieConsent.open();return;}const dialog=document.querySelector('.cagbas-cookie-dialog');if(dialog){dialog.hidden=false;return;}const panel=document.getElementById('cagbas-cookie-consent');if(panel){panel.hidden=false;return;}console.error('Çerez tercihleri arayüzü yüklenemedi.');});
 </script><script src="/assets/cagbas-assistant.js" defer></script><script src="/assets/cagbas-cookie-consent.js" defer></script></body></html>
