@@ -44,7 +44,7 @@ footer{background:#061f43;color:#dce8f5;padding:25px 0;font-size:12px}footer .wr
 <div class="field"><label for="projectDeadline">Hedef yayın tarihi</label><input id="projectDeadline" type="date"></div>
 <div class="field full"><label for="projectNotes">Ek notlar ve başarı ölçütü</label><textarea id="projectNotes" placeholder="Projenin başarılı olduğunu hangi sonuçla anlayacaksınız?"></textarea></div>
 </div>
-<div class="actions"><button class="btn" id="makeBrief">Brief dosyasını oluştur</button><button class="btn secondary" id="clearBrief" type="button">Alanları temizle</button></div><div class="result" id="briefResult" aria-live="polite"></div>
+<div class="actions"><button class="btn" type="button" id="makeBrief">Brief dosyasını oluştur</button><button class="btn secondary" id="clearBrief" type="button">Alanları temizle</button></div><div class="result" id="briefResult" aria-live="polite"></div>
 </section>
 <section class="panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
 <h2>4 haftalık sosyal medya içerik planı</h2><p>İşletme alanınızı ve ana hedefinizi girin. Araç, tanıtım, bilgilendirme, güven ve etkileşim başlıklarını dengeleyen düzenlenebilir bir başlangıç takvimi üretir. Önerileri kendi gerçek hizmet ve deneyiminize göre uyarlayın.</p>
@@ -53,7 +53,7 @@ footer{background:#061f43;color:#dce8f5;padding:25px 0;font-size:12px}footer .wr
 <div class="field"><label for="socialSector">Sektör</label><input id="socialSector" placeholder="Örn. Yerel perakende"></div>
 <div class="field"><label for="socialGoal">Bu ayın iletişim hedefi</label><select id="socialGoal"><option>Marka bilinirliği</option><option>Ürün veya hizmet talebi</option><option>Topluluk ve etkileşim</option><option>Uzmanlık ve güven oluşturma</option></select></div>
 <div class="field"><label for="socialFrequency">Haftalık yayın sayısı</label><select id="socialFrequency"><option value="3">3 paylaşım</option><option value="4">4 paylaşım</option><option value="5">5 paylaşım</option></select></div>
-</div><div class="actions"><button class="btn" id="makeCalendar">Takvimi oluştur</button></div><div class="result" id="calendarResult" aria-live="polite"></div>
+</div><div class="actions"><button class="btn" type="button" id="makeCalendar">Takvimi oluştur</button></div><div class="result" id="calendarResult" aria-live="polite"></div>
 </section>
 <section class="panel" id="panel-seo" role="tabpanel" aria-labelledby="tab-seo" hidden>
 <h2>Web sitesi yayın öncesi kontrol listesi</h2><p>Yayın öncesi teknik, içerik ve kullanıcı deneyimi kontrollerini işaretleyin. Bu liste bir arama motoru sıralama garantisi değildir; temel kalite kontrol adımlarını hatırlatır.</p>
@@ -81,26 +81,141 @@ footer{background:#061f43;color:#dce8f5;padding:25px 0;font-size:12px}footer .wr
 <footer><div class="wrap"><span>© 2026 ÇAĞBAŞ Creative Studio</span><span><a href="/blog.html">Bilgi Merkezi</a> · <a href="/yasal-bilgilendirme.html">Gizlilik ve yasal bilgiler</a> · <a href="/bize-ulasin.html">İletişim</a></span></div></footer>
 <script>
 (()=> {
-const tabs=[...document.querySelectorAll('[role="tab"]')];
-tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active;});}));
-const val=id=>document.getElementById(id).value.trim();
-const esc=s=>String(s||'Belirtilmedi').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('makeBrief').addEventListener('click',()=>{
-const fields=[['Proje adı','projectName'],['Sektör','projectSector'],['Birincil hedef','projectGoal'],['Hedef kitle','projectAudience'],['Gerekli sayfalar','projectPages'],['Gerekli işlevler','projectFeatures'],['İçerik sorumluluğu','projectContent'],['Hedef yayın tarihi','projectDeadline'],['Ek notlar ve başarı ölçütü','projectNotes']];
-const lines=['ÇAĞBAŞ · WEB SİTESİ PROJE BRIEFİ','Oluşturulma tarihi: '+new Date().toLocaleDateString('tr-TR'),''];fields.forEach(([label,id])=>lines.push(label+': '+(val(id)||'Belirtilmedi'),''));
-const result=document.getElementById('briefResult');result.innerHTML='<h3>Brief hazır</h3><p>Bilgileriniz bir metin dosyasına dönüştürüldü. Dosyayı teklif ve proje görüşmelerinizde kullanabilirsiniz.</p><button class="btn" id="downloadBrief">TXT dosyasını indir</button>';
-document.getElementById('downloadBrief').addEventListener('click',()=>{const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cagbas-web-proje-briefi.txt';a.click();URL.revokeObjectURL(url);});
-});
-document.getElementById('clearBrief').addEventListener('click',()=>{document.querySelectorAll('#panel-brief input,#panel-brief textarea,#panel-brief select').forEach(el=>el.value='');document.getElementById('briefResult').innerHTML='';});
-const themes=['Bir müşteri sorusunu yanıtlayan kısa rehber','Bir hizmetin nasıl yürütüldüğünü adım adım anlatın','Sık yapılan bir hatayı ve çözümünü açıklayın','Ürün veya hizmet seçimi için karşılaştırma ölçütleri paylaşın','Gerçek bir çalışma sürecinden izinli ve doğrulanabilir örnek','Ekibin kullandığı bir kontrol listesini paylaşın','Bir kavramı sade örnekle açıklayın','Sık sorulan bir soruya ayrıntılı yanıt verin','Hizmet kapsamı ve teslim adımlarını anlatın','Bir kaynak veya araç kullanımını gösterin','Bir önceki içeriğin devamını hazırlayın','Ayın öğrenimlerini ve sonraki adımı özetleyin'];
-document.getElementById('makeCalendar').addEventListener('click',()=>{
-const brand=val('socialBrand')||'Markanız',sector=val('socialSector')||'sektörünüz',goal=val('socialGoal'),freq=Number(val('socialFrequency')||3);let html='<h3>'+esc(brand)+' · 4 haftalık taslak</h3><p>Sektör: '+esc(sector)+' · Hedef: '+esc(goal)+'</p><ol>';
-for(let i=0;i<12;i++){if(i%3>=freq-3 && freq===3)continue;html+='<li><b>Hafta '+(Math.floor(i/3)+1)+' / İçerik '+((i%3)+1)+':</b> '+themes[i]+' <span class="muted">— '+esc(sector)+' alanından gerçek bir örnekle tamamlayın.</span></li>';}
-html+='</ol><p>Yayın günlerini kitlenizin aktif olduğu zamanlara ve üretim kapasitenize göre belirleyin.</p>';document.getElementById('calendarResult').innerHTML=html;
-});
-const boxes=[...document.querySelectorAll('#seoChecklist input')],progress=document.getElementById('seoProgress'),text=document.getElementById('seoProgressText');
-function update(){const n=boxes.filter(x=>x.checked).length;progress.style.width=(n/boxes.length*100)+'%';text.textContent=n+' / '+boxes.length+' kontrol tamamlandı.';}
-boxes.forEach(x=>x.addEventListener('change',update));document.getElementById('resetSeo').addEventListener('click',()=>{boxes.forEach(x=>x.checked=false);update();});update();
+  const $ = id => document.getElementById(id);
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => {
+      const active = t === tab;
+      t.setAttribute('aria-selected', String(active));
+      const panel = $(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !active;
+    });
+  }));
+
+  const value = id => ($(id)?.value || '').trim();
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[char]));
+  const downloadText = (filename, content) => {
+    const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  $('makeBrief').addEventListener('click', () => {
+    const fields = [
+      ['İşletme / proje adı','projectName'], ['Sektör','projectSector'],
+      ['Birincil hedef','projectGoal'], ['Hedef kitle','projectAudience'],
+      ['Gerekli sayfalar','projectPages'], ['Gerekli işlevler','projectFeatures'],
+      ['Metin ve görselleri kim sağlayacak?','projectContent'],
+      ['Hedef yayın tarihi','projectDeadline'],
+      ['Ek notlar ve başarı ölçütü','projectNotes']
+    ];
+    const lines = ['ÇAĞBAŞ | WEB SİTESİ PROJE BRİEFİ',
+      'Oluşturulma tarihi: ' + new Date().toLocaleDateString('tr-TR'), ''];
+    fields.forEach(([label,id]) => lines.push(label + ': ' + (value(id) || 'Belirtilmedi'), ''));
+    $('briefResult').innerHTML =
+      '<h3>Proje briefiniz hazır.</h3><p>Girilen 9 alan tek bir dosyada toplandı. Dosyayı indirmek için aşağıdaki düğmeye basın.</p><button class="btn" type="button" id="downloadBrief">BRIEF DOSYASINI İNDİR (.TXT)</button>';
+    $('downloadBrief').addEventListener('click', () =>
+      downloadText('cagbas-web-proje-briefi.txt', lines.join('\n')));
+  });
+
+  $('clearBrief').addEventListener('click', () => {
+    document.querySelectorAll('#panel-brief input, #panel-brief textarea, #panel-brief select')
+      .forEach(field => field.value = '');
+    $('briefResult').innerHTML = '';
+  });
+
+  const topics = [
+    'Müşterilerin sık sorduğu bir soruya yanıt',
+    'Hizmetinizin nasıl sunulduğunu adım adım anlatın',
+    'Sektörde sık yapılan bir hata ve çözümü',
+    'Ürün veya hizmet seçimi için karşılaştırma rehberi',
+    'Gerçek bir iş süreci veya örnek olay',
+    'Ekibinizin kullandığı pratik bir kontrol listesi',
+    'Sektörünüzden bir kavramı sade dille açıklayın',
+    'Müşteri yorumu veya sık sorulan sorular',
+    'Hizmet kapsamı ve teslim aşamalarını tanıtın',
+    'Bir ürünün / hizmetin kullanım alanlarını gösterin',
+    'Önceki içeriğin devamı veya derinleştirilmiş anlatımı',
+    'Ayın özeti ve takipçiye önerilen sonraki adım'
+  ];
+  const days = ['Pazartesi','Çarşamba','Cuma','Cumartesi','Pazar'];
+  $('makeCalendar').addEventListener('click', () => {
+    const brand = value('socialBrand') || 'Markanız';
+    const sector = value('socialSector') || 'sektörünüz';
+    const goal = value('socialGoal');
+    const frequency = Number(value('socialFrequency') || 3);
+    const items = [];
+    for (let week = 0; week < 4; week++) {
+      for (let post = 0; post < frequency; post++) {
+        const index = week * frequency + post;
+        items.push('<li><strong>Hafta ' + (week + 1) + ' · ' + days[post] +
+          ':</strong> ' + topics[index % topics.length] +
+          '<br><span class="muted">' + escapeHTML(sector) +
+          ' sektöründen gerçek bir örnekle geliştirin.</span></li>');
+      }
+    }
+    $('calendarResult').innerHTML =
+      '<h3>' + escapeHTML(brand) + ' · 4 haftalık içerik takvimi</h3>' +
+      '<p><strong>Hedef:</strong> ' + escapeHTML(goal) +
+      ' · <strong>Yayın sıklığı:</strong> Haftada ' + frequency +
+      ' paylaşım · <strong>Toplam:</strong> ' + items.length + ' içerik</p><ol>' +
+      items.join('') + '</ol><p class="muted">Bu takvim bir başlangıç taslağıdır. Yayınlamadan önce konu ve örnekleri işletmenizin gerçek bilgilerine göre düzenleyin.</p>';
+  });
+
+  const checks = [...document.querySelectorAll('#seoChecklist input[type="checkbox"]')];
+  const progress = $('seoProgress');
+  const progressText = $('seoProgressText');
+  const updateProgress = () => {
+    const done = checks.filter(item => item.checked).length;
+    progress.style.width = (checks.length ? done / checks.length * 100 : 0) + '%';
+    progressText.textContent = done + ' / ' + checks.length + ' kontrol tamamlandı.';
+  };
+  checks.forEach(item => item.addEventListener('change', updateProgress));
+  $('resetSeo').addEventListener('click', () => {
+    checks.forEach(item => item.checked = false);
+    updateProgress();
+  });
+  const seoActions = $('resetSeo').parentElement;
+  const exportButton = document.createElement('button');
+  exportButton.className = 'btn';
+  exportButton.type = 'button';
+  exportButton.textContent = 'KONTROL RAPORUNU İNDİR (.TXT)';
+  exportButton.addEventListener('click', () => {
+    const lines = ['ÇAĞBAŞ | WEB SİTESİ YAYIN KONTROL RAPORU',
+      'Tarih: ' + new Date().toLocaleDateString('tr-TR'), '',
+      ...checks.map((item, index) =>
+        (item.checked ? '[TAMAM]' : '[KONTROL EDİLMEDİ]') + ' ' +
+        item.parentElement.textContent.trim())];
+    downloadText('cagbas-seo-kontrol-raporu.txt', lines.join('\n'));
+  });
+  seoActions.appendChild(exportButton);
+  updateProgress();
 })();
 </script>
-<script>(function(){const b=document.getElementById('menuToggle'),n=document.getElementById('navLinks');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'×':'☰'});n.addEventListener('click',e=>{if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰'}})})();</script></body></html>
+<script>
+(()=> {
+  const button = document.getElementById('menuToggle');
+  const nav = document.getElementById('navLinks');
+  if (!button || !nav) return;
+  button.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '×' : '☰';
+  });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) {
+      nav.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    }
+  });
+})();
+</script></body></html>
